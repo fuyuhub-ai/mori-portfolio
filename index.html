@@ -12,7 +12,7 @@
    PICTURE: a smiling laptop "data buddy" with bars on its screen, sparkles and a pie sticker.
    COLOUR and TYPE: sage frame, lilac #f3c4f5, lime #dcf05a, sky #7db7dc, plum ink; Outfit + DM Sans.
    LAYOUT: one rounded white sheet on sage, 12-col bento grid, stacks to one column under 760px. */
-:root{color-scheme:light dark;--frame:light-dark(#e8eadc,#120c16);--sheet:light-dark(#fdfdf9,#1b1420);--card:light-dark(#f2f3ec,#271e2d);--lilac:light-dark(#f3c4f5,#4a2a52);--lilac2:light-dark(#fae3fb,#3a2340);--lime:light-dark(#dcf05a,#c9e043);--sky:#7db7dc;--ink:light-dark(#1c1420,#f6eff8);--plum:light-dark(#2d0f3a,#f9d9fb);--soft:light-dark(#5e5563,#bfb2c6);--line:light-dark(#e3e4da,#3a2f40)}
+:root{color-scheme:light dark;--frame:light-dark(#e8eadc,#120c16);--sheet:light-dark(#fdfdf9,#1b1420);--card:light-dark(#f2f3ec,#271e2d);--lilac:light-dark(#f3c4f5,#4a2a52);--lilac2:light-dark(#fae3fb,#3a2340);--lime:light-dark(#dcf05a,#c9e043);--sky:#7db7dc;--coral:light-dark(#ff9b78,#f4845f);--ink:light-dark(#1c1420,#f6eff8);--plum:light-dark(#2d0f3a,#f9d9fb);--soft:light-dark(#5e5563,#bfb2c6);--line:light-dark(#e3e4da,#3a2f40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--frame);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
@@ -67,6 +67,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 .stat{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .stat b{font:700 clamp(44px,5vw,60px)/1 Outfit,sans-serif;color:var(--plum)}
 .stat.lime{background:var(--lime)}.stat.lime b,.stat.lime span{color:#1c1420}
+.stat.coral{background:var(--coral)}.stat.coral b,.stat.coral span{color:#1c1420}.stat.coral .bar{background:#ffffff80}.stat.coral .bar i{background:#2d0f3a}
 .stat span{font-size:14px;font-weight:500}
 .bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--sky)}
 @media(max-width:1000px){.hero,.side{grid-column:1/-1}.side{grid-template-columns:1fr 1fr;grid-template-rows:auto}}
@@ -97,16 +98,16 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
           <circle cx="190" cy="142" r="4" fill="#f7a6c9"/><circle cx="221" cy="142" r="4" fill="#f7a6c9"/>
         </g>
         <ellipse cx="150" cy="252" rx="90" ry="9" fill="#2d0f3a" opacity=".12"/>
-        <g transform="translate(232 48) rotate(12)"><circle r="28" fill="#dcf05a"/><path d="M0 0V-28A28 28 0 0 1 24 14z" fill="#7db7dc"/><circle r="10" fill="#dcf05a"/></g>
+        <g transform="translate(232 48) rotate(12)"><circle r="28" fill="#ff9b78"/><path d="M0 0V-28A28 28 0 0 1 24 14z" fill="#7db7dc"/><circle r="10" fill="#ff9b78"/></g>
         <path d="M58 52l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#fdfdf9"/>
         <path d="M262 214l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#2d0f3a"/>
-        <path d="M30 168l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#dcf05a"/>
+        <path d="M30 168l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ff9b78"/>
       </svg>
     </div>
   </div>
   <div class="side">
     <div class="c stat lime"><span>Onboarding completion at KKBOX</span><b>+39%</b><span>after redesigning flows from behaviour data</span></div>
-    <div class="c stat"><span>Clients' data analysed at Induo Studio</span><b>700+</b><div class="bar" role="img" aria-label="Manual admin effort cut by 45 percent"><i style="width:45%"></i></div><span>and manual admin effort cut by 45% with automation</span></div>
+    <div class="c stat coral"><span>Clients' data analysed at Induo Studio</span><b>700+</b><div class="bar" role="img" aria-label="Manual admin effort cut by 45 percent"><i style="width:45%"></i></div><span>and manual admin effort cut by 45% with automation</span></div>
   </div>
 </section>
 
@@ -130,7 +131,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
     <div class="hd"><h3>Impact so far</h3></div>
     <div class="r"><div><span>Onboarding completion · KKBOX</span><b>+39%</b></div><div class="bar"><i style="width:39%"></i></div></div>
     <div class="r"><div><span>Customer engagement · AsiaYo</span><b>+31%</b></div><div class="bar"><i style="width:31%"></i></div></div>
-    <div class="r"><div><span>Manual admin effort · Induo</span><b>−45%</b></div><div class="bar"><i style="width:45%;background:#c58bd0"></i></div></div>
+    <div class="r"><div><span>Manual admin effort · Induo</span><b>−45%</b></div><div class="bar"><i style="width:45%;background:var(--coral)"></i></div></div>
     <div class="tip"><b>The common thread</b>Find where people drop off or where time leaks, then fix the system, not just the report.</div>
   </div>
 </section>
@@ -142,7 +143,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 .case{grid-column:span 3;display:flex;flex-direction:column;gap:12px}
 .case:hover{transform:translateY(-6px) rotate(-.6deg)}
 .case:nth-child(1){background:var(--lilac)}.case:nth-child(2){background:var(--lime);color:#1c1420}.case:nth-child(2) h3,.case:nth-child(2) .num{color:#1c1420}
-.case:nth-child(3){background:var(--sheet);border:2px solid var(--plum)}.case:nth-child(4){background:var(--card)}
+.case:nth-child(3){background:var(--sheet);border:2px solid var(--plum)}.case:nth-child(4){background:var(--coral);color:#1c1420}.case:nth-child(4) h3,.case:nth-child(4) .num{color:#1c1420}
 .case .ic{width:44px;height:44px;border-radius:14px;background:var(--sheet);display:grid;place-items:center;font:700 18px Outfit,sans-serif;color:var(--plum)}
 .case:nth-child(3) .ic{background:var(--lime);color:#1c1420}
 .case .meta{font-size:13px;font-weight:500;opacity:.75;margin:0}
@@ -285,7 +286,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- timeline ---------- */
 const roles=[
  {lane:0,a:2020.58,b:2022.42,t:'KKBOX',s:'KKBOX',r:'CRM Marketing Specialist',f:'#f3c4f5'},
- {lane:0,a:2022.5,b:2023.83,t:'AsiaYo',s:'AsiaYo',r:'Marketing Specialist',f:'#7db7dc'},
+ {lane:0,a:2022.5,b:2023.83,t:'AsiaYo',s:'AsiaYo',r:'Marketing Specialist',f:'#ff9b78'},
  {lane:0,a:2023.84,b:2025.67,t:'Induo Studio',s:'Induo',r:'Founder & Marketing Director',f:'#dcf05a'},
  {lane:1,a:2025.0,b:2027.95,t:'Master of IT & Systems · UC',s:'Master · UC',r:'GPA 6.5/7 · Scholarship',f:'#e7d7ea'},
  {lane:2,a:2026.42,b:2026.67,t:'ICN BA',s:'ICN',r:'Business Analysis Intern',f:'#2d0f3a'},
@@ -358,7 +359,7 @@ const projs=[
   p:'An end-to-end retention study on a public retail dataset, the kind of work I did at KKBOX and AsiaYo.',
   l:['RFM segmentation and cohort retention','Churn prediction model (logistic regression, XGBoost)','Interactive dashboard, plus LLM-written action briefs per segment'],
   m:'Model quality on a held-out test set (ROC-AUC, precision at top 10%)'},
- {ic:'chat',col:'var(--lime)',st:'Planned',t:'Airbnb review analyser',pr:'Proves: applied AI',
+ {ic:'chat',col:'var(--coral)',st:'Planned',t:'Airbnb review analyser',pr:'Proves: applied AI',
   p:'An LLM that tags thousands of Brisbane Airbnb reviews by topic and sentiment, extending my master\'s project.',
   l:['Topic and sentiment tagging with an LLM','Links review themes to price and rating','Weekly automated run and digest with n8n'],
   m:'Agreement with 100 hand-labelled reviews, compared with a classic baseline'},
@@ -376,7 +377,7 @@ document.getElementById('projs').innerHTML=projs.map(p=>`<article class="c proj"
 /* ---------- toolkit ---------- */
 const kit=[
  ['Analysis','var(--lilac)',[['Python','Airbnb EDA, data cleaning'],['R','Statistical analysis'],['SQL','Customer and CRM data'],['A/B testing','Campaigns at KKBOX']]],
- ['Visualisation','var(--sky)',[['Tableau','Dashboards and KPI reporting'],['Excel','Reporting and modelling'],['Data storytelling','Reports and stakeholder decks']]],
+ ['Visualisation','var(--coral)',[['Tableau','Dashboards and KPI reporting'],['Excel','Reporting and modelling'],['Data storytelling','Reports and stakeholder decks']]],
  ['Automation & AI','var(--lime)',[['n8n','Workflow automation'],['Make','CRM and web integrations'],['Generative AI tools','Research and analysis workflows']]],
  ['Certificates','#c58bd0',[['AWS Certified AI Practitioner',''],['Google Project Management',''],['DataCamp Intro to SQL','']]]];
 document.getElementById('kit').innerHTML=kit.map(([h,col,items])=>`<div class="c kitc"><h3><i style="background:${col}"></i>${esc(h)}</h3><ul>${items.map(([a,b])=>`<li>${esc(a)}${b?`<span>${esc(b)}</span>`:''}</li>`).join('')}</ul></div>`).join('');
