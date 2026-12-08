@@ -59,9 +59,9 @@ p{margin:0}a{color:inherit}
 </style>
 <section class="grid">
   <div class="c hero">
-    <div class="meta"><span>KKBOX · music streaming</span><span>CRM Marketing Specialist</span><span>Review of Feb – Jul 2021</span></div>
+    <div class="meta"><span>KKBOX · music streaming</span><span>CRM Marketing Specialist</span><span>Feb 2021 – Apr 2022</span></div>
     <h1>Turning curious visitors into listeners and members</h1>
-    <p>Visitor sign-ups were slipping by 0.3% every month. I used surveys and GA event tracking to find out why, then rebuilt the lifecycle messaging for visitors and new members. Visitor music listening more than doubled in one quarter.</p>
+    <p>Visitor sign-ups were slipping by 0.3% every month. I used surveys and GA event tracking to find out why, rebuilt the lifecycle messaging, then drove a three-phase sign-up redesign with product and engineering. Visitor listening more than doubled, and email sign-up completion tripled.</p>
   </div>
   <div class="c w fun" aria-label="Sign-up funnel">
     <h3>Where sign-ups broke down</h3>
@@ -91,7 +91,7 @@ p{margin:0}a{color:inherit}
   <div class="c kpi l"><span>Visitor music MAU, Q1 → Q2</span><b>+148%</b><span>quarterly average of visitors playing music</span></div>
   <div class="c kpi"><span>Visitor podcast listeners, Mar → Jun</span><b>2.65×</b><span>monthly growth every month since podcasts opened to visitors</span></div>
   <div class="c kpi p"><span>Lossless audio switched on</span><b>11.6→25.4%</b><span>one month before vs after the new reminder</span></div>
-  <div class="c kpi o"><span>Visitor podcast plays, Mar → Jun</span><b>4.6×</b><span>total monthly plays</span></div>
+  <div class="c kpi o"><span>Email sign-up completion</span><b>16.7→49%</b><span>7 days before vs after the 2022 redesign</span></div>
 </section>
 
 <style>
@@ -128,7 +128,7 @@ td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{ba
 <section class="sec">
   <div class="sech"><h2>2 · What I did</h2><p>Four workstreams, all aimed at one goal: more unique music and podcast MAU, and more people using each feature.</p></div>
   <div class="grid">
-    <div class="c plan" style="background:var(--lilac2)"><span class="pill tag">Sign-up flow</span><h3>Redesign the KK ID screens</h3>
+    <div class="c plan" style="background:var(--lilac2)"><span class="pill tag">Sign-up flow</span><h3>Redesign the KK ID screens <span class="note" style="font-family:inherit;font-weight:500">· shipped, see section 4</span></h3>
       <ul><li>Merge "create KK ID" and email/phone sign-up into one clean screen: log in on one side, register on the other.</li><li>Add forgot password, third-party login and a logo that matches the new brand.</li><li>Lead with "free" rather than "lossless audio", which visitors didn't recognise, and move "just browse" lower.</li><li>Rework genre and artist personalisation: artist search, more options, similar-artist suggestions.</li></ul></div>
     <div class="c plan"><span class="pill tag">Lifecycle CRM</span><h3>Rebuild visitor and new-member journeys</h3>
       <ul><li>A 30-day visitor plan of push and notification-centre messages, alternating sign-up nudges with podcast discovery.</li><li>A 14-day new-member plan across push, leading pages and five eDMs: Welcome, Hi-Fi class, Survey, Podcast and KK Points.</li><li>A one-tap reminder to switch on lossless audio, plus rewritten pop-up copy.</li><li>An in-journey survey to learn why visitors didn't sign up.</li></ul></div>
@@ -175,6 +175,55 @@ td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{ba
 </section>
 
 <style>
+.why2{grid-column:1/-1;background:var(--lilac2);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.why2 b.big{font:600 clamp(30px,3.6vw,42px)/1 Unbounded,sans-serif;color:var(--plum);white-space:nowrap}
+.ph{grid-column:span 3;display:flex;flex-direction:column;gap:10px}
+.ph .when{align-self:flex-start}
+.ph ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14px}
+.ph .out{margin-top:auto;border-radius:16px;padding:10px 14px;font-size:14px;background:var(--sheet)}
+.ph .out b{display:block;font-size:12px;color:var(--soft)}
+.ph:nth-child(2){background:var(--card)}.ph:nth-child(3){background:var(--lilac)}.ph:nth-child(4){background:var(--coral);color:#1c1420}.ph:nth-child(4) h3{color:#1c1420}.ph:nth-child(5){background:var(--sheet);border:1.5px dashed var(--line)}
+.ph:nth-child(4) .out b{color:#5e5563}
+.p1{grid-column:span 5;display:flex;flex-direction:column;gap:12px}
+.p1 dl{margin:0;display:grid;gap:10px}
+.p1 dl div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1.5px dashed var(--line);padding-bottom:8px}
+.p1 dl div:last-child{border:0}
+.p1 dt{font-size:14px}.p1 dd{margin:0;font:600 20px Unbounded,sans-serif;color:var(--plum);white-space:nowrap}
+.p2{grid-column:span 7;display:flex;flex-direction:column;gap:12px}
+.st2{display:grid;gap:14px}
+.st2 .lab{font-size:14px;font-weight:600;margin-bottom:4px}
+.br{display:grid;grid-template-columns:3.6em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:13px;margin-top:4px}
+.br .t{height:20px;border-radius:8px;background:var(--line);overflow:hidden}.br .t i{display:block;height:100%;border-radius:8px}
+.br b{text-align:right;white-space:nowrap}
+@media(max-width:1100px){.ph{grid-column:span 6}}
+@media(max-width:900px){.p1,.p2{grid-column:1/-1}}
+@media(max-width:600px){.ph{grid-column:1/-1}.why2{grid-template-columns:1fr}}
+</style>
+<section class="sec">
+  <div class="sech"><h2>4 · Shipping the sign-up redesign</h2><p>Moving sign-up back inside the app was too big a build, so we cut the drop-off points first and shipped in phases. I drove it from the marketing side: research, requirements, copy, the GA tracking plan and results analysis, working with the PM, product designer and engineers.</p></div>
+  <div class="grid">
+    <div class="c why2"><p><b>Why it mattered:</b> visitors who signed up and became trial members played about twice as many songs as other trial members. Every visitor lost at the KK ID screen was a high-value listener lost.</p><b class="big">2× plays</b></div>
+    <div class="c ph"><span class="pill when">Sep 2021 · Phase 0</span><h3>Visitor screens and pop-ups</h3>
+      <ul><li>Redesigned the personalisation screen every visitor sees, in the new brand style.</li><li>Rewrote sign-up pop-ups by trigger. After a song preview: "Want to hear the whole song? Just sign up", with "Listen to the full song" or "Preview 30 seconds".</li></ul></div>
+    <div class="c ph"><span class="pill when">Oct 2021 · Phase 1</span><h3>Fewer steps, clearer value</h3>
+      <ul><li>Downplayed the group logo and spelled out which services one KK ID unlocks.</li><li>One verified phone number or email is enough; no extra fields.</li><li>Auto-login back into the app once sign-up finishes.</li></ul>
+      <div class="out"><b>One month before vs after</b>Sign-ups 1.5×, app-verified users 2.7×</div></div>
+    <div class="c ph"><span class="pill when" style="background:#fdfdf9">Feb 2022 · Phase 2</span><h3>Email codes and full tracking</h3>
+      <ul><li>Hallway-tested the flow, then swapped the email verification link for a one-time code.</li><li>Tightened screens and copy.</li><li>Added GA tracking to every sign-up page and button, so each step could be measured on its own.</li></ul>
+      <div class="out"><b>7 days before vs after</b>Email sign-up completion about 3×</div></div>
+    <div class="c ph"><span class="pill when" style="background:var(--card);color:var(--soft)">After Apr 2022 · Next</span><h3>Bring sign-up in-app</h3>
+      <ul><li>Sign-up and login inside the app instead of a separate KK ID page.</li><li>Third-party login, a redesigned completion screen and blocking outside service regions.</li><li>Scoped with PM and engineering for resourcing.</li></ul></div>
+    <div class="c w p1"><h3>Phase 1 results</h3><p class="note">GA, one month before vs one month after launch.</p>
+      <dl><div><dt>Phone sign-up success</dt><dd>+12%</dd></div><div><dt>Email sign-up success</dt><dd>+2%</dd></div><div><dt>Drop-off on the app sign-up screen</dt><dd>−30%</dd></div><div><dt>November visitor sign-up rate</dt><dd>10%</dd></div></dl>
+      <p style="font-size:14px">The November rate was 3 points up on October, reversing a monthly decline.</p></div>
+    <div class="c w p2"><h3>Phase 2: the email funnel, before and after</h3><p class="note">GA goal-flow conversion, 7 days on the old flow vs 7 days on the new one. Each step is the share of people who reached it.</p>
+      <div class="st2" id="emf"></div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px"><span><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--soft);opacity:.45;vertical-align:-1px;margin-right:6px"></i>Old flow</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--plum);vertical-align:-1px;margin-right:6px"></i>New flow</span></div>
+      <p style="font-size:14px">The verification step did most of the work: 45.5% of people got through it before, 92.7% after.</p></div>
+  </div>
+</section>
+
+<style>
 .refl{grid-column:span 7;background:var(--lilac)}
 .nx{grid-column:span 5;background:var(--lime);color:#1c1420}.nx h3{color:#1c1420}
 .refl ol,.nx ol{margin:14px 0 0;padding-left:20px;display:grid;gap:10px;font-size:15px}
@@ -185,22 +234,23 @@ td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{ba
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:22px 6px 4px;font-size:14px}.foot a{font-weight:600}
 </style>
 <section class="sec">
-  <div class="sech"><h2>4 · Reflections, and what I'd do next time</h2><p>Why the wins happened, and how I'd build on them from day one.</p></div>
+  <div class="sech"><h2>5 · Reflections, and what I'd do next time</h2><p>Why the wins happened, and how I'd build on them from day one.</p></div>
   <div class="grid">
     <div class="c refl"><h3>What made it work</h3>
       <ol><li><b>Ask before you optimise.</b> The funnel showed where people left; the survey showed why. Knowing half of visitors believed sign-up cost money shaped every message after that.</li>
       <li><b>Words are product.</b> Leading with "free" and adding a one-tap reminder more than doubled lossless audio adoption, with no new feature built.</li>
       <li><b>Teach, don't just announce.</b> Podcast discovery messages and eDMs written as mini tutorials turned a feature visitors didn't understand into one they used every month.</li>
+      <li><b>Ship in phases, measure each one.</b> Splitting the sign-up redesign into three releases meant every change had its own before-and-after, and the tracking added in phase 2 showed exactly which step improved.</li>
       <li><b>Keep iterating.</b> Testing subject lines, layouts and GIFs kept open rates climbing about a point every 2–3 months.</li></ol></div>
     <div class="c nx"><h3>Next time, from day one</h3>
       <ol><li>Track what people do after a click (plays, listens) with AppsFlyer, not just opens and taps.</li>
       <li>Build A/B tests into every message in Infobip, and send content by user status: visitor, trial or expired.</li>
       <li>Follow awareness with a first-listen nudge, so knowing about podcasts turns into listening.</li>
-      <li>Put asks where users already are: in-app progress bars and cards instead of off-app prompts.</li></ol></div>
-    <div class="c w skills" aria-label="Skills used"><span>GA event tracking</span><span>Funnel analysis</span><span>Survey &amp; NPS</span><span>Lifecycle CRM</span><span>Push · eDM · SMS</span><span>A/B test design</span><span>UX writing</span><span>Campaign planning</span></div>
+      <li>Put asks where users already are: bring sign-up inside the app instead of sending people out to a separate KK ID page.</li></ol></div>
+    <div class="c w skills" aria-label="Skills used"><span>GA event tracking</span><span>Funnel analysis</span><span>Survey &amp; NPS</span><span>Lifecycle CRM</span><span>Push · eDM · SMS</span><span>A/B test design</span><span>UX writing</span><span>Campaign planning</span><span>Product requirements</span><span>Hallway testing</span></div>
   </div>
 </section>
-<p class="foot"><a href="index.html#work">← Back to all work</a><span class="note">Adapted from my July 2021 performance review. Figures shown as rates and indexes; screenshots omitted.</span></p>
+<p class="foot"><a href="index.html#work">← Back to all work</a><span class="note">Adapted from my July 2021 performance review and April 2022 sign-up project file. Figures shown as rates and indexes; screenshots omitted.</span></p>
 </div>
 
 <script>
@@ -220,6 +270,9 @@ document.getElementById('pod').innerHTML=pod.map(([v,g],i)=>`<div class="col"><b
 /* eDM open rates */
 const edm=[['Welcome',28],['Hi-Fi class',26],['Survey',27],['Podcast',23],['KK Points',12]];
 document.getElementById('edm').innerHTML=edm.map(([n,v])=>`<div class="erow"><span>${esc(n)}</span><div class="t"><i style="width:${v/30*100}%"></i></div><b>${v}%</b></div>`).join('');
+/* email funnel old vs new */
+const emf=[['Entered email',100,100],['Entered the code',36.7,52.8],['Signed up',16.7,49]];
+document.getElementById('emf').innerHTML=emf.map(([n,o,v])=>`<div><div class="lab">${esc(n)}</div><div class="br"><span>Old</span><div class="t"><i style="width:${o}%;background:var(--soft);opacity:.45"></i></div><b>${o}%</b></div><div class="br"><span>New</span><div class="t"><i style="width:${v}%;background:var(--plum)"></i></div><b>${v}%</b></div></div>`).join('');
 }
 </script>
 </body>
