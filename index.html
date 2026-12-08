@@ -246,16 +246,17 @@ form.ask button{min-height:42px;padding:0 18px;border-radius:999px;border:0;back
 .ctb .meta{color:#ffe3d6}.ctb .rows div{border-top-color:#ffffff55!important}
 .ct h2{font-size:clamp(48px,9vw,128px);letter-spacing:-.055em;line-height:.9}
 .ct h2 a{text-decoration:none}.ct h2 a span{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--bu)}
-.ct .rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.ct .rows{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:40px}
 .ct .rows div{border-top:1px solid var(--line);padding-top:12px}
 .ct .rows b{display:block;font-weight:500;margin-top:4px}
 .ft{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px}
-@media(max-width:760px){.ct .rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ct .rows{grid-template-columns:1fr}}
+.cl{text-decoration:underline;text-decoration-color:#ffffff80;text-underline-offset:4px;overflow-wrap:anywhere}.cl:hover{text-decoration-color:var(--bu)}
 </style>
 <section class="sec wrap ct" id="contact">
   <span class="meta">05 — Contact</span>
-  <div class="ctb"><svg class="big spin" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-scallop" width="100" height="100" class="shp"/></svg><h2><a href="#contact">Let's talk <span>data.</span></a></h2>
-  <div class="rows"><div><span class="meta">Email</span><b>your-email-here</b></div><div><span class="meta">LinkedIn</span><b>your-linkedin-here</b></div><div><span class="meta">GitHub</span><b>your-github-here</b></div><div><span class="meta">Based in</span><b>Australia</b></div></div></div>
+  <div class="ctb"><svg class="big spin" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-scallop" width="100" height="100" class="shp"/></svg><h2><a href="mailto:adelinachang25@gmail.com">Let's talk <span>data.</span></a></h2>
+  <div class="rows"><div><span class="meta">Email</span><b><a class="cl" href="mailto:adelinachang25@gmail.com">adelinachang25@gmail.com</a></b></div><div><span class="meta">LinkedIn</span><b><a class="cl" href="https://www.linkedin.com/in/adelinachang/" target="_blank" rel="noopener">linkedin.com/in/adelinachang ↗</a></b></div><div><span class="meta">Based in</span><b>Australia</b></div></div></div>
   <div class="ft meta"><span>© 2026 Mori Chang</span><span>Designed and built by me, with a little help from AI</span></div>
 </section>
 
@@ -345,6 +346,7 @@ Founder & Marketing Director, Induo Studio (career consulting studio, Taiwan), N
 Marketing Specialist, AsiaYo, Jul 2022–Oct 2023: analysed CRM, engagement and campaign data; built KPI reports and dashboards across multiple markets; integrated CRM and digital analytics insights contributing to a 31% increase in engagement; campaign and customer segmentation analysis.
 CRM Marketing Specialist, KKBOX, Aug 2020–May 2022: analysed large-scale behavioural data across email, push and SMS; A/B testing and statistical analysis; onboarding analysis contributing to a 39% increase in onboarding completion; segmentation frameworks; collaborated with product, engineering and data teams.
 CERTIFICATES: AWS Certified AI Practitioner; Google Project Management Certificate; DataCamp Introduction to SQL.
+CONTACT: Email adelinachang25@gmail.com; LinkedIn https://www.linkedin.com/in/adelinachang/
 VOLUNTEER: National Multicultural Festival 2026, Information Tent Assistant / Precinct Assistant.`;
 const SYS=`You are the friendly resume assistant on Mori Chang's portfolio website. Answer the visitor's question using ONLY the resume below. Refer to Mori in the third person. Keep answers to 2–4 plain, warm sentences, no markdown. If the resume does not contain the answer, say it isn't covered in the resume and suggest contacting Mori directly. Never invent employers, numbers, dates or skills. Reply in the language the visitor writes in.\n\nRESUME:\n${RESUME}`;
 const log=document.getElementById('log'),form=document.getElementById('askf'),q=document.getElementById('q'),send=document.getElementById('send');
