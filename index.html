@@ -3,371 +3,279 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mori Chang — Portfolio</title>
+<title>Mori Chang — Data analyst &amp; designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, confident product-site polish; quiet type, colour used in blocks, data shown like a real tool.
-   IDEA: Mori's career presented as a product: a dashboard you can click, a report you can scroll.
-   PICTURE: a soft sunset valley in a rounded hero panel, with a live dashboard card resting on its lower edge.
-   COLOUR and TYPE: stone #ecebe5 ground, ink #121210, olive #c4bd4a, lavender #b3a6d8, orange #ee6b3f, black panels; Plus Jakarta Sans light + JetBrains Mono labels.
-   LAYOUT: full-bleed hero, overlapping card, eyebrow + big headline left / note right per section, 1240px column. */
-:root{color-scheme:light dark;--bg:light-dark(#ecebe5,#11110f);--panel:light-dark(#f7f6f1,#1b1b18);--sage:light-dark(#dfe1d2,#262821);--ink:light-dark(#121210,#ecebe5);--soft:light-dark(#5f5e57,#a8a69c);--line:light-dark(#d4d2c8,#34332e);--olive:#c4bd4a;--lav:#b3a6d8;--orange:#ee6b3f;--sky:#9fbfdc;--blk:#121210;--lilac:var(--lav);--lime:var(--olive);--coral:var(--orange)}
+/* VOICE: a person, not a product: first-person, calm, precise, a little warm.
+   IDEA: a personal index card set large: name, who I am now, what I've made, how I think.
+   PICTURE: the name itself, edge to edge, with a bento of small personal cards beside the intro.
+   COLOUR and TYPE: off-white #f7f7f4, ink #18181b, electric blue #2f6bff, one warm note #ff7a45; Space Grotesk + Inter + JetBrains Mono.
+   LAYOUT: 1240px column, generous air, hairline rules, lists over cards; bento only where it carries personal facts. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f4,#111113);--ink:light-dark(#18181b,#f2f2ee);--soft:light-dark(#6b6b66,#9d9d97);--line:light-dark(#e2e1db,#2a2a2d);--card:light-dark(#efeee8,#1b1b1e);--blue:light-dark(#2f6bff,#5b8cff);--warm:#ff7a45;--lilac:light-dark(#e6e1fb,#2c2840);--lime:light-dark(#eef3c8,#2b2e1d);--coral:light-dark(#ffdccc,#3a2219);--sky:light-dark(#dbe6ff,#1d2640)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:400;line-height:1.05;letter-spacing:-.03em;text-wrap:balance;margin:0}
-h2{font-size:clamp(34px,4.6vw,56px)}h3{font-size:22px;letter-spacing:-.02em;line-height:1.2}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,48px)}h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
 p{margin:0}a{color:inherit}
-.mono{font:500 11.5px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:500 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
-.pill.b{background:var(--ink);color:var(--bg)}.pill.sm{min-height:32px;padding:0 14px;font-size:13px}
-.tag{display:inline-flex;align-items:center;min-height:30px;padding:0 13px;border-radius:999px;border:1.2px solid currentColor;font-size:13px;font-weight:500;white-space:nowrap}
-.sec{padding-top:clamp(64px,9vw,128px)}
-.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
-.head .mono{display:block;margin-bottom:16px;color:var(--soft)}
-.head .side{display:grid;gap:18px;justify-items:start;color:var(--soft);max-width:46ch}
-html{scroll-padding-top:96px;scroll-behavior:smooth}
-:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-@media(max-width:800px){.head{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.meta{font:400 12px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--soft)}
+.sec{padding-top:clamp(72px,10vw,140px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sh p{color:var(--soft);max-width:44ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.btn.p{background:var(--ink);color:var(--bg)}.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.up{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.up.in{opacity:1;transform:none}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.up{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px 14px;background:var(--bg);border-radius:0 0 26px 26px;padding:10px 12px 10px 20px;box-shadow:0 14px 34px -22px #0005;max-width:calc(100% - 24px)}
-.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:500 14px "JetBrains Mono",monospace;letter-spacing:.06em;white-space:nowrap}
-.logo svg{width:22px;height:22px}
-.nav .links{display:flex;gap:2px}
-.nav .links a{text-decoration:none;font-size:14px;padding:8px 10px;border-radius:999px;white-space:nowrap}
-.nav .links a:hover{background:var(--sage)}
-@media(max-width:820px){.nav .links{display:none}}
-@media(max-width:420px){.nav .pill:not(.b){display:none}}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px)}
+.bar .wrap{display:flex;align-items:center;gap:10px 24px;min-height:64px;flex-wrap:wrap}
+.bar .me{font:500 16px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+.bar nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;font-size:14px;color:var(--soft);padding:6px 0}.bar nav a:hover{color:var(--ink)}
+.avail{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.avail i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e88;animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #22c55e00}100%{box-shadow:0 0 0 0 #22c55e00}}
+@media(max-width:700px){.bar{position:static}.avail{display:none}}
 </style>
-<nav class="nav" aria-label="Main">
-  <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1.5" fill="currentColor"/><rect x="10" y="7" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="17" y="3" width="4" height="18" rx="1.5" fill="var(--orange)"/></svg>MORI CHANG</a>
-  <div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#career">Career</a><a href="#ask">Ask</a><a href="#resume">Resume</a></div>
-  <a class="pill b sm" href="#contact">Say hello</a>
-</nav>
+<header class="bar"><div class="wrap">
+  <a class="me" href="#top">Mori Chang</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#lab">Lab</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <span class="avail"><i></i>Open to data &amp; AI roles</span>
+</div></header>
 
 <style>
-.hero{position:relative;margin:8px;border-radius:28px;overflow:hidden;min-height:max(640px,94vh);display:grid;place-items:center;text-align:center;padding:120px 20px 230px;background:linear-gradient(180deg,#a9c4de 0%,#c8d4df 34%,#ead8c6 62%,#f3b386 80%,#e89b7c 100%)}
-.hero svg.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
-.hero .in{position:relative;display:grid;justify-items:center;gap:22px;max-width:900px;color:#121210}
-.hero .tag{background:#f7f6f1c0;border-color:#121210;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.08em}
-.hero h1{font-size:clamp(44px,7vw,92px);font-weight:400;letter-spacing:-.045em;line-height:1}
-.hero p{font-size:18px;max-width:54ch;color:#2a2a26}
-.hero .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.hero .pill{border-color:#121210;color:#121210}.hero .pill.b{background:#121210;color:#f7f6f1}
-.hero .pill:not(.b){background:#f7f6f170}
-.hero .mono{color:#2a2a26}
-.sun{animation:sun 9s ease-in-out infinite alternate}@keyframes sun{to{transform:translateY(-14px)}}
+.hero{padding-top:clamp(28px,5vw,56px)}
+.hero .tl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.name{font:500 clamp(64px,16vw,228px)/.82 "Space Grotesk",sans-serif;letter-spacing:-.06em;margin:clamp(16px,2vw,28px) 0 clamp(28px,4vw,48px) -.04em;white-space:nowrap}
+.name span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.name span:nth-child(2){animation-delay:.08s;color:var(--blue)}
+@keyframes rise{from{transform:translateY(40%);opacity:0}}
+.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.intro p{font-size:clamp(19px,1.8vw,23px);line-height:1.45;letter-spacing:-.01em}
+.intro p+p{margin-top:16px;font-size:16px;color:var(--soft);line-height:1.6;letter-spacing:0}
+.intro .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(118px,auto);gap:10px}
+.bx{border-radius:20px;padding:16px 18px;background:var(--card);display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.bx:hover{transform:translateY(-3px)}
+.bx b{font:500 22px/1.15 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.bx.av{grid-row:span 2;padding:0;overflow:hidden;position:relative;background:var(--sky)}
+.bx.av svg{position:absolute;inset:0;width:100%;height:100%}
+.bx.av .meta{position:absolute;left:16px;bottom:14px;color:var(--ink)}
+.bx.bl{background:var(--blue);color:#fff}.bx.bl .meta{color:#ffffffb0}
+.bx.wm{background:var(--coral)}
+.clock{font:500 30px/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.hg{grid-template-columns:1fr}}
+@media(max-width:420px){.bento{grid-template-columns:1fr}.bx.av{grid-row:auto;min-height:240px}}
 </style>
-<header class="hero" id="top">
-  <svg class="land" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e8a9e"/><stop offset="1" stop-color="#9a8f95"/></linearGradient>
-    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f6b52"/><stop offset="1" stop-color="#8c7a5e"/></linearGradient>
-    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98f86"/><stop offset="1" stop-color="#b9786a"/></linearGradient></defs>
-    <circle class="sun" cx="720" cy="190" r="70" fill="#fbe2bd" opacity=".75"/>
-    <path d="M0 250 L180 196 L330 232 L470 178 L620 236 L760 226 L900 170 L1060 228 L1230 182 L1440 238 V420 H0Z" fill="url(#m1)" opacity=".55"/>
-    <path d="M0 300 C160 250 260 230 420 286 S700 300 760 296 S1000 220 1150 236 S1360 300 1440 268 V420 H0Z" fill="url(#m2)" opacity=".8"/>
-    <path d="M0 360 C240 318 460 330 720 352 S1200 316 1440 340 V420 H0Z" fill="url(#m3)"/>
-    <g fill="#f6c7b8" opacity=".8"><circle cx="120" cy="380" r="3"/><circle cx="260" cy="392" r="2.5"/><circle cx="410" cy="376" r="3"/><circle cx="560" cy="398" r="2"/><circle cx="880" cy="386" r="3"/><circle cx="1020" cy="400" r="2.5"/><circle cx="1180" cy="378" r="3"/><circle cx="1330" cy="394" r="2.5"/></g>
-    <g fill="#fbe7a5" opacity=".9"><circle cx="190" cy="402" r="2"/><circle cx="480" cy="404" r="2.5"/><circle cx="760" cy="396" r="2"/><circle cx="1100" cy="408" r="2"/><circle cx="1260" cy="404" r="2.5"/></g>
-  </svg>
-  <div class="in">
-    <span class="tag">DATA · DESIGN · AI · CANBERRA</span>
-    <h1>I turn customer data into decisions</h1>
-    <p>Data analyst with 5+ years across CRM marketing, operations and IT consulting. I find the story in the data, design how it's seen, and let AI handle the busywork.</p>
-    <div class="cta"><a class="pill b" href="#work">See my work <span aria-hidden="true">→</span></a><a class="pill" href="#ask">Ask my resume <span aria-hidden="true">→</span></a></div>
-    <span class="mono">Open to data and AI roles in Australia</span>
+<section class="hero wrap" id="top">
+  <div class="tl meta"><span>Portfolio &amp; resume, 2026</span><span>Data analyst · Designer · AI builder</span></div>
+  <h1 class="name" aria-label="Mori Chang"><span>Mori</span> <span>Chang</span></h1>
+  <div class="hg">
+    <div class="intro">
+      <p>I'm a data analyst who cares how insights look and land. For five years I've studied why people click, stay or leave, and turned the answers into products, messages and automations that move the numbers.</p>
+      <p>Before Canberra: CRM at KKBOX and AsiaYo, then founding my own career-consulting studio in Taipei. Now finishing a Master of IT at the University of Canberra and building with AI.</p>
+      <div class="cta"><a class="btn p" href="#work">Selected work <span aria-hidden="true">↓</span></a><a class="btn" href="#contact">Get in touch</a></div>
+    </div>
+    <div class="bento">
+      <div class="bx av" aria-label="Mori's monogram">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="210" cy="90" r="70" fill="var(--blue)" opacity=".9"/>
+          <rect x="40" y="150" width="34" height="90" rx="10" fill="var(--ink)"/>
+          <rect x="86" y="110" width="34" height="130" rx="10" fill="var(--ink)"/>
+          <rect x="132" y="170" width="34" height="70" rx="10" fill="var(--warm)"/>
+          <path d="M40 88 Q 110 40 180 76" stroke="var(--ink)" stroke-width="3" fill="none" stroke-dasharray="4 7" stroke-linecap="round"/>
+          <text x="210" y="112" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="64" font-weight="500" fill="#fff">M</text>
+        </svg>
+        <span class="meta">Mori · data × design</span>
+      </div>
+      <div class="bx bl"><span class="meta">Canberra, now</span><span class="clock" id="clock">--:--</span></div>
+      <div class="bx"><span class="meta">Currently</span><b>Master of IT &amp; Systems, UC</b></div>
+      <div class="bx wm"><span class="meta" style="color:#7a3a1f">Track record</span><b style="color:#2b1206">+148% visitor listening at KKBOX</b></div>
+      <div class="bx"><span class="meta">Speaks</span><b>Data, design and plain English</b></div>
+    </div>
   </div>
-</header>
-
-<style>
-.dash{position:relative;z-index:2;margin:-150px auto 0;max-width:1180px;width:calc(100% - 32px);background:var(--panel);border-radius:26px;padding:clamp(16px,2.4vw,26px);box-shadow:0 30px 70px -40px #0006}
-.dtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.dtop .l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 18px}
-.tabs button{font:500 14px "Plus Jakarta Sans",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-.dbody{background:var(--sage);border-radius:20px;padding:clamp(16px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:center}
-.rows{display:grid;gap:14px}
-.row{display:grid;gap:6px}
-.row .lab{display:flex;justify-content:space-between;gap:10px;font-size:15px}
-.row .lab b{font:500 13px "JetBrains Mono",monospace;white-space:nowrap}
-.trk{height:5px;background:color-mix(in srgb,var(--ink) 14%,transparent);border-radius:9px;overflow:hidden}.trk i{display:block;height:100%;background:var(--ink);border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
-.big{text-align:right}
-.big b{display:block;font:300 clamp(64px,10vw,128px)/.95 "Plus Jakarta Sans",sans-serif;letter-spacing:-.05em}
-.big span{color:var(--soft);font-size:14px}
-@media(max-width:760px){.dbody{grid-template-columns:1fr}.big{text-align:left;order:-1}.dash{margin-top:-170px}}
-</style>
-<section class="dash" aria-label="Career dashboard">
-  <div class="dtop"><div class="l"><span class="logo" aria-hidden="true">MORI</span><span class="tag">Career dashboard</span></div><span class="mono" style="color:var(--soft)">Updated Dec 2026</span></div>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="dbody" id="dbody" role="tabpanel"><div class="rows" id="drows"></div><div class="big"><b id="dbig"></b><span id="dsub"></span></div></div>
 </section>
 
 <style>
-.band{margin:clamp(56px,7vw,96px) 8px 0;border-radius:28px;background:var(--blk);color:#ecebe5;padding:28px 0 32px;overflow:hidden}
-.band .mono{display:block;text-align:center;color:#8d8b82;margin-bottom:18px}
-.marq{display:flex;width:max-content;animation:mq 38s linear infinite}
-.marq span{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.02em;padding:0 34px;white-space:nowrap;display:flex;align-items:center;gap:68px}
-.marq span::after{content:"✳";font-size:18px;color:var(--orange)}
-@keyframes mq{to{transform:translateX(-50%)}}
-.band:hover .marq{animation-play-state:paused}
-</style>
-<section class="band" aria-label="Tools I work with"><span class="mono">Tools I work with</span><div class="marq" id="marq"></div></section>
-
-<style>
-.say{font-size:clamp(28px,4vw,50px);line-height:1.18;letter-spacing:-.03em;max-width:24ch;margin:0 auto;text-align:center}
-.say .w{color:color-mix(in srgb,var(--ink) 22%,transparent);transition:color .35s}
-.say .w.on{color:var(--ink)}
-</style>
-<section class="sec wrap"><p class="say" id="say">Most teams don't lack data. They lack someone who can ask the right question, find the answer, and make it impossible to ignore. That's the work I love.</p></section>
-
-<style>
-.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.case{border-radius:24px;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.case:hover{transform:translateY(-4px)}
-.case:nth-child(1){background:var(--lav);color:#1d1430}.case:nth-child(2){background:var(--olive);color:#1f1d05}.case:nth-child(3){background:var(--orange);color:#2a0d02}.case:nth-child(4){background:var(--sage)}
-.case .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.case .num{font:300 clamp(54px,6vw,76px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.05em}
-.case .num small{font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;margin-left:10px;vertical-align:middle}
-.case p{font-size:15px}
-.case details{font-size:15px;border-top:1.2px solid currentColor;padding-top:10px;margin-top:auto}
-.case summary{cursor:pointer;font-weight:500;min-height:34px;display:flex;align-items:center}
-.case .ctags{display:flex;flex-wrap:wrap;gap:6px}.case .ctags span{font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
-.case .ctags span+span::before{content:"· ";}
-.case .pill{border-color:currentColor;color:inherit;align-self:flex-start}
-@media(max-width:760px){.cases{grid-template-columns:1fr}}
+.wl{list-style:none;margin:0;padding:0}
+.wr{border-bottom:1px solid var(--line)}
+.wr>a,.wr>button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:3em minmax(0,1.6fr) minmax(0,1fr) 7em 7em 1.5em;gap:16px;align-items:center;padding:26px 4px;cursor:pointer;transition:padding .3s cubic-bezier(.2,.8,.2,1),color .2s}
+.wr>a:hover,.wr>button:hover{padding-left:14px;color:var(--blue)}
+.wr>a:focus-visible,.wr>button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.wr .t{font:500 clamp(20px,2.4vw,30px)/1.15 "Space Grotesk",sans-serif;letter-spacing:-.025em}
+.wr .k{color:var(--soft);font-size:14px}
+.wr .v{font:500 18px "Space Grotesk",sans-serif;text-align:right;white-space:nowrap}
+.wr .y{text-align:right}
+.wr .ar{transition:transform .3s}.wr>button[aria-expanded=true] .ar{transform:rotate(45deg)}
+.wd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.wd>div{overflow:hidden}
+.wr.open .wd{grid-template-rows:1fr}
+.wd .in{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr);gap:16px;padding:0 4px 28px;font-size:15px;color:var(--soft)}
+.wd .in b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px;font-size:14px}
+.pv{position:fixed;z-index:30;width:300px;height:210px;border-radius:20px;pointer-events:none;opacity:0;transform:scale(.9) rotate(-3deg);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -30px #0007;color:#18181b}
+.pv.on{opacity:1;transform:none}
+.pv .n{font:500 64px/1 "Space Grotesk",sans-serif;letter-spacing:-.05em}
+.pv .bars{display:flex;align-items:flex-end;gap:6px;height:54px}.pv .bars i{flex:1;border-radius:6px;background:#18181b}
+@media(max-width:860px){.wr>a,.wr>button{grid-template-columns:2.2em minmax(0,1fr) auto 1.2em;gap:12px}.wr .k,.wr .y{display:none}.wd .in{grid-template-columns:1fr;padding-left:2.6em}}
+@media (hover:none){.pv{display:none}}
 </style>
 <section class="sec wrap" id="work">
-  <div class="head"><div><span class="mono">Selected work</span><h2>Work that moved the numbers</h2></div>
-    <div class="side"><p>Four projects, each told as problem, approach and result. The KKBOX story has a full case study with interactive charts.</p><a class="pill" href="kkbox.html">Read the KKBOX case study <span aria-hidden="true">→</span></a></div></div>
-  <div class="cases" id="cases"></div>
-  <p class="mono" style="color:var(--soft);margin-top:16px">Write-ups drafted from my resume. Process images to follow.</p>
+  <div class="sh up"><div><span class="meta">01 — Selected work</span><h2 style="margin-top:10px">Work that moved the numbers</h2></div><p>Hover a project for a preview. KKBOX opens a full data story; the others expand in place.</p></div>
+  <ul class="wl" id="wl"></ul>
+  <div class="pv" id="pv" aria-hidden="true"><span class="meta" id="pvk" style="color:#18181bb0"></span><div><div class="n" id="pvn"></div><div class="bars" id="pvb"></div></div></div>
 </section>
 
 <style>
-.projs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.proj{background:var(--panel);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;border:1.2px solid var(--line)}
-.proj .top{display:flex;justify-content:space-between;align-items:center}
-.proj .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}.proj .ic svg{width:22px;height:22px}
-.st{font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1.2px solid var(--line);color:var(--soft)}
-.st.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.proj .pr{font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.proj h3{font-size:20px}.proj p{font-size:15px;color:var(--soft)}
-.proj ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px}
-.proj .metric{margin-top:auto;background:var(--sage);border-radius:16px;padding:10px 14px;font-size:14px}
-.proj .metric b{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
-.proj .pill{align-self:flex-start;white-space:normal;min-height:44px;padding:8px 18px}
-@media(max-width:1150px){.projs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.projs{grid-template-columns:1fr}}
+.lab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.lc{border-radius:20px;padding:20px;background:var(--card);display:flex;flex-direction:column;gap:10px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.lc:hover{transform:translateY(-4px)}
+.lc .top{display:flex;justify-content:space-between;align-items:center}
+.lc .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}.lc .ic svg{width:20px;height:20px}
+.st{font:400 11px "JetBrains Mono",monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}.st.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lc p{font-size:14px;color:var(--soft)}
+.lc .m{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.lc .m b{display:block;font:400 11px "JetBrains Mono",monospace;color:var(--soft);margin-bottom:2px}
+.lc a{font-weight:600;font-size:14px;color:var(--blue);text-decoration:none}.lc a:hover{text-decoration:underline}
+@media(max-width:1100px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.lab{grid-template-columns:1fr}}
 </style>
-<section class="sec wrap" id="projects">
-  <div class="head"><div><span class="mono">Side projects</span><h2>Building with AI and data</h2></div>
-    <div class="side"><p>One shipped, three in the works. Each one ships with a demo, an evaluation and open code.</p></div></div>
-  <div class="projs" id="projs"></div>
+<section class="sec wrap" id="lab">
+  <div class="sh up"><div><span class="meta">02 — Lab</span><h2 style="margin-top:10px">Things I'm building with AI</h2></div><p>One shipped, three in progress. Each ships with a demo, an evaluation and open code.</p></div>
+  <div class="lab" id="labg"></div>
 </section>
 
 <style>
-.dark{background:var(--blk);color:#ecebe5;border-radius:28px;padding:clamp(18px,2.6vw,30px)}
-.dark .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.dark .tag{color:#ecebe5}
-.dark .mono{color:#8d8b82}
-.fig{position:relative;min-height:330px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-top:24px}
+.ac{border-radius:22px;padding:clamp(20px,2.4vw,28px);background:var(--card)}
+.ac.story{grid-column:span 7}.ac.how{grid-column:span 5}.ac.chat{grid-column:span 7;background:#18181b;color:#f2f2ee}.ac.kit{grid-column:span 5}
+.ac.nums{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:transparent;padding:0}
+.ac.nums div{border-top:1px solid var(--ink);padding-top:12px}
+.ac.nums b{display:block;font:500 clamp(36px,4.4vw,56px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.ac.nums span{font-size:14px;color:var(--soft)}
+.story p{font-size:17px;line-height:1.65}.story p+p{margin-top:14px}
+.how ol{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:h}
+.how li{counter-increment:h;display:grid;grid-template-columns:2em 1fr;gap:6px;font-size:15px}
+.how li::before{content:"0" counter(h);font:400 12px "JetBrains Mono",monospace;color:var(--blue);padding-top:3px}
+.how li b{display:block;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.log{min-height:150px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:14px 0 12px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14px;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:var(--blue);color:#fff}.msg.a{align-self:flex-start;background:#26262a}
+.qch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.qch button{font:500 13px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #3a3a3e;background:transparent;color:#f2f2ee;cursor:pointer}.qch button:hover{border-color:#f2f2ee}
+form.ask{display:flex;gap:6px;background:#26262a;border-radius:999px;padding:5px}
+form.ask input{flex:1;font:16px Inter,sans-serif;min-height:42px;padding:0 14px;border:0;background:transparent;color:#f2f2ee}form.ask input:focus{outline:none}
+form.ask:focus-within{box-shadow:0 0 0 2px var(--blue)}
+form.ask button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:#f2f2ee;color:#18181b;font:600 14px Inter,sans-serif;cursor:pointer}form.ask button:disabled{opacity:.5}
+@media(max-width:900px){.ac.story,.ac.how,.ac.chat,.ac.kit{grid-column:1/-1}.ac.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="sec wrap" id="career">
-  <div class="head"><div><span class="mono">Career</span><h2>Six years, from Taipei to Canberra</h2></div>
-    <div class="side"><p>From CRM at a music app to founding a studio to consulting projects in Canberra. Hover a bar or a result for detail.</p></div></div>
-  <div class="dark"><div class="dh"><span class="tag">Timeline</span><span class="mono">2020 → 2027</span></div>
-    <div class="fig"><svg id="tl" role="img" aria-label="Career timeline from KKBOX in 2020 to Innovation Central Canberra in 2026"></svg></div></div>
-</section>
-
-<style>
-.chat{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.log{min-height:300px;max-height:440px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:8px 2px}
-.msg{max-width:82%;padding:11px 16px;border-radius:20px;font-size:15px;white-space:pre-wrap}
-.msg.u{align-self:flex-end;background:#f7f6f1;color:#121210}
-.msg.a{align-self:flex-start;background:#22221f;color:#ecebe5}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:500 14px "Plus Jakarta Sans",sans-serif;min-height:38px;padding:0 14px;border-radius:999px;border:1.2px solid #4a4943;background:transparent;color:#ecebe5;cursor:pointer}
-.chips button:hover{border-color:#ecebe5}
-form.ask{display:flex;gap:8px;background:#22221f;border-radius:999px;padding:6px}
-form.ask input{flex:1;font:16px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 16px;border:0;background:transparent;color:#ecebe5}
-form.ask input:focus{outline:none}form.ask:focus-within{box-shadow:0 0 0 2px var(--orange)}
-form.ask button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#f7f6f1;color:#121210;font:500 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
-form.ask button:disabled{opacity:.5}
-</style>
-<section class="sec wrap" id="ask">
-  <div class="head"><div><span class="mono">Ask Mori</span><h2>Ask my resume anything</h2></div>
-    <div class="side"><p>A small AI assistant built into this page. It answers only from my resume, and says so when something isn't there.</p></div></div>
-  <div class="dark chat">
-    <div class="dh"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag">Ask Mori</span><span class="mono">Resume assistant</span></div><span class="mono">Reads my resume · changes nothing</span></div>
-    <div class="log" id="log" aria-live="polite"><div class="msg a">Hi! Ask me anything about Mori's experience, skills or projects.</div></div>
-    <div class="chips" id="chips"></div>
-    <form class="ask" id="askf"><label for="q" style="position:absolute;left:-9999px">Your question</label><input id="q" autocomplete="off" placeholder="What has Mori automated?"><button id="send">Ask</button></form>
-    <p class="mono" style="margin:0 6px">AI-generated from the resume · may be imperfect</p>
+<section class="sec wrap" id="about">
+  <div class="sh up"><div><span class="meta">03 — About</span><h2 style="margin-top:10px">A bit about how I got here</h2></div></div>
+  <div class="ab">
+    <div class="ac nums up">
+      <div><b data-c>5+</b><span>years in data-driven CRM and operations</span></div>
+      <div><b data-c>700+</b><span>clients' data analysed at my studio</span></div>
+      <div><b data-c>3×</b><span>email sign-up completion at KKBOX</span></div>
+      <div><b data-c>2</b><span>markets: Taiwan and Australia</span></div>
+    </div>
+    <div class="ac story up"><span class="meta">The short story</span>
+      <p style="margin-top:12px">I studied political science at National Taiwan University, which taught me to ask why people behave the way they do. At KKBOX I started answering that with data: funnels, surveys and A/B tests that turned confused visitors into listeners.</p>
+      <p>At AsiaYo I ran campaign analytics across markets, then founded Induo Studio, a career-consulting studio where I analysed 700+ clients' data and automated away almost half the admin. Now I'm in Canberra, finishing a Master of IT on scholarship and consulting with Innovation Central Canberra.</p></div>
+    <div class="ac how up"><span class="meta">How I work</span>
+      <ol><li><span><b>Ask before I optimise</b>Funnels show where people leave; asking them shows why.</span></li>
+      <li><span><b>Treat words as product</b>A clearer sentence often beats a new feature.</span></li>
+      <li><span><b>Measure behaviour, not clicks</b>What people do next is the real result.</span></li></ol></div>
+    <div class="ac chat up"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="meta" style="color:#9d9d97">Ask my resume · AI demo</span><span class="meta" style="color:#9d9d97">Answers from my resume only</span></div>
+      <div class="log" id="log" aria-live="polite"><div class="msg a">Hi! Ask me anything about Mori's experience, skills or projects.</div></div>
+      <div class="qch" id="chips"></div>
+      <form class="ask" id="askf"><label for="q" style="position:absolute;left:-9999px">Your question</label><input id="q" autocomplete="off" placeholder="What has Mori automated?"><button id="send">Ask</button></form></div>
+    <div class="ac kit up"><span class="meta">Toolkit</span><div id="kit"></div></div>
   </div>
 </section>
 
 <style>
-.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.kitc{border-radius:24px;padding:22px;background:var(--panel);border:1.2px solid var(--line)}
-.kitc h3{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.kitc h3 i{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
-.kitc ul{list-style:none;margin:0;padding:0;display:grid}
-.kitc li{padding:10px 0;border-top:1.2px solid var(--line);font-size:15px;font-weight:500}
-.kitc li span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
-@media(max-width:1000px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.kit{grid-template-columns:1fr}}
+.xl{list-style:none;margin:0;padding:0}
+.xr{border-bottom:1px solid var(--line)}
+.xr summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 11em 1.5em;gap:16px;align-items:baseline;padding:22px 4px;cursor:pointer}
+.xr summary::-webkit-details-marker{display:none}
+.xr summary:hover h3{color:var(--blue)}
+.xr .co{color:var(--soft)}.xr .dt{text-align:right;white-space:nowrap}
+.xr .pl{transition:transform .3s;text-align:right}.xr[open] .pl{transform:rotate(45deg)}
+.xr ul{margin:0 0 22px;padding-left:20px;display:grid;gap:5px;max-width:70ch;color:var(--soft);font-size:15px}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.edu div{border-top:1px solid var(--ink);padding-top:14px;font-size:15px}
+.edu p{margin-top:8px}
+@media(max-width:760px){.xr summary{grid-template-columns:minmax(0,1fr) 1.2em}.xr .co,.xr .dt{grid-column:1;text-align:left}.xr .pl{grid-row:1;grid-column:2}.edu{grid-template-columns:1fr}}
 </style>
-<section class="sec wrap" id="toolkit">
-  <div class="head"><div><span class="mono">Toolkit</span><h2>What I work with</h2></div>
-    <div class="side"><p>Grouped by what each tool does in my work, with where I've used it.</p></div></div>
-  <div class="kit" id="kit"></div>
-</section>
-
-<style>
-.tbl{width:100%;border-collapse:collapse;font-size:15px}
-.tbl th{font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#8d8b82;text-align:left;padding:12px 10px;border-bottom:1px solid #34332e}
-.tbl td{padding:16px 10px;border-bottom:1px solid #2a2a26;vertical-align:top}
-.tbl tr:last-child td{border-bottom:0}
-.tbl td.n{font:500 13px "JetBrains Mono",monospace;color:var(--olive);width:3em}
-.tbl td.d{font:400 13px "JetBrains Mono",monospace;color:#b5b3a8;white-space:nowrap}
-.tbl td.o{color:#b5b3a8}
-.tbl tbody tr{transition:background .2s}.tbl tbody tr:hover{background:#1d1d1a}
-.tbl ul{margin:0;padding-left:16px;color:#cfcdc3;font-size:14px;display:grid;gap:3px}
-.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
-.edu>div{border-radius:24px;padding:22px}
-.edu h3{font-size:19px;margin-bottom:10px}.edu p{font-size:15px;margin-bottom:8px}
-.edu .mono{display:block;margin-bottom:12px;opacity:.75}
-@media(max-width:900px){.edu{grid-template-columns:1fr}}
-@media(max-width:700px){.tbl thead{display:none}.tbl tr{display:grid;padding:12px 0;border-bottom:1px solid #2a2a26}.tbl td{border:0;padding:3px 6px}.tbl td.n{width:auto}}
-</style>
-<section class="sec wrap" id="resume">
-  <div class="head"><div><span class="mono">Resume</span><h2>Every role, in one view</h2></div>
-    <div class="side"><p>The full record behind everything above.</p></div></div>
-  <div class="dark"><div class="dh"><span class="tag">Experience</span><span class="mono">5 roles · 2020 – 2026</span></div>
-    <table class="tbl"><thead><tr><th>#</th><th>Role</th><th>Company</th><th>Dates</th><th>Highlights</th></tr></thead><tbody id="jobs"></tbody></table></div>
-  <div class="edu">
-    <div style="background:var(--lav);color:#1d1430"><span class="mono">Education</span><p><b>Master of Information Technology &amp; Systems</b><br>University of Canberra · 2025–2027<br>GPA 6.5 / 7.0 · Academic Scholarship for Academic Excellence</p><p><b>Bachelor of Arts in Political Science</b><br>National Taiwan University · 2020</p></div>
-    <div style="background:var(--olive);color:#1f1d05"><span class="mono">Certificates</span><p>AWS Certified AI Practitioner</p><p>Google Project Management Certificate</p><p>DataCamp Introduction to SQL</p></div>
-    <div style="background:var(--sage)"><span class="mono">Community</span><p>Information Tent / Precinct Assistant</p><p style="color:var(--soft)">National Multicultural Festival 2026</p></div>
+<section class="sec wrap" id="experience">
+  <div class="sh up"><div><span class="meta">04 — Experience</span><h2 style="margin-top:10px">Where I've worked</h2></div><p>Open a role for the details.</p></div>
+  <ul class="xl" id="xl"></ul>
+  <div class="edu up">
+    <div><span class="meta">Education</span><p><b>Master of Information Technology &amp; Systems</b><br>University of Canberra · 2025–2027<br><span style="color:var(--soft)">GPA 6.5 / 7.0 · Academic Scholarship for Academic Excellence</span></p><p><b>BA, Political Science</b><br>National Taiwan University · 2020</p></div>
+    <div><span class="meta">Certificates</span><p>AWS Certified AI Practitioner</p><p>Google Project Management Certificate</p><p>DataCamp Introduction to SQL</p></div>
+    <div><span class="meta">Community</span><p>Information Tent / Precinct Assistant<br><span style="color:var(--soft)">National Multicultural Festival 2026</span></p></div>
   </div>
 </section>
 
 <style>
-.contact{margin:clamp(64px,9vw,128px) 8px 8px;border-radius:28px;background:var(--orange);color:#2a0d02;padding:clamp(28px,5vw,64px) max(4vw,20px)}
-.contact .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
-.contact h2{font-size:clamp(38px,5.4vw,72px)}
-.contact dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0;background:#f7f6f1;border-radius:22px;padding:20px 22px;font-size:15px;color:#121210}
-.contact dt{font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#5f5e57;padding-top:3px}.contact dd{margin:0;font-weight:500}
-.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px max(4vw,20px) 26px;color:var(--soft)}
-@media(max-width:800px){.contact .in{grid-template-columns:1fr}}
+.ct{padding-bottom:40px}
+.ct h2{font-size:clamp(48px,9vw,128px);letter-spacing:-.055em;line-height:.9}
+.ct h2 a{text-decoration:none}.ct h2 a span{color:var(--blue)}
+.ct .rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.ct .rows div{border-top:1px solid var(--line);padding-top:12px}
+.ct .rows b{display:block;font-weight:500;margin-top:4px}
+.ft{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px}
+@media(max-width:760px){.ct .rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="contact" id="contact"><div class="in">
-  <div><span class="mono" style="display:block;margin-bottom:16px">Contact</span><h2>Let's make your data impossible to ignore</h2></div>
-  <dl><dt>Email</dt><dd>your-email-here</dd><dt>LinkedIn</dt><dd>your-linkedin-here</dd><dt>GitHub</dt><dd>your-github-here</dd><dt>Based in</dt><dd>Canberra, Australia</dd></dl>
-</div></section>
-<div class="foot mono"><span>© 2026 Mori Chang</span><span>Designed and built with care, and a little help from AI</span></div>
+<section class="sec wrap ct" id="contact">
+  <span class="meta">05 — Contact</span>
+  <h2 style="margin-top:16px"><a href="#contact">Let's talk <span>data.</span></a></h2>
+  <div class="rows"><div><span class="meta">Email</span><b>your-email-here</b></div><div><span class="meta">LinkedIn</span><b>your-linkedin-here</b></div><div><span class="meta">GitHub</span><b>your-github-here</b></div><div><span class="meta">Based in</span><b>Canberra, Australia</b></div></div>
+  <div class="ft meta"><span>© 2026 Mori Chang</span><span>Designed and built by me, with a little help from AI</span></div>
+</section>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- dashboard tabs ---------- */
-const views=[
- {k:'Overview',big:'5+',sub:'years turning customer data into decisions',rows:[['Onboarding completion · KKBOX','+39%',39],['Customer engagement · AsiaYo','+31%',31],['Manual admin effort · Induo Studio','−45%',45],['Clients analysed · Induo Studio','700+',70]]},
- {k:'KKBOX',big:'+148%',sub:'visitor music MAU, Q1 → Q2 2021',rows:[['Email sign-up completion','16.7 → 49%',49],['Lossless audio switched on','11.6 → 25.4%',25.4],['Email verification step','45.5 → 92.7%',92.7],['Onboarding completion','+39%',39]]},
- {k:'AsiaYo',big:'+31%',sub:'customer engagement across markets',rows:[['Campaign KPI dashboards','Multi-market',80],['Customer segmentation','Targeting',65],['CRM + digital analytics','Integrated',72]]},
- {k:'Induo Studio',big:'−45%',sub:'manual admin effort after automation',rows:[['Clients\' data analysed','700+',70],['Automation','n8n · Make',45],['KPI reporting framework','Built',60]]}];
-const tabs=document.getElementById('tabs'),drows=document.getElementById('drows'),dbig=document.getElementById('dbig'),dsub=document.getElementById('dsub');
-tabs.innerHTML=views.map((v,i)=>`<button role="tab" id="t${i}" aria-selected="${i==0}" data-i="${i}">${esc(v.k)}</button>`).join('');
-const showView=i=>{const v=views[i];
-  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j==i));
-  dbig.textContent=v.big;dsub.textContent=v.sub;
-  drows.innerHTML=v.rows.map(([n,val,w])=>`<div class="row" tabindex="0" data-tip="${esc(n+': '+val)}"><div class="lab"><span>${esc(n)}</span><b>${esc(val)}</b></div><div class="trk"><i style="width:0" data-w="${w}"></i></div></div>`).join('');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>drows.querySelectorAll('i').forEach(x=>x.style.width=x.dataset.w+'%')))};
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showView(+b.dataset.i)});
-tabs.addEventListener('keydown',e=>{const cur=+document.activeElement.dataset.i;if(isNaN(cur))return;let n=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:null;if(n===null)return;n=(n+views.length)%views.length;tabs.children[n].focus();showView(n)});
-showView(0);
+/* clock */
+const clock=document.getElementById('clock');
+const tick=()=>{try{clock.textContent=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Sydney',hour:'numeric',minute:'2-digit'}).format(new Date())}catch(e){clock.textContent=''}};
+tick();setInterval(tick,30000);
 
-/* ---------- marquee ---------- */
-const tools=['Python','R','SQL','Tableau','Excel','n8n','Make','ChatGPT','Claude','AWS AI','Google Analytics','A/B testing'];
-document.getElementById('marq').innerHTML=[...tools,...tools].map(t=>`<span>${esc(t)}</span>`).join('');
+/* work list */
+const work=[
+ {t:'Turning visitors into listeners',co:'KKBOX',k:'CRM · Growth · Product',y:'2021–22',v:'+148%',col:'#dbe6ff',bars:[30,52,66,100],url:'kkbox.html',pk:'Visitor music MAU, Q1 → Q2'},
+ {t:'Automating a consulting studio',co:'Induo Studio',k:'Founder · Automation',y:'2023–25',v:'−45%',col:'#ffdccc',bars:[100,82,66,55],pk:'Manual admin effort',
+  p:'A growing studio serving 700+ clients ran on manual admin and scattered customer data.',a:'Analysed CRM and operational data to find workflow bottlenecks, then built n8n and Make automations and a KPI dashboard framework for engagement, conversion and operations.'},
+ {t:'Brisbane Airbnb pricing patterns',co:'University of Canberra',k:'Analysis · R · Python',y:'2025',v:'EDA',col:'#eef3c8',bars:[40,72,55,88,63],pk:'End-to-end analysis',
+  p:'What drives Airbnb prices across Brisbane, and how do property features and location interact?',a:'Cleaned and transformed a real-world listings dataset in R/Python, ran exploratory and statistical analysis on pricing, property and location, and presented the findings in visualisations and a technical report.'},
+ {t:'Membership insight and EdTech fit',co:'Innovation Central Canberra',k:'Consulting · Systems',y:'2026',v:'2 projects',col:'#e6e1fb',bars:[60,60,85,85],pk:'Consulting internships',
+  p:'An innovation hub needed evidence on member behaviour, and a clear view of how Cisco Vidcast, Canvas and Echo360 fit together.',a:'Analysed membership and market data for strategic recommendations; built system inventories, interoperability matrices and workflow models, and scored platforms on functionality, accessibility, security, analytics and integration.'}];
+const wl=document.getElementById('wl');
+wl.innerHTML=work.map((w,i)=>{
+  const head=`<span class="meta">0${i+1}</span><span class="t">${esc(w.t)}</span><span class="k">${esc(w.co)} · ${esc(w.k)}</span><span class="v">${esc(w.v)}</span><span class="meta y">${esc(w.y)}</span><span class="ar" aria-hidden="true">${w.url?'→':'+'}</span>`;
+  return w.url?`<li class="wr up" data-i="${i}"><a href="${esc(w.url)}">${head}</a></li>`
+   :`<li class="wr up" data-i="${i}"><button aria-expanded="false" aria-controls="wd${i}">${head}</button><div class="wd" id="wd${i}"><div><div class="in"><span></span><p><b>Problem</b>${esc(w.p)}</p><p><b>Approach</b>${esc(w.a)}</p></div></div></div></li>`}).join('');
+wl.addEventListener('click',e=>{const b=e.target.closest('button[aria-controls]');if(!b)return;const li=b.parentElement,open=!li.classList.contains('open');li.classList.toggle('open',open);b.setAttribute('aria-expanded',open)});
+/* hover preview */
+const pv=document.getElementById('pv'),pvn=document.getElementById('pvn'),pvk=document.getElementById('pvk'),pvb=document.getElementById('pvb');
+let cur=-1;
+wl.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const li=e.target.closest('.wr');if(!li){pv.classList.remove('on');cur=-1;return}
+  const i=+li.dataset.i;if(i!==cur){cur=i;const w=work[i];pv.style.background=w.col;pvn.textContent=w.v;pvk.textContent=w.pk;pvb.innerHTML=w.bars.map(h=>`<i style="height:${h}%"></i>`).join('')}
+  pv.style.left=Math.min(innerWidth-320,e.clientX+24)+'px';pv.style.top=Math.max(12,Math.min(innerHeight-230,e.clientY-105))+'px';pv.classList.add('on')});
+wl.addEventListener('pointerleave',()=>{pv.classList.remove('on');cur=-1});
 
-/* ---------- scroll-reveal statement ---------- */
-const say=document.getElementById('say');
-say.innerHTML=say.textContent.split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ');
-const ws=[...say.querySelectorAll('.w')];
-const reveal=()=>{const r=say.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*0.85-r.top)/(r.height+vh*0.35)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)ws.forEach(w=>w.classList.add('on'));else{addEventListener('scroll',reveal,{passive:true});reveal()}
-
-/* ---------- timeline ---------- */
-const roles=[
- {lane:0,a:2020.58,b:2022.42,t:'KKBOX',s:'KKBOX',r:'CRM Marketing Specialist',f:'#b3a6d8'},
- {lane:0,a:2022.5,b:2023.83,t:'AsiaYo',s:'AsiaYo',r:'Marketing Specialist',f:'#9fbfdc'},
- {lane:0,a:2023.84,b:2025.67,t:'Induo Studio',s:'Induo',r:'Founder & Marketing Director',f:'#c4bd4a'},
- {lane:1,a:2025.0,b:2027.95,t:'Master of IT & Systems · UC',s:'Master · UC',r:'GPA 6.5/7 · Scholarship',f:'#3a3934'},
- {lane:2,a:2026.42,b:2026.67,t:'ICN BA',s:'ICN',r:'Business Analysis Intern',f:'#ee6b3f'},
- {lane:2,a:2026.68,b:2026.92,t:'Cisco',s:'Cisco',r:'Vidcast Project Intern',f:'#f7f6f1'}];
-const dates=['Aug 2020 – May 2022','Jul 2022 – Oct 2023','Nov 2023 – Aug 2025','2025 – 2027','Jun – Aug 2026','Sep – Nov 2026'];
-const impacts=[{x:2021.5,v:'+39% onboarding',d:'KKBOX: onboarding completion up 39% after fixing the flow from behaviour data'},{x:2023.17,v:'+31% engagement',d:'AsiaYo: customer engagement up 31% by joining CRM and analytics insights'},{x:2024.75,v:'−45% manual work',d:'Induo Studio: manual admin cut by 45% with n8n and Make automations'}];
-const lanes=['INDUSTRY · TAIPEI','STUDY · CANBERRA','INTERNSHIPS'];
-const svg=document.getElementById('tl');
-const draw=()=>{
-  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
-  const narrow=W<520,L=4,R=4,x0=2020.4,x1=2028.05,X=v=>L+(v-x0)/(x1-x0)*(W-L-R);
-  const laneY=[H*.36,H*.62,H*.84],bh=narrow?26:32;
-  let o='';
-  for(let y=2021;y<=2027;y++){if(narrow&&y%2==0)continue;const x=X(y);o+=`<line x1="${x}" x2="${x}" y1="20" y2="${H-24}" stroke="#2c2b27"/><text x="${x}" y="${H-6}" text-anchor="middle" font-size="11" font-family="JetBrains Mono,monospace" fill="#8d8b82">${y}</text>`}
-  lanes.forEach((n,i)=>{o+=`<text x="${L}" y="${laneY[i]-bh/2-9}" font-size="10.5" letter-spacing="1" font-family="JetBrains Mono,monospace" fill="#8d8b82">${esc(n)}</text>`});
-  roles.forEach((r,i)=>{
-    const x=X(r.a),w=Math.max(6,X(r.b)-x),y=laneY[r.lane]-bh/2,tc=r.lane==1?'#ecebe5':'#121210';
-    const lab=narrow?r.s:r.t,fits=lab.length*7.4+18<w;
-    o+=`<rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="${bh/2}" fill="${r.f}" tabindex="0" data-tip="${esc(r.t+' · '+r.r+' · '+dates[i])}"></rect>`;
-    if(fits)o+=`<text x="${x+14}" y="${y+bh/2+5}" font-size="13" font-weight="500" fill="${tc}" pointer-events="none">${esc(lab)}</text>`;
-    else if(r.lane==2){const up=i%2==0;o+=`<text x="${x+w/2}" y="${up?y-8:y+bh+16}" text-anchor="middle" font-size="12" fill="#ecebe5" pointer-events="none">${esc(r.s)}</text>`}
-  });
-  impacts.forEach((m,i)=>{
-    const x=X(m.x),y=laneY[0]-bh/2,top=34+(narrow?(i%2)*20:0),lab=narrow?m.v.split(' ')[0]:m.v,tw=lab.length*7.6+22;
-    const bx=Math.min(Math.max(x-tw/2,L),W-R-tw);
-    o+=`<line x1="${x}" x2="${x}" y1="${top+12}" y2="${y}" stroke="#ecebe5" stroke-width="1" stroke-dasharray="2 3"/>`;
-    o+=`<rect x="${bx}" y="${top-13}" width="${tw}" height="26" rx="13" fill="none" stroke="#ecebe5" tabindex="0" data-tip="${esc(m.d)}"/><text x="${bx+tw/2}" y="${top+4}" text-anchor="middle" font-size="12" font-family="JetBrains Mono,monospace" fill="#ecebe5" pointer-events="none">${esc(lab)}</text>`;
-  });
-  svg.innerHTML=o;
-};
-const ro=new ResizeObserver(draw);ro.observe(svg);
-
-/* ---------- case studies ---------- */
-const cases=[
- {i:'K',t:'Lifting onboarding at KKBOX',m:'CRM Marketing · 2020–2022',n:'+39%',nl:'onboarding completion',
-  p:'New users were dropping out of onboarding, and engagement across email, push and SMS was uneven.',
-  a:'Analysed large-scale behavioural data to find where onboarding broke down, ran A/B tests on customer messages, and built segmentation frameworks. Worked with product, engineering and data teams to turn findings into system changes.',
-  tags:['SQL','A/B testing','Segmentation'],url:'kkbox.html'},
- {i:'I',t:'Automating a consulting studio',m:'Induo Studio · Founder · 2023–2025',n:'−45%',nl:'manual admin',
-  p:'A growing studio serving 700+ clients ran on manual admin and scattered customer data.',
-  a:'Analysed CRM and operational data to find workflow bottlenecks, then built n8n and Make automations and a KPI dashboard framework for engagement, conversion and operations.',
-  tags:['n8n','Make','KPI dashboards']},
- {i:'A',t:'Brisbane Airbnb pricing patterns',m:'University of Canberra · 2025',n:'EDA',nl:'end to end',
-  p:'What drives Airbnb prices across Brisbane, and how do property features and location interact?',
-  a:'Cleaned and transformed a real-world listings dataset in R/Python, ran exploratory and statistical analysis on pricing, property and location, and presented the findings in visualisations and a technical report.',
-  tags:['R','Python','Data viz']},
- {i:'C',t:'Membership insight & EdTech fit',m:'Innovation Central Canberra · 2026',n:'2',nl:'consulting projects',
-  p:'An innovation hub needed evidence on member behaviour, and a clear view of how Cisco Vidcast, Canvas and Echo360 fit together.',
-  a:'Analysed membership and market data for strategic recommendations; built system inventories, interoperability matrices and workflow models, and scored platforms on functionality, accessibility, security, analytics and integration.',
-  tags:['Business analysis','Systems']}];
-document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case">
-  <div class="top"><span class="tag">${esc(c.m)}</span></div>
-  <h3>${esc(c.t)}</h3>
-  <div class="num">${esc(c.n)}<small>${esc(c.nl)}</small></div><p>${esc(c.p)}</p>
-  <div class="ctags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-  <details><summary>How I did it</summary><p style="margin-top:6px">${esc(c.a)}</p></details>
-  ${c.url?`<a class="pill sm" href="${esc(c.url)}">Read the full case study <span aria-hidden="true">→</span></a>`:''}</article>`).join('');
-
-/* ---------- side projects ---------- */
+/* lab */
 const icons={
  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="#1c1420" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
  chat:'<path d="M4 5h16v11H9l-5 4z" stroke="#1c1420" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M8 10h8" stroke="#1c1420" stroke-width="2.2" stroke-linecap="round"/>',
@@ -391,31 +299,38 @@ const projs=[
   p:'Ask a question in plain English; it writes the SQL, runs it on a multi-table e-commerce database and explains the chart.',
   l:['Schema-aware prompting with retry on SQL errors','Read-only database access and logging','Python API, deployed demo and architecture diagram'],
   m:'SQL accuracy on a 50-question test set, plus latency and cost per query'}];
-document.getElementById('projs').innerHTML=projs.map(p=>`<article class="proj">
-  <div class="top"><span class="ic" style="background:${p.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[p.ic]}</svg></span><span class="st${p.on?' on':''}">${esc(p.st)}</span></div>
-  <span class="pr">${esc(p.pr.replace('Proves: ',''))}</span><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p>
-  <ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  <div class="metric"><b>${esc(p.mk||'How it will be measured')}</b>${esc(p.m)}</div>
-  ${p.url?`<a class="pill b" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.ul)} <span aria-hidden="true">↗</span></a>`:''}</article>`).join('');
+document.getElementById('labg').innerHTML=projs.map(p=>`<article class="lc up">
+  <div class="top"><span class="ic" style="background:${p.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[p.ic]}</svg></span><span class="st${p.st==='Shipped'?' on':''}">${esc(p.st)}</span></div>
+  <span class="meta">${esc(p.pr.replace('Proves: ',''))}</span><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p>
+  <div class="m"><b>${esc(p.mk||'How it will be measured')}</b>${esc(p.m)}</div>
+  ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.ul)} ↗</a>`:''}</article>`).join('');
 
-/* ---------- toolkit ---------- */
+/* toolkit chips */
 const kit=[
  ['Analysis','var(--lilac)',[['Python','Airbnb EDA, data cleaning'],['R','Statistical analysis'],['SQL','Customer and CRM data'],['A/B testing','Campaigns at KKBOX']]],
  ['Visualisation','var(--coral)',[['Tableau','Dashboards and KPI reporting'],['Excel','Reporting and modelling'],['Data storytelling','Reports and stakeholder decks']]],
  ['Automation & AI','var(--lime)',[['n8n','Workflow automation'],['Make','CRM and web integrations'],['Generative AI tools','Research and analysis workflows']]],
  ['Certificates','#c58bd0',[['AWS Certified AI Practitioner',''],['Google Project Management',''],['DataCamp Intro to SQL','']]]];
-document.getElementById('kit').innerHTML=kit.map(([h,col,items])=>`<div class="kitc"><h3><i style="background:${col}"></i>${esc(h)}</h3><ul>${items.map(([a,b])=>`<li>${esc(a)}${b?`<span>${esc(b)}</span>`:''}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('kit').innerHTML=kit.map(([h,,items])=>`<div style="margin-top:14px"><span style="font-weight:600;font-size:14px">${esc(h)}</span><div class="chips" style="margin-top:8px">${items.map(([a])=>`<span>${esc(a)}</span>`).join('')}</div></div>`).join('');
 
-/* ---------- resume table ---------- */
+/* experience */
 const jobs=[
  ['Cisco Vidcast Project Intern','Innovation Central Canberra','Sep – Nov 2026',['Investigated interoperability of Cisco Vidcast, Canvas and Echo360.','Built system inventories, interoperability matrices and workflow models.','Evaluated platforms on functionality, accessibility, security, analytics and integration.']],
  ['ICN Business Analysis Intern','Innovation Central Canberra','Jun – Aug 2026',['Analysed membership data for behaviour patterns, engagement trends and opportunities.','Ran quantitative and qualitative market, industry and competitor analysis.','Turned complex findings into reports, visualisations and stakeholder presentations.']],
  ['Founder & Marketing Director','Induo Studio (career consulting)','Nov 2023 – Aug 2025',['Analysed CRM and operational data across 700+ clients.','Built dashboards and KPI frameworks for engagement, conversion and operations.','Implemented n8n and Make automations, cutting manual admin effort by 45%.']],
  ['Marketing Specialist','AsiaYo','Jul 2022 – Oct 2023',['Built campaign KPI reports and dashboards across multiple markets.','Integrated CRM and digital analytics insights, contributing to a 31% engagement increase.','Ran segmentation analysis to improve targeting and resource allocation.']],
  ['CRM Marketing Specialist','KKBOX','Aug 2020 – May 2022',['Analysed large-scale behavioural data across email, push and SMS.','Applied A/B testing and statistical analysis to customer communications.','Improved onboarding flows, contributing to a 39% increase in completion.']]];
-document.getElementById('jobs').innerHTML=jobs.map(([h,o,w,l],i)=>`<tr><td class="n" data-l="#">#${i+1}</td><td data-l="Role">${esc(h)}</td><td class="o" data-l="Company">${esc(o)}</td><td class="d" data-l="Dates">${esc(w)}</td><td data-l="Highlights"><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></td></tr>`).join('');
+document.getElementById('xl').innerHTML=jobs.map(([h,o,w,l])=>`<li><details class="xr up"><summary><h3>${esc(h)}</h3><span class="co">${esc(o)}</span><span class="meta dt">${esc(w)}</span><span class="pl" aria-hidden="true">+</span></summary><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details></li>`).join('');
 
-/* ---------- Ask my resume ---------- */
+/* reveal + count-up */
+const ups=[...document.querySelectorAll('.up')];
+if(reduce||!('IntersectionObserver'in window))ups.forEach(u=>u.classList.add('in'));
+else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});ups.forEach(u=>io.observe(u))}
+const nums=[...document.querySelectorAll('[data-c]')];
+const count=n=>{const src=n.textContent,parts=src.split(/(\d+(?:\.\d+)?)/),t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1200),e=1-Math.pow(1-k,3);n.textContent=parts.map((p,i)=>i%2?Math.round(parseFloat(p)*e):p).join('');if(k<1)requestAnimationFrame(step);else n.textContent=src};requestAnimationFrame(step)};
+if(!reduce&&'IntersectionObserver'in window){const io2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){count(en.target);io2.unobserve(en.target)}}),{threshold:.5});nums.forEach(n=>io2.observe(n))}
+
+/* Ask my resume */
 const RESUME=`Mori Chang — Data analytics professional, 5+ years in business operations, CRM marketing and IT consulting. Tools: R, Python, SQL, Tableau, Excel, n8n, Make. Improved onboarding completion by 39% and reduced manual operational effort by 45%.
 EDUCATION: Master of Information Technology & Systems, University of Canberra, 2025–2027, GPA 6.5/7.0, Academic Scholarship for Academic Excellence. Academic project: Brisbane Airbnb data analysis & visualisation — cleaned/transformed real-world data in R/Python, EDA and statistical analysis of pricing, property characteristics and location, visualisations, technical report. Bachelor of Arts in Political Science, National Taiwan University, graduated 2020.
 EXPERIENCE: Cisco Vidcast Project Intern, Innovation Central Canberra, Sep–Nov 2026: interoperability of Cisco Vidcast, Canvas, Echo360; system inventories, interoperability matrices, workflow models; evaluated platforms on functionality, accessibility, security, analytics, integration.
@@ -427,7 +342,7 @@ CERTIFICATES: AWS Certified AI Practitioner; Google Project Management Certifica
 VOLUNTEER: National Multicultural Festival 2026, Information Tent Assistant / Precinct Assistant.`;
 const SYS=`You are the friendly resume assistant on Mori Chang's portfolio website. Answer the visitor's question using ONLY the resume below. Refer to Mori in the third person. Keep answers to 2–4 plain, warm sentences, no markdown. If the resume does not contain the answer, say it isn't covered in the resume and suggest contacting Mori directly. Never invent employers, numbers, dates or skills. Reply in the language the visitor writes in.\n\nRESUME:\n${RESUME}`;
 const log=document.getElementById('log'),form=document.getElementById('askf'),q=document.getElementById('q'),send=document.getElementById('send');
-const qs=['What did Mori achieve at KKBOX?','What has Mori automated?','Which data tools does Mori use?','Does Mori have AI experience?'];
+const qs=['What did Mori achieve at KKBOX?','What has Mori automated?','Does Mori have AI experience?'];
 document.getElementById('chips').innerHTML=qs.map((t,i)=>`<button type="button" data-i="${i}">${esc(t)}</button>`).join('');
 const hist=[];let busy=false,sampleP=null;
 const add=(cls,text)=>{const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
@@ -438,7 +353,7 @@ async function ask(text){
   try{
     sampleP=sampleP||(window.claude?.use?window.claude.use('sample'):Promise.resolve(null));
     const sample=await sampleP;
-    if(!sample){out.textContent='The live demo is moving to its own API backend and will be back soon. Meanwhile, everything it knows is in the Resume section below.';return}
+    if(!sample){out.textContent='The live demo is moving to its own API backend and will be back soon. Meanwhile, everything it knows is in the Experience section below.';return}
     hist.push({role:'user',content:hist.length?text:SYS+'\n\nVISITOR QUESTION: '+text});pushed=true;
     const r=await sample(hist,{modelTier:'quick',cache:false,onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight}});
     out.textContent=r.text;hist.push({role:'assistant',content:r.text});
@@ -449,46 +364,6 @@ async function ask(text){
 }
 form.addEventListener('submit',e=>{e.preventDefault();ask(q.value)});
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(qs[+b.dataset.i])});
-}
-</script>
-<style>
-.tt{position:fixed;z-index:50;pointer-events:none;max-width:260px;background:#1c1420;color:#fff;font:500 13px/1.45 "Plus Jakarta Sans",sans-serif;padding:8px 12px;border-radius:12px;box-shadow:0 10px 30px -10px #0006;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
-.tt.on{opacity:1;transform:none}
-[data-tip]{cursor:default}[data-tip]:focus-visible{outline:3px solid #b04bc0;outline-offset:2px}
-.grow{transition:width 1s cubic-bezier(.2,.8,.2,1),height 1s cubic-bezier(.2,.8,.2,1),opacity .2s}
-.hl:hover>*:not(:hover){opacity:.45;transition:opacity .2s}
-svg rect[data-tip]{transition:opacity .2s}svg:hover rect[data-tip]:not(:hover){opacity:.55}
-</style>
-<script>window.GROW_SEL='.no-grow';window.COUNT_SEL='.case .num';</script>
-<script>
-{
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* tooltip */
-const tt=document.createElement('div');tt.className='tt';tt.setAttribute('role','tooltip');document.body.appendChild(tt);
-let cur=null;
-const place=(x,y)=>{const r=tt.getBoundingClientRect();let l=x+14,t=y+16;if(l+r.width>innerWidth-8)l=x-r.width-14;if(t+r.height>innerHeight-8)t=y-r.height-12;tt.style.left=Math.max(8,l)+'px';tt.style.top=Math.max(8,t)+'px'};
-const show=(el,x,y)=>{cur=el;tt.textContent=el.getAttribute('data-tip');tt.classList.add('on');place(x,y)};
-const hide=()=>{cur=null;tt.classList.remove('on')};
-document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&e.pointerType!=='touch')show(el,e.clientX,e.clientY)});
-document.addEventListener('pointermove',e=>{if(cur&&e.pointerType!=='touch')place(e.clientX,e.clientY)});
-document.addEventListener('pointerout',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&!el.contains(e.relatedTarget))hide()});
-document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();show(el,r.left+r.width/2,r.top)}else hide()});
-document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();show(el,r.left+r.width/2,r.bottom)}});
-document.addEventListener('focusout',hide);addEventListener('scroll',()=>{if(cur&&matchMedia('(pointer:coarse)').matches)hide()},{passive:true});
-/* grow bars and count numbers when they scroll into view */
-if(!reduce&&'IntersectionObserver'in window){
-  const bars=[...document.querySelectorAll(window.GROW_SEL||'')];
-  bars.forEach(b=>{const v=b.style.height&&b.closest('.cols')?'height':'width';b.dataset.k=v;b.dataset.t=b.style[v];b.style[v]='0';b.classList.add('grow')});
-  const nums=[...document.querySelectorAll(window.COUNT_SEL||'')].filter(n=>{const t=n.firstChild;return t&&t.nodeType===3&&/\d/.test(t.nodeValue)});
-  const fmt=(v,d)=>d?v.toFixed(d):Math.round(v).toLocaleString('en-AU');
-  const count=n=>{const node=n.firstChild,src=node.nodeValue,parts=src.split(/(\d+(?:\.\d+)?)/),t0=performance.now();
-    const step=now=>{const k=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-k,3);node.nodeValue=parts.map((p,i)=>i%2?fmt(parseFloat(p)*e,(p.split('.')[1]||'').length):p).join('');if(k<1)requestAnimationFrame(step);else node.nodeValue=src};
-    requestAnimationFrame(step)};
-  nums.forEach(n=>{n.dataset.src=n.firstChild.nodeValue});
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;io.unobserve(el);
-    if(el.dataset.t!==undefined){requestAnimationFrame(()=>{el.style[el.dataset.k]=el.dataset.t})}else count(el)}),{threshold:.35});
-  bars.forEach(b=>io.observe(b));nums.forEach(n=>io.observe(n));
-}
 }
 </script>
 </body>
