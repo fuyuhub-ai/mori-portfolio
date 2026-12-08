@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mori Chang — Data analyst &amp; designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a person, not a product: first-person, calm, precise, a little warm.
    IDEA: a personal index card set large: name, who I am now, what I've made, how I think.
    PICTURE: the name itself, edge to edge, with a bento of small personal cards beside the intro.
    COLOUR and TYPE: off-white #f7f7f4, ink #18181b, electric blue #2f6bff, one warm note #ff7a45; Space Grotesk + Inter + JetBrains Mono.
    LAYOUT: 1240px column, generous air, hairline rules, lists over cards; bento only where it carries personal facts. */
-:root{color-scheme:light dark;--bg:light-dark(#f7f7f4,#111113);--ink:light-dark(#18181b,#f2f2ee);--soft:light-dark(#6b6b66,#9d9d97);--line:light-dark(#e2e1db,#2a2a2d);--card:light-dark(#efeee8,#1b1b1e);--blue:light-dark(#2f6bff,#5b8cff);--warm:#ff7a45;--lilac:light-dark(#e6e1fb,#2c2840);--lime:light-dark(#eef3c8,#2b2e1d);--coral:light-dark(#ffdccc,#3a2219);--sky:light-dark(#dbe6ff,#1d2640)}
+:root{color-scheme:light dark;--bg:light-dark(#fdf3e6,#1c1411);--ink:light-dark(#2b1a14,#fdf3e6);--soft:light-dark(#7a6558,#c3ae9f);--line:light-dark(#ead8c3,#3a2b24);--card:light-dark(#f8e6d0,#2a1f1a);--blue:light-dark(#5050c8,#8f8ff0);--warm:#f5522b;--or:#f5522b;--li:#d9a7e6;--in:#5050c8;--bu:#fbf3a6;--pe:#fcc6a3;--ma:#5e0a0a;--sk:#a9c8f5;--ol:#9aab0f;--lm:#c6e05a;--pk:#f784b0;--cr:#fff6ea;--dk:#2b1a14;--lilac:#d9a7e6;--lime:#c6e05a;--coral:#fcc6a3;--sky:#a9c8f5}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,4vw,48px)}h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
 p{margin:0}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
@@ -24,24 +24,37 @@ p{margin:0}a{color:inherit}
 .sec{padding-top:clamp(72px,10vw,140px)}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .sh p{color:var(--soft);max-width:44ch}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
 .btn.p{background:var(--ink);color:var(--bg)}.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .up{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.up.in{opacity:1;transform:none}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.shp{fill:currentColor;display:block}
+.sh .meta::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;background:var(--warm);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.spin{animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.up{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-flower" viewBox="-50 -50 100 100"><circle cx="24.0" cy="0.0" r="19"/><circle cx="12.0" cy="20.8" r="19"/><circle cx="-12.0" cy="20.8" r="19"/><circle cx="-24.0" cy="0.0" r="19"/><circle cx="-12.0" cy="-20.8" r="19"/><circle cx="12.0" cy="-20.8" r="19"/><circle r="22"/></symbol>
+<symbol id="s-scallop" viewBox="-50 -50 100 100"><circle cx="36.0" cy="0.0" r="10"/><circle cx="32.4" cy="15.6" r="10"/><circle cx="22.4" cy="28.1" r="10"/><circle cx="8.0" cy="35.1" r="10"/><circle cx="-8.0" cy="35.1" r="10"/><circle cx="-22.4" cy="28.1" r="10"/><circle cx="-32.4" cy="15.6" r="10"/><circle cx="-36.0" cy="0.0" r="10"/><circle cx="-32.4" cy="-15.6" r="10"/><circle cx="-22.4" cy="-28.1" r="10"/><circle cx="-8.0" cy="-35.1" r="10"/><circle cx="8.0" cy="-35.1" r="10"/><circle cx="22.4" cy="-28.1" r="10"/><circle cx="32.4" cy="-15.6" r="10"/><circle r="37"/></symbol>
+<symbol id="s-star" viewBox="-50 -50 100 100"><path d="M0 -48 C5 -9 9 -5 48 0 C9 5 5 9 0 48 C-5 9 -9 5 -48 0 C-9 -5 -5 -9 0 -48Z"/></symbol>
+<symbol id="s-burst" viewBox="-50 -50 100 100"><polygon points="0.0,-47.0 5.1,-25.5 18.0,-43.4 14.4,-21.6 33.2,-33.2 21.6,-14.4 43.4,-18.0 25.5,-5.1 47.0,0.0 25.5,5.1 43.4,18.0 21.6,14.4 33.2,33.2 14.4,21.6 18.0,43.4 5.1,25.5 0.0,47.0 -5.1,25.5 -18.0,43.4 -14.4,21.6 -33.2,33.2 -21.6,14.4 -43.4,18.0 -25.5,5.1 -47.0,0.0 -25.5,-5.1 -43.4,-18.0 -21.6,-14.4 -33.2,-33.2 -14.4,-21.6 -18.0,-43.4 -5.1,-25.5"/></symbol>
+<symbol id="s-cross" viewBox="-50 -50 100 100"><ellipse rx="13" ry="47" transform="rotate(45)"/><ellipse rx="13" ry="47" transform="rotate(-45)"/></symbol>
+<symbol id="s-clover" viewBox="-50 -50 100 100"><circle cx="22.0" cy="0.0" r="23"/><circle cx="0.0" cy="22.0" r="23"/><circle cx="-22.0" cy="0.0" r="23"/><circle cx="-0.0" cy="-22.0" r="23"/><circle r="16"/></symbol>
+<symbol id="s-daisy" viewBox="-50 -50 100 100"><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(0.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(45.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(90.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(135.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(180.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(225.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(270.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(315.0)"/></symbol>
+<symbol id="s-wavy" viewBox="-50 -50 100 100"><polygon points="0.0,-47.0 9.3,-34.8 23.5,-40.7 25.5,-25.5 40.7,-23.5 34.8,-9.3 47.0,0.0 34.8,9.3 40.7,23.5 25.5,25.5 23.5,40.7 9.3,34.8 0.0,47.0 -9.3,34.8 -23.5,40.7 -25.5,25.5 -40.7,23.5 -34.8,9.3 -47.0,0.0 -34.8,-9.3 -40.7,-23.5 -25.5,-25.5 -23.5,-40.7 -9.3,-34.8" stroke-linejoin="round" stroke-width="8" stroke="currentColor"/></symbol>
+</defs></svg>
 
 <style>
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px)}
 .bar .wrap{display:flex;align-items:center;gap:10px 24px;min-height:64px;flex-wrap:wrap}
-.bar .me{font:500 16px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+.bar .me{font:500 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;margin-right:auto}
 .bar nav{display:flex;gap:4px 20px;flex-wrap:wrap}
 .bar nav a{text-decoration:none;font-size:14px;color:var(--soft);padding:6px 0}.bar nav a:hover{color:var(--ink)}
 .avail{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
-.avail i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e88;animation:pulse 2.4s infinite}
+.avail i{width:8px;height:8px;border-radius:50%;background:#7fb82e;box-shadow:0 0 0 0 #7fb82e88;animation:pulse 2.4s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px #22c55e00}100%{box-shadow:0 0 0 0 #22c55e00}}
 @media(max-width:700px){.bar{position:static}.avail{display:none}}
 </style>
@@ -54,9 +67,10 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 <style>
 .hero{padding-top:clamp(28px,5vw,56px)}
 .hero .tl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.name{font:500 clamp(64px,16vw,228px)/.82 "Space Grotesk",sans-serif;letter-spacing:-.06em;margin:clamp(16px,2vw,28px) 0 clamp(28px,4vw,48px) -.04em;white-space:nowrap}
+.name{font:700 clamp(64px,15.5vw,220px)/.84 "Plus Jakarta Sans",sans-serif;letter-spacing:-.06em;margin:clamp(16px,2vw,28px) 0 clamp(28px,4vw,48px) -.04em;white-space:nowrap}
 .name span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.name span:nth-child(2){animation-delay:.08s;color:var(--blue)}
+.name span:nth-child(2){animation-delay:.08s;color:var(--warm);font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.03em;font-size:1.1em}
+.name .ns{display:inline-block;width:.32em;height:.32em;color:var(--in);vertical-align:.9em;margin-left:.06em}
 @keyframes rise{from{transform:translateY(40%);opacity:0}}
 .hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .intro p{font-size:clamp(19px,1.8vw,23px);line-height:1.45;letter-spacing:-.01em}
@@ -65,19 +79,24 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(118px,auto);gap:10px}
 .bx{border-radius:20px;padding:16px 18px;background:var(--card);display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .bx:hover{transform:translateY(-3px)}
-.bx b{font:500 22px/1.15 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.bx{position:relative;overflow:hidden}.bx>*{position:relative}
+.bx b{font:600 21px/1.18 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;max-width:85%}
+.bx .tsh{position:absolute;right:-14px;top:-14px;width:78px;height:78px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.bx:hover .tsh{transform:rotate(60deg) scale(1.12)}
+.bx.av{display:grid;place-items:center;min-height:260px}.bx.av .avs{position:absolute;width:74%;height:74%;left:13%;top:9%}
+.bx.av .avm{position:absolute;left:0;right:0;top:9%;height:74%;display:grid;place-items:center;font:italic 400 clamp(72px,9vw,120px)/1 "Instrument Serif",serif;color:var(--cr)}
 .bx.av{grid-row:span 2;padding:0;overflow:hidden;position:relative;background:var(--sky)}
 .bx.av svg{position:absolute;inset:0;width:100%;height:100%}
 .bx.av .meta{position:absolute;right:16px;bottom:14px;color:var(--ink)}
 .bx.bl{background:var(--blue);color:#fff}.bx.bl .meta{color:#ffffffb0}
 .bx.wm{background:var(--coral)}
-.clock{font:500 30px/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.clock{font:500 30px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.hg{grid-template-columns:1fr}}
 @media(max-width:420px){.bento{grid-template-columns:1fr}.bx.av{grid-row:auto;min-height:240px}}
 </style>
 <section class="hero wrap" id="top">
   <div class="tl meta"><span>Portfolio &amp; resume, 2026</span><span>Data analyst · Designer · AI builder</span></div>
-  <h1 class="name" aria-label="Mori Chang"><span>Mori</span> <span>Chang</span></h1>
+  <h1 class="name" aria-label="Mori Chang"><span>Mori</span> <span>Chang</span><svg class="ns spin" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star" x="0" y="0" width="100" height="100" class="shp"/></svg></h1>
   <div class="hg">
     <div class="intro">
       <p>I'm a data analyst who cares how insights look and land. For five years I've studied why people click, stay or leave, and turned the answers into products, messages and automations that move the numbers.</p>
@@ -85,21 +104,11 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
       <div class="cta"><a class="btn p" href="#work">Selected work <span aria-hidden="true">↓</span></a><a class="btn" href="#contact">Get in touch</a></div>
     </div>
     <div class="bento">
-      <div class="bx av" aria-label="Mori's monogram">
-        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <circle cx="210" cy="90" r="70" fill="var(--blue)" opacity=".9"/>
-          <rect x="40" y="150" width="34" height="90" rx="10" fill="var(--ink)"/>
-          <rect x="86" y="110" width="34" height="130" rx="10" fill="var(--ink)"/>
-          <rect x="132" y="170" width="34" height="70" rx="10" fill="var(--warm)"/>
-          <path d="M40 88 Q 110 40 180 76" stroke="var(--ink)" stroke-width="3" fill="none" stroke-dasharray="4 7" stroke-linecap="round"/>
-          <text x="210" y="112" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="64" font-weight="500" fill="#fff">M</text>
-        </svg>
-        <span class="meta">Mori · data × design</span>
-      </div>
-      <div class="bx bl"><span class="meta">Focus</span><b>Analytics, visualisation and AI tools</b></div>
-      <div class="bx"><span class="meta">Currently</span><b>Master of IT &amp; Systems, UC</b></div>
-      <div class="bx wm"><span class="meta" style="color:#7a3a1f">Track record</span><b style="color:#2b1206">+148% visitor listening at KKBOX</b></div>
-      <div class="bx"><span class="meta">Speaks</span><b>Data, design and plain English</b></div>
+      <div class="bx av" style="background:var(--li)" aria-label="Mori's monogram"><svg class="avs spin" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--or)"><use href="#s-scallop" width="100" height="100" class="shp"/></svg><span class="avm">M</span><span class="meta" style="color:var(--ma)">Mori · data × design</span></div>
+      <div class="bx " style="background:var(--in);color:var(--cr)"><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-star" width="100" height="100" class="shp"/></svg><span class="meta" style="color:inherit;opacity:.75">Focus</span><b>Analytics, visualisation and AI tools</b></div>
+      <div class="bx " style="background:var(--bu);color:var(--dk)"><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--in)"><use href="#s-flower" width="100" height="100" class="shp"/></svg><span class="meta" style="color:inherit;opacity:.75">Currently</span><b>Master of IT &amp; Systems</b></div>
+      <div class="bx " style="background:var(--or);color:var(--cr)"><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--li)"><use href="#s-cross" width="100" height="100" class="shp"/></svg><span class="meta" style="color:inherit;opacity:.75">Track record</span><b>+148% visitor listening at KKBOX</b></div>
+      <div class="bx " style="background:var(--pe);color:var(--ma)"><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--ma)"><use href="#s-daisy" width="100" height="100" class="shp"/></svg><span class="meta" style="color:inherit;opacity:.75">Speaks</span><b>Data, design and plain English</b></div>
     </div>
   </div>
 </section>
@@ -110,9 +119,9 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .wr>a,.wr>button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:3em minmax(0,1.6fr) minmax(0,1fr) 7em 7em 1.5em;gap:16px;align-items:center;padding:26px 4px;cursor:pointer;transition:padding .3s cubic-bezier(.2,.8,.2,1),color .2s}
 .wr>a:hover,.wr>button:hover{padding-left:14px;color:var(--blue)}
 .wr>a:focus-visible,.wr>button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
-.wr .t{font:500 clamp(20px,2.4vw,30px)/1.15 "Space Grotesk",sans-serif;letter-spacing:-.025em}
+.wr .t{font:500 clamp(20px,2.4vw,30px)/1.15 "Plus Jakarta Sans",sans-serif;letter-spacing:-.025em}
 .wr .k{color:var(--soft);font-size:14px}
-.wr .v{font:500 18px "Space Grotesk",sans-serif;text-align:right;white-space:nowrap}
+.wr .v{font:500 18px "Plus Jakarta Sans",sans-serif;text-align:right;white-space:nowrap}
 .wr .y{text-align:right}
 .wr .ar{transition:transform .3s}.wr>button[aria-expanded=true] .ar{transform:rotate(45deg)}
 .wd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
@@ -121,29 +130,31 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .wd .in{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr);gap:16px;padding:0 4px 28px;font-size:15px;color:var(--soft)}
 .wd .in b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px;font-size:14px}
 .pv{position:fixed;z-index:30;width:300px;height:210px;border-radius:20px;pointer-events:none;opacity:0;transform:scale(.9) rotate(-3deg);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -30px #0007;color:#18181b}
-.pv.on{opacity:1;transform:none}
-.pv .n{font:500 64px/1 "Space Grotesk",sans-serif;letter-spacing:-.05em}
-.pv .bars{display:flex;align-items:flex-end;gap:6px;height:54px}.pv .bars i{flex:1;border-radius:6px;background:#18181b}
+.pv.on{opacity:1;transform:none}.pv{overflow:hidden}.pv>*{position:relative}.pv .pvs{position:absolute;right:-22px;top:-22px;width:120px;height:120px}
+.pv .n{font:500 64px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.05em}
+.pv .bars{display:flex;align-items:flex-end;gap:6px;height:54px}.pv .bars i{flex:1;border-radius:6px;background:#2b1a14}
 @media(max-width:860px){.wr>a,.wr>button{grid-template-columns:2.2em minmax(0,1fr) auto 1.2em;gap:12px}.wr .k,.wr .y{display:none}.wd .in{grid-template-columns:1fr;padding-left:2.6em}}
 @media (hover:none){.pv{display:none}}
 </style>
 <section class="sec wrap" id="work">
   <div class="sh up"><div><span class="meta">01 — Selected work</span><h2 style="margin-top:10px">Work that moved the numbers</h2></div><p>Hover a project for a preview. KKBOX opens a full data story; the others expand in place.</p></div>
   <ul class="wl" id="wl"></ul>
-  <div class="pv" id="pv" aria-hidden="true"><span class="meta" id="pvk" style="color:#18181bb0"></span><div><div class="n" id="pvn"></div><div class="bars" id="pvb"></div></div></div>
+  <div class="pv" id="pv" aria-hidden="true"><svg class="pvs spin" viewBox="0 0 100 100"><use id="pvu" href="#s-flower" width="100" height="100" class="shp"/></svg><span class="meta" id="pvk" style="color:#18181bb0"></span><div><div class="n" id="pvn"></div><div class="bars" id="pvb"></div></div></div>
 </section>
 
 <style>
 .lab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
 .lc{border-radius:20px;padding:20px;background:var(--card);display:flex;flex-direction:column;gap:10px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.lc:hover{transform:translateY(-4px)}
+.lc:hover{transform:translateY(-4px) rotate(-.6deg)}
+.lc{color:#2b1a14}.lc:nth-child(1){background:var(--pe)}.lc:nth-child(2){background:var(--sk)}.lc:nth-child(3){background:var(--bu)}.lc:nth-child(4){background:var(--li)}
+.lc h3{color:#2b1a14}.lc .meta{color:#2b1a14b0}.lc .ic{background:var(--cr)!important}
 .lc .top{display:flex;justify-content:space-between;align-items:center}
 .lc .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}.lc .ic svg{width:20px;height:20px}
-.st{font:400 11px "JetBrains Mono",monospace;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}.st.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.lc p{font-size:14px;color:var(--soft)}
-.lc .m{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
-.lc .m b{display:block;font:400 11px "JetBrains Mono",monospace;color:var(--soft);margin-bottom:2px}
-.lc a{font-weight:600;font-size:14px;color:var(--blue);text-decoration:none}.lc a:hover{text-decoration:underline}
+.st{font:400 11px "JetBrains Mono",monospace;padding:4px 10px;border-radius:999px;border:1px solid #2b1a1440;color:#2b1a14}.st.on{background:#2b1a14;color:var(--cr);border-color:#2b1a14}
+.lc p{font-size:14px;color:#2b1a14c8}
+.lc .m{margin-top:auto;padding-top:12px;border-top:1px solid #2b1a1430;font-size:13px}
+.lc .m b{display:block;font:400 11px "JetBrains Mono",monospace;color:#2b1a14a0;margin-bottom:2px}
+.lc a{font-weight:600;font-size:14px;color:#2b1a14;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:3px}.lc a:hover{text-decoration:underline}
 @media(max-width:1100px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.lab{grid-template-columns:1fr}}
 </style>
 <section class="sec wrap" id="lab">
@@ -154,37 +165,40 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 <style>
 .ab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-top:24px}
 .ac{border-radius:22px;padding:clamp(20px,2.4vw,28px);background:var(--card)}
-.ac.story{grid-column:span 7}.ac.how{grid-column:span 5}.ac.chat{grid-column:span 7;background:#18181b;color:#f2f2ee}.ac.kit{grid-column:span 5}
+.ac.story{grid-column:span 7}.ac.how{grid-column:span 5}.ac.chat{grid-column:span 7;background:var(--ma);color:var(--cr)}.ac.kit{grid-column:span 5;background:var(--sk);color:var(--dk)}.ac.kit .meta{color:#2b1a14b0}
+.ac.how{background:var(--bu)!important;color:var(--dk)}.ac.how .meta{color:#2b1a14b0}.ac.how li::before{color:var(--or)!important}
 .ac.nums{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:transparent;padding:0}
-.ac.nums div{border-top:1px solid var(--ink);padding-top:12px}
-.ac.nums b{display:block;font:500 clamp(36px,4.4vw,56px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em}
-.ac.nums span{font-size:14px;color:var(--soft)}
+.ac.nums div{border-radius:22px;padding:20px;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}.ac.nums div>*{position:relative}
+.ac.nums div:nth-child(1){background:var(--or);color:var(--cr)}.ac.nums div:nth-child(2){background:var(--in);color:var(--cr)}.ac.nums div:nth-child(3){background:var(--lm);color:var(--dk)}.ac.nums div:nth-child(4){background:var(--pk);color:var(--dk)}
+.ac.nums .tsh{position:absolute;right:-16px;top:-16px;width:84px;height:84px;transition:transform .7s}.ac.nums div:hover .tsh{transform:rotate(60deg)}
+.ac.nums b{display:block;font:500 clamp(36px,4.4vw,56px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em}
+.ac.nums span{font-size:14px;opacity:.85}
 .story p{font-size:17px;line-height:1.65}.story p+p{margin-top:14px}
 .how ol{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:h}
 .how li{counter-increment:h;display:grid;grid-template-columns:2em 1fr;gap:6px;font-size:15px}
 .how li::before{content:"0" counter(h);font:400 12px "JetBrains Mono",monospace;color:var(--blue);padding-top:3px}
 .how li b{display:block;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.chips span{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.chips span{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--cr);color:var(--dk)}
 .log{min-height:150px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:14px 0 12px}
 .msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14px;white-space:pre-wrap}
-.msg.u{align-self:flex-end;background:var(--blue);color:#fff}.msg.a{align-self:flex-start;background:#26262a}
+.msg.u{align-self:flex-end;background:var(--or);color:var(--cr)}.msg.a{align-self:flex-start;background:#7a1c18}
 .qch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.qch button{font:500 13px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #3a3a3e;background:transparent;color:#f2f2ee;cursor:pointer}.qch button:hover{border-color:#f2f2ee}
-form.ask{display:flex;gap:6px;background:#26262a;border-radius:999px;padding:5px}
-form.ask input{flex:1;font:16px Inter,sans-serif;min-height:42px;padding:0 14px;border:0;background:transparent;color:#f2f2ee}form.ask input:focus{outline:none}
+.qch button{font:500 13px "Plus Jakarta Sans",sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #9a4a44;background:transparent;color:var(--cr);cursor:pointer}.qch button:hover{border-color:var(--cr)}
+form.ask{display:flex;gap:6px;background:#7a1c18;border-radius:999px;padding:5px}
+form.ask input{flex:1;font:16px "Plus Jakarta Sans",sans-serif;min-height:42px;padding:0 14px;border:0;background:transparent;color:var(--cr)}form.ask input:focus{outline:none}form.ask input::placeholder{color:#e7b9b0}
 form.ask:focus-within{box-shadow:0 0 0 2px var(--blue)}
-form.ask button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:#f2f2ee;color:#18181b;font:600 14px Inter,sans-serif;cursor:pointer}form.ask button:disabled{opacity:.5}
+form.ask button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--bu);color:var(--dk);font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}form.ask button:disabled{opacity:.5}
 @media(max-width:900px){.ac.story,.ac.how,.ac.chat,.ac.kit{grid-column:1/-1}.ac.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="sec wrap" id="about">
   <div class="sh up"><div><span class="meta">03 — About</span><h2 style="margin-top:10px">A bit about how I got here</h2></div></div>
   <div class="ab">
     <div class="ac nums up">
-      <div><b data-c>5+</b><span>years in data-driven CRM and operations</span></div>
-      <div><b data-c>700+</b><span>clients' data analysed at my studio</span></div>
-      <div><b data-c>3×</b><span>email sign-up completion at KKBOX</span></div>
-      <div><b data-c>2</b><span>markets: Taiwan and Australia</span></div>
+      <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-scallop" width="100" height="100" class="shp"/></svg><b data-c>5+</b><span>years in data-driven CRM and operations</span></div>
+      <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-star" width="100" height="100" class="shp"/></svg><b data-c>700+</b><span>clients' data analysed at my studio</span></div>
+      <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--in)"><use href="#s-flower" width="100" height="100" class="shp"/></svg><b data-c>3×</b><span>email sign-up completion at KKBOX</span></div>
+      <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--ma)"><use href="#s-burst" width="100" height="100" class="shp"/></svg><b data-c>2</b><span>markets: Taiwan and Australia</span></div>
     </div>
     <div class="ac story up"><span class="meta">The short story</span>
       <p style="margin-top:12px">I studied political science at National Taiwan University, which taught me to ask why people behave the way they do. At KKBOX I started answering that with data: funnels, surveys and A/B tests that turned confused visitors into listeners.</p>
@@ -193,7 +207,7 @@ form.ask button{min-height:42px;padding:0 18px;border-radius:999px;border:0;back
       <ol><li><span><b>Ask before I optimise</b>Funnels show where people leave; asking them shows why.</span></li>
       <li><span><b>Treat words as product</b>A clearer sentence often beats a new feature.</span></li>
       <li><span><b>Measure behaviour, not clicks</b>What people do next is the real result.</span></li></ol></div>
-    <div class="ac chat up"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="meta" style="color:#9d9d97">Ask my resume · AI demo</span><span class="meta" style="color:#9d9d97">Answers from my resume only</span></div>
+    <div class="ac chat up"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="meta" style="color:#f2c7bf">Ask my resume · AI demo</span><span class="meta" style="color:#f2c7bf">Answers from my resume only</span></div>
       <div class="log" id="log" aria-live="polite"><div class="msg a">Hi! Ask me anything about Mori's experience, skills or projects.</div></div>
       <div class="qch" id="chips"></div>
       <form class="ask" id="askf"><label for="q" style="position:absolute;left:-9999px">Your question</label><input id="q" autocomplete="off" placeholder="What has Mori automated?"><button id="send">Ask</button></form></div>
@@ -227,8 +241,11 @@ form.ask button{min-height:42px;padding:0 18px;border-radius:999px;border:0;back
 
 <style>
 .ct{padding-bottom:40px}
+.ctb{background:var(--or);color:var(--cr);border-radius:32px;padding:clamp(28px,5vw,64px);position:relative;overflow:hidden;margin-top:16px}.ctb>*{position:relative}
+.ctb .big{position:absolute;right:-60px;bottom:-80px;width:min(46vw,420px);height:min(46vw,420px);color:var(--bu)}
+.ctb .meta{color:#ffe3d6}.ctb .rows div{border-top-color:#ffffff55!important}
 .ct h2{font-size:clamp(48px,9vw,128px);letter-spacing:-.055em;line-height:.9}
-.ct h2 a{text-decoration:none}.ct h2 a span{color:var(--blue)}
+.ct h2 a{text-decoration:none}.ct h2 a span{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--bu)}
 .ct .rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
 .ct .rows div{border-top:1px solid var(--line);padding-top:12px}
 .ct .rows b{display:block;font-weight:500;margin-top:4px}
@@ -237,8 +254,8 @@ form.ask button{min-height:42px;padding:0 18px;border-radius:999px;border:0;back
 </style>
 <section class="sec wrap ct" id="contact">
   <span class="meta">05 — Contact</span>
-  <h2 style="margin-top:16px"><a href="#contact">Let's talk <span>data.</span></a></h2>
-  <div class="rows"><div><span class="meta">Email</span><b>your-email-here</b></div><div><span class="meta">LinkedIn</span><b>your-linkedin-here</b></div><div><span class="meta">GitHub</span><b>your-github-here</b></div><div><span class="meta">Based in</span><b>Australia</b></div></div>
+  <div class="ctb"><svg class="big spin" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-scallop" width="100" height="100" class="shp"/></svg><h2><a href="#contact">Let's talk <span>data.</span></a></h2>
+  <div class="rows"><div><span class="meta">Email</span><b>your-email-here</b></div><div><span class="meta">LinkedIn</span><b>your-linkedin-here</b></div><div><span class="meta">GitHub</span><b>your-github-here</b></div><div><span class="meta">Based in</span><b>Australia</b></div></div></div>
   <div class="ft meta"><span>© 2026 Mori Chang</span><span>Designed and built by me, with a little help from AI</span></div>
 </section>
 
@@ -249,12 +266,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* work list */
 const work=[
- {t:'Turning visitors into listeners',co:'KKBOX',k:'CRM · Growth · Product',y:'2021–22',v:'+148%',col:'#dbe6ff',bars:[30,52,66,100],url:'kkbox.html',pk:'Visitor music MAU, Q1 → Q2'},
- {t:'Automating a consulting studio',co:'Induo Studio',k:'Founder · Automation',y:'2023–25',v:'−45%',col:'#ffdccc',bars:[100,82,66,55],pk:'Manual admin effort',
+ {t:'Turning visitors into listeners',co:'KKBOX',k:'CRM · Growth · Product',y:'2021–22',v:'+148%',col:'#a9c8f5',sh:'flower',sc:'#5050c8',bars:[30,52,66,100],url:'kkbox.html',pk:'Visitor music MAU, Q1 → Q2'},
+ {t:'Automating a consulting studio',co:'Induo Studio',k:'Founder · Automation',y:'2023–25',v:'−45%',col:'#fcc6a3',sh:'burst',sc:'#f5522b',bars:[100,82,66,55],pk:'Manual admin effort',
   p:'A growing studio serving 700+ clients ran on manual admin and scattered customer data.',a:'Analysed CRM and operational data to find workflow bottlenecks, then built n8n and Make automations and a KPI dashboard framework for engagement, conversion and operations.'},
- {t:'Brisbane Airbnb pricing patterns',co:'University of Canberra',k:'Analysis · R · Python',y:'2025',v:'EDA',col:'#eef3c8',bars:[40,72,55,88,63],pk:'End-to-end analysis',
+ {t:'Brisbane Airbnb pricing patterns',co:'University of Canberra',k:'Analysis · R · Python',y:'2025',v:'EDA',col:'#fbf3a6',sh:'daisy',sc:'#9aab0f',bars:[40,72,55,88,63],pk:'End-to-end analysis',
   p:'What drives Airbnb prices across Brisbane, and how do property features and location interact?',a:'Cleaned and transformed a real-world listings dataset in R/Python, ran exploratory and statistical analysis on pricing, property and location, and presented the findings in visualisations and a technical report.'},
- {t:'Membership insight and EdTech fit',co:'Innovation Central Canberra',k:'Consulting · Systems',y:'2026',v:'2 projects',col:'#e6e1fb',bars:[60,60,85,85],pk:'Consulting internships',
+ {t:'Membership insight and EdTech fit',co:'Innovation Central Canberra',k:'Consulting · Systems',y:'2026',v:'2 projects',col:'#d9a7e6',sh:'clover',sc:'#5e0a0a',bars:[60,60,85,85],pk:'Consulting internships',
   p:'An innovation hub needed evidence on member behaviour, and a clear view of how Cisco Vidcast, Canvas and Echo360 fit together.',a:'Analysed membership and market data for strategic recommendations; built system inventories, interoperability matrices and workflow models, and scored platforms on functionality, accessibility, security, analytics and integration.'}];
 const wl=document.getElementById('wl');
 wl.innerHTML=work.map((w,i)=>{
@@ -266,7 +283,7 @@ wl.addEventListener('click',e=>{const b=e.target.closest('button[aria-controls]'
 const pv=document.getElementById('pv'),pvn=document.getElementById('pvn'),pvk=document.getElementById('pvk'),pvb=document.getElementById('pvb');
 let cur=-1;
 wl.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const li=e.target.closest('.wr');if(!li){pv.classList.remove('on');cur=-1;return}
-  const i=+li.dataset.i;if(i!==cur){cur=i;const w=work[i];pv.style.background=w.col;pvn.textContent=w.v;pvk.textContent=w.pk;pvb.innerHTML=w.bars.map(h=>`<i style="height:${h}%"></i>`).join('')}
+  const i=+li.dataset.i;if(i!==cur){cur=i;const w=work[i];pv.style.background=w.col;document.getElementById('pvu').setAttribute('href','#s-'+w.sh);pv.querySelector('.pvs').style.color=w.sc;pvn.textContent=w.v;pvk.textContent=w.pk;pvb.innerHTML=w.bars.map(h=>`<i style="height:${h}%"></i>`).join('')}
   pv.style.left=Math.min(innerWidth-320,e.clientX+24)+'px';pv.style.top=Math.max(12,Math.min(innerHeight-230,e.clientY-105))+'px';pv.classList.add('on')});
 wl.addEventListener('pointerleave',()=>{pv.classList.remove('on');cur=-1});
 

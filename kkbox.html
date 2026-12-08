@@ -5,54 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KKBOX case study — Mori Chang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm newspaper-graphics feature narrated in the first person.
    IDEA: scrollytelling — the story on the left, one sticky chart on the right that changes with each chapter.
    PICTURE: the chart stage itself, large and always in view, redrawing as the reader scrolls.
    COLOUR and TYPE: same as the home page — off-white, ink, electric blue for "after", warm orange for the problem; Space Grotesk + Inter + JetBrains Mono.
    LAYOUT: intro and results up top, then a two-column scrolly section, then reflections; single column with inline charts on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#f7f7f4,#111113);--ink:light-dark(#18181b,#f2f2ee);--soft:light-dark(#6b6b66,#9d9d97);--line:light-dark(#e2e1db,#2a2a2d);--card:light-dark(#efeee8,#1b1b1e);--blue:light-dark(#2f6bff,#5b8cff);--warm:#ff7a45;--grey:light-dark(#cfcdc5,#3a3a3e)}
+:root{color-scheme:light dark;--bg:light-dark(#fdf3e6,#1c1411);--ink:light-dark(#2b1a14,#fdf3e6);--soft:light-dark(#7a6558,#c3ae9f);--line:light-dark(#ead8c3,#3a2b24);--card:light-dark(#f8e6d0,#2a1f1a);--blue:light-dark(#5050c8,#8f8ff0);--warm:#f5522b;--grey:light-dark(#e2c9b0,#4a3a32);--li:#d9a7e6;--bu:#fbf3a6;--pe:#fcc6a3;--ma:#5e0a0a;--sk:#a9c8f5;--lm:#c6e05a;--cr:#fff6ea;--dk:#2b1a14}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
 p{margin:0}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
 .meta{font:400 12px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--soft)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.shp{fill:currentColor}.spin{animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-flower" viewBox="-50 -50 100 100"><circle cx="24.0" cy="0.0" r="19"/><circle cx="12.0" cy="20.8" r="19"/><circle cx="-12.0" cy="20.8" r="19"/><circle cx="-24.0" cy="0.0" r="19"/><circle cx="-12.0" cy="-20.8" r="19"/><circle cx="12.0" cy="-20.8" r="19"/><circle r="22"/></symbol>
+<symbol id="s-scallop" viewBox="-50 -50 100 100"><circle cx="36.0" cy="0.0" r="10"/><circle cx="32.4" cy="15.6" r="10"/><circle cx="22.4" cy="28.1" r="10"/><circle cx="8.0" cy="35.1" r="10"/><circle cx="-8.0" cy="35.1" r="10"/><circle cx="-22.4" cy="28.1" r="10"/><circle cx="-32.4" cy="15.6" r="10"/><circle cx="-36.0" cy="0.0" r="10"/><circle cx="-32.4" cy="-15.6" r="10"/><circle cx="-22.4" cy="-28.1" r="10"/><circle cx="-8.0" cy="-35.1" r="10"/><circle cx="8.0" cy="-35.1" r="10"/><circle cx="22.4" cy="-28.1" r="10"/><circle cx="32.4" cy="-15.6" r="10"/><circle r="37"/></symbol>
+<symbol id="s-star" viewBox="-50 -50 100 100"><path d="M0 -48 C5 -9 9 -5 48 0 C9 5 5 9 0 48 C-5 9 -9 5 -48 0 C-9 -5 -5 -9 0 -48Z"/></symbol>
+<symbol id="s-burst" viewBox="-50 -50 100 100"><polygon points="0.0,-47.0 5.1,-25.5 18.0,-43.4 14.4,-21.6 33.2,-33.2 21.6,-14.4 43.4,-18.0 25.5,-5.1 47.0,0.0 25.5,5.1 43.4,18.0 21.6,14.4 33.2,33.2 14.4,21.6 18.0,43.4 5.1,25.5 0.0,47.0 -5.1,25.5 -18.0,43.4 -14.4,21.6 -33.2,33.2 -21.6,14.4 -43.4,18.0 -25.5,5.1 -47.0,0.0 -25.5,-5.1 -43.4,-18.0 -21.6,-14.4 -33.2,-33.2 -14.4,-21.6 -18.0,-43.4 -5.1,-25.5"/></symbol>
+<symbol id="s-cross" viewBox="-50 -50 100 100"><ellipse rx="13" ry="47" transform="rotate(45)"/><ellipse rx="13" ry="47" transform="rotate(-45)"/></symbol>
+<symbol id="s-clover" viewBox="-50 -50 100 100"><circle cx="22.0" cy="0.0" r="23"/><circle cx="0.0" cy="22.0" r="23"/><circle cx="-22.0" cy="0.0" r="23"/><circle cx="-0.0" cy="-22.0" r="23"/><circle r="16"/></symbol>
+<symbol id="s-daisy" viewBox="-50 -50 100 100"><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(0.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(45.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(90.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(135.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(180.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(225.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(270.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(315.0)"/></symbol>
+<symbol id="s-wavy" viewBox="-50 -50 100 100"><polygon points="0.0,-47.0 9.3,-34.8 23.5,-40.7 25.5,-25.5 40.7,-23.5 34.8,-9.3 47.0,0.0 34.8,9.3 40.7,23.5 25.5,25.5 23.5,40.7 9.3,34.8 0.0,47.0 -9.3,34.8 -23.5,40.7 -25.5,25.5 -40.7,23.5 -34.8,9.3 -47.0,0.0 -34.8,-9.3 -40.7,-23.5 -25.5,-25.5 -23.5,-40.7 -9.3,-34.8" stroke-linejoin="round" stroke-width="8" stroke="currentColor"/></symbol>
+</defs></svg>
 
 <style>
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.bar a{text-decoration:none;font:500 16px "Space Grotesk",sans-serif;display:inline-flex;gap:8px;align-items:center;min-height:44px}
-.prog{position:absolute;left:0;bottom:0;height:2px;background:var(--blue);width:0}
+.bar a{text-decoration:none;font:500 16px "Plus Jakarta Sans",sans-serif;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--warm);width:0}
 </style>
 <header class="bar"><div class="wrap"><a href="index.html#work"><span aria-hidden="true">←</span> Mori Chang</a><span class="meta">Case study · KKBOX</span></div><div class="prog" id="prog"></div></header>
 
 <style>
 .intro{padding-top:clamp(32px,6vw,72px)}
 .intro h1{font-size:clamp(44px,7.4vw,104px);letter-spacing:-.05em;line-height:.92;max-width:13ch;margin:16px 0 28px}
-.intro h1 span{color:var(--blue)}
+.intro h1 span{color:var(--warm);font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-.02em}.intro h1 svg{display:inline-block;width:.42em;height:.42em;color:var(--blue);vertical-align:.5em;margin-left:.08em}
 .lede{font-size:clamp(18px,1.7vw,22px);line-height:1.5;max-width:58ch;letter-spacing:-.01em}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
 .facts div{border-top:1px solid var(--ink);padding-top:12px;font-size:15px}
 .facts b{display:block;font-weight:500;margin-top:4px}
 .res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vw,72px)}
 .res div{background:var(--card);border-radius:20px;padding:20px}
-.res b{display:block;font:500 clamp(32px,3.6vw,46px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:10px 0 8px}
-.res div:first-child{background:var(--blue);color:#fff}.res div:first-child .meta{color:#ffffffb0}
+.res b{display:block;font:500 clamp(32px,3.6vw,46px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;margin:10px 0 8px}
+.res div{position:relative;overflow:hidden}.res div>*{position:relative}.res .tsh{position:absolute!important;right:-14px;top:-14px;width:70px;height:70px}
+.res div:nth-child(1){background:var(--blue);color:#fff}.res div:nth-child(2){background:var(--warm);color:var(--cr)}.res div:nth-child(2) .meta,.res div:nth-child(2) span:last-child{color:#ffe3d6}.res div:nth-child(3){background:var(--bu);color:var(--dk)}.res div:nth-child(4){background:var(--li);color:var(--dk)}.res div:nth-child(3) span:last-child,.res div:nth-child(4) span:last-child,.res div:nth-child(3) .meta,.res div:nth-child(4) .meta{color:#2b1a14b0}.res div:first-child .meta{color:#ffffffb0}
 .res span:last-child{font-size:14px;color:var(--soft)}.res div:first-child span:last-child{color:#ffffffd0}
 @media(max-width:900px){.facts,.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="wrap intro">
   <span class="meta">KKBOX · Music streaming · Feb 2021 – Apr 2022</span>
-  <h1>Turning curious visitors into <span>listeners</span></h1>
+  <h1>Turning curious visitors into <span>listeners</span><svg class="spin" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star" width="100" height="100" class="shp"/></svg></h1>
   <p class="lede">Visitor sign-ups were slipping every month. I used GA tracking and surveys to find out why, rebuilt the first weeks of messaging, then drove a three-phase sign-up redesign with product and engineering. Scroll through the story; the chart follows along.</p>
   <div class="facts">
     <div><span class="meta">My role</span><b>CRM Marketing Specialist</b></div>
@@ -61,10 +73,10 @@ p{margin:0}a{color:inherit}
     <div><span class="meta">Channels</span><b>Push, in-app, eDM, SMS, LINE</b></div>
   </div>
   <div class="res">
-    <div><span class="meta">Visitor music MAU</span><b>+148%</b><span>Q1 → Q2 2021</span></div>
-    <div><span class="meta">Email sign-up completion</span><b>16.7→49%</b><span>7 days before vs after redesign</span></div>
-    <div><span class="meta">Lossless audio switched on</span><b>11.6→25.4%</b><span>month before vs after reminder</span></div>
-    <div><span class="meta">Visitor podcast listeners</span><b>2.65×</b><span>March → June 2021</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-flower" width="100" height="100" class="shp"/></svg><span class="meta">Visitor music MAU</span><b>+148%</b><span>Q1 → Q2 2021</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-scallop" width="100" height="100" class="shp"/></svg><span class="meta">Email sign-up completion</span><b>16.7→49%</b><span>7 days before vs after redesign</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--warm)"><use href="#s-daisy" width="100" height="100" class="shp"/></svg><span class="meta">Lossless audio switched on</span><b>11.6→25.4%</b><span>month before vs after reminder</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--ma)"><use href="#s-burst" width="100" height="100" class="shp"/></svg><span class="meta">Visitor podcast listeners</span><b>2.65×</b><span>March → June 2021</span></div>
   </div>
 </section>
 
@@ -75,8 +87,8 @@ p{margin:0}a{color:inherit}
 .step:first-child{min-height:60vh}
 .step h2{font-size:clamp(26px,2.8vw,36px)}
 .step p{font-size:17px;line-height:1.65;color:var(--soft)}.step p b{color:var(--ink);font-weight:600}
-.stage{position:sticky;top:84px;height:calc(100vh - 110px);max-height:640px;align-self:start;background:var(--card);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:10px;overflow:hidden}
-.stage .ct{font:500 20px "Space Grotesk",sans-serif;letter-spacing:-.015em}
+.stage{position:sticky;top:84px;height:calc(100vh - 110px);max-height:640px;align-self:start;background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.stage .ct{font:500 20px "Plus Jakarta Sans",sans-serif;letter-spacing:-.015em}
 .stage .cv{flex:1;position:relative;min-height:0;transition:opacity .3s}
 .stage .cv.fade{opacity:0}
 .mchart{display:none;background:var(--card);border-radius:20px;padding:18px;min-height:300px;flex-direction:column;gap:8px}
@@ -88,11 +100,11 @@ p{margin:0}a{color:inherit}
 .cols{position:absolute;inset:0 0 26px 0;display:flex;align-items:flex-end;gap:clamp(10px,3vw,30px)}
 .cols .c{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
 .cols .c i{display:block;width:100%;max-width:90px;border-radius:12px 12px 4px 4px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
-.cols .c b{font:500 15px "Space Grotesk",sans-serif;white-space:nowrap}
+.cols .c b{font:500 15px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
 .xl{position:absolute;left:0;right:0;bottom:0;display:flex;gap:clamp(10px,3vw,30px)}.xl span{flex:1;text-align:center}
 .stat3{display:grid;gap:22px;margin-top:6px}
 .stat3 .s{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:16px;align-items:center}
-.stat3 .s b{font:500 44px/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;color:var(--warm)}
+.stat3 .s b{font:500 44px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--warm)}
 .dots{display:grid;grid-template-columns:7.5em repeat(14,minmax(0,1fr));gap:6px;align-items:center;font-size:13px}
 .dots .d{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 7%,transparent);transform:scale(.4);transition:transform .5s cubic-bezier(.3,1.6,.6,1),background .3s}
 .dots .d.f{transform:scale(1)}.dots .d.f:hover{transform:scale(1.3)}
@@ -103,7 +115,7 @@ p{margin:0}a{color:inherit}
 .tlp .p.f{opacity:1;transform:none}
 .tlp .p b{display:block;font-weight:600;margin-bottom:2px}
 .chipr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chipr span{font:400 12px "JetBrains Mono",monospace;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
-.tt{position:fixed;z-index:50;pointer-events:none;background:#18181b;color:#f2f2ee;font:500 13px/1.4 Inter,sans-serif;padding:7px 11px;border-radius:10px;opacity:0;transition:opacity .15s;max-width:240px}.tt.on{opacity:1}
+.tt{position:fixed;z-index:50;pointer-events:none;background:#18181b;color:#f2f2ee;font:500 13px/1.4 "Plus Jakarta Sans",sans-serif;padding:7px 11px;border-radius:10px;opacity:0;transition:opacity .15s;max-width:240px}.tt.on{opacity:1}
 </style>
 <section class="wrap scrolly" id="story">
   <div class="steps" id="steps">
@@ -123,11 +135,11 @@ p{margin:0}a{color:inherit}
 .refl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(80px,10vw,140px);padding-top:24px;border-top:1px solid var(--ink)}
 .refl ol{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:r}
 .refl li{counter-increment:r;display:grid;grid-template-columns:2.2em 1fr;font-size:16px;color:var(--soft)}
-.refl li::before{content:"0" counter(r);font:400 12px "JetBrains Mono",monospace;color:var(--blue);padding-top:4px}
+.refl li::before{content:"0" counter(r);font:400 12px "JetBrains Mono",monospace;color:var(--warm);padding-top:4px}
 .refl li b{display:block;color:var(--ink);font-weight:600}
-.skills{display:flex;gap:6px;flex-wrap:wrap;margin-top:40px}.skills span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.skills{display:flex;gap:6px;flex-wrap:wrap;margin-top:40px}.skills span{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--pe);color:var(--dk)}.skills span:nth-child(3n+2){background:var(--sk)}.skills span:nth-child(3n){background:var(--bu)}
 .nextp{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:clamp(80px,10vw,140px) auto 40px;padding-top:24px;border-top:1px solid var(--line)}
-.nextp a{font:500 clamp(32px,5vw,64px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;text-decoration:none}.nextp a:hover{color:var(--blue)}
+.nextp a{font:600 clamp(32px,5vw,64px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;text-decoration:none}.nextp a:hover{color:var(--warm)}
 @media(max-width:800px){.refl{grid-template-columns:1fr}}
 </style>
 <section class="wrap">
@@ -180,7 +192,7 @@ let curS=null;
 const show=s=>{if(s===curS)return;curS=s;const c=charts[s];cv.classList.add('fade');setTimeout(()=>{sk.textContent=c.k;stt.textContent=c.t;scap.textContent=c.cap;cv.innerHTML=c.html();cv.classList.remove('fade');grow(cv)},reduce?0:220)};
 const steps=[...document.querySelectorAll('.step')];
 /* mobile inline charts */
-steps.forEach(st=>{const c=charts[st.dataset.s];const m=document.createElement('div');m.className='mchart';m.innerHTML=`<span class="meta">${esc(c.k)}</span><span style="font:500 18px 'Space Grotesk',sans-serif">${esc(c.t)}</span><div class="cv">${c.html()}</div><span class="meta">${esc(c.cap)}</span>`;st.appendChild(m)});
+steps.forEach(st=>{const c=charts[st.dataset.s];const m=document.createElement('div');m.className='mchart';m.innerHTML=`<span class="meta">${esc(c.k)}</span><span style="font:500 18px 'Plus Jakarta Sans',sans-serif">${esc(c.t)}</span><div class="cv">${c.html()}</div><span class="meta">${esc(c.cap)}</span>`;st.appendChild(m)});
 const mq=matchMedia('(max-width:900px)');
 if('IntersectionObserver'in window){
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const st=en.target;if(mq.matches){const m=st.querySelector('.mchart');if(!m.dataset.g){m.dataset.g=1;grow(m)}}else{steps.forEach(x=>x.classList.toggle('on',x===st));show(st.dataset.s)}}),{rootMargin:'-45% 0px -45% 0px'});
