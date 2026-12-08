@@ -5,25 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KKBOX case study — Mori Chang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: the same cheerful dashboard as the portfolio, now in report mode — finding first, evidence after.
    IDEA: a performance review turned into a readable product story, one card per chapter.
    PICTURE: the sign-up funnel drawn large in the opening screen, then growth bars and a messaging calendar.
-   COLOUR and TYPE: sage frame, lilac, lime, sky, plum ink; Unbounded + Plus Jakarta Sans (shared with index.html).
+   COLOUR and TYPE: sage frame, lilac, lime, sky, plum ink; Plus Jakarta Sans + Plus Jakarta Sans (shared with index.html).
    LAYOUT: white sheet on sage, 12-col bento, chapters stack to one column under 760px. */
-:root{color-scheme:light dark;--frame:light-dark(#e8eadc,#120c16);--sheet:light-dark(#fdfdf9,#1b1420);--card:light-dark(#f2f3ec,#271e2d);--lilac:light-dark(#f3c4f5,#4a2a52);--lilac2:light-dark(#fae3fb,#3a2340);--lime:light-dark(#dcf05a,#c9e043);--sky:#7db7dc;--coral:light-dark(#ff9b78,#f4845f);--ink:light-dark(#1c1420,#f6eff8);--plum:light-dark(#2d0f3a,#f9d9fb);--soft:light-dark(#5e5563,#bfb2c6);--line:light-dark(#e3e4da,#3a2f40)}
+:root{color-scheme:light dark;--frame:light-dark(#ecebe5,#11110f);--sheet:light-dark(#f7f6f1,#1b1b18);--card:light-dark(#dfe1d2,#262821);--lilac:light-dark(#c3b8e2,#3d3458);--lilac2:light-dark(#e4def2,#2a2537);--lime:#c4bd4a;--sky:#9fbfdc;--coral:#ee6b3f;--ink:light-dark(#121210,#ecebe5);--plum:light-dark(#121210,#ecebe5);--soft:light-dark(#5f5e57,#a8a69c);--line:light-dark(#d4d2c8,#34332e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--frame);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,"Plus Jakarta Sans",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0;color:var(--plum)}
-h2{font-size:clamp(22px,2.9vw,30px)}h3{font-size:18px;line-height:1.25}
+h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:400;letter-spacing:-.03em;line-height:1.06;text-wrap:balance;margin:0;color:var(--plum)}
+h2{font-size:clamp(28px,3.8vw,46px)}h3{font-size:18px;line-height:1.25}
 p{margin:0}a{color:inherit}
 .sheet{max-width:1240px;margin:clamp(8px,2vw,24px) auto;background:var(--sheet);border-radius:clamp(24px,3vw,40px);padding:clamp(14px,2vw,24px)}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
 .c{border-radius:28px;padding:clamp(20px,2.4vw,30px);background:var(--card)}.c.w{background:var(--sheet);border:1.5px solid var(--line)}
 .note{font-size:13px;color:var(--soft)}
-.pill{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--lime);color:#1c1420;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;background:transparent;border:1.2px solid currentColor;color:inherit;white-space:nowrap}
+.sheet{background:transparent!important}.c{border-radius:24px}
+.note{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.04em}
 .sec{margin-top:clamp(28px,4vw,48px)}.sech{margin:0 6px 16px}.sech p{margin-top:6px;color:var(--soft);max-width:66ch}
 :focus-visible{outline:3px solid #b04bc0;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -36,16 +38,16 @@ p{margin:0}a{color:inherit}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:999px;padding:8px 8px 8px 18px;margin-bottom:clamp(12px,1.4vw,18px)}
 .top a{text-decoration:none;font-weight:600;font-size:15px}
 .top .back{display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.top .home{background:#1c1420;color:#fff;border-radius:999px;padding:11px 20px}
+.top .home{background:var(--ink);color:var(--frame);border-radius:999px;padding:11px 20px}
 </style>
 <header class="top"><a class="back" href="index.html#work"><span aria-hidden="true">←</span> Back to portfolio</a><a class="home" href="index.html">Mori Chang</a></header>
 
 <style>
 .hero{grid-column:span 7;background:var(--lilac);display:flex;flex-direction:column;gap:18px;justify-content:center}
-.hero h1{font-size:clamp(28px,3.6vw,44px);font-weight:600}
+.hero h1{font-size:clamp(34px,4.6vw,58px);font-weight:400}
 .hero p{font-size:17px;color:light-dark(#3e2a46,#ecd9f0);max-width:52ch}
 .meta{display:flex;flex-wrap:wrap;gap:8px}
-.meta span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--sheet);color:var(--plum)}
+.meta span{font:500 11px "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1.2px solid currentColor}
 .fun{grid-column:span 5;display:flex;flex-direction:column;gap:14px}
 .fun h3{font-size:18px}
 .frow{display:grid;gap:6px}
@@ -54,7 +56,7 @@ p{margin:0}a{color:inherit}
 .ftrack{height:30px;border-radius:12px;background:var(--line);overflow:hidden}
 .ftrack i{display:block;height:100%;border-radius:12px}
 .fgroup{display:grid;gap:10px;background:var(--card);border-radius:20px;padding:14px 16px}
-.fgroup h4{margin:0;font:600 15px Unbounded,sans-serif;color:var(--plum)}
+.fgroup h4{margin:0;font:300 15px "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--plum)}
 @media(max-width:1000px){.hero,.fun{grid-column:1/-1}}
 </style>
 <section class="grid">
@@ -81,7 +83,7 @@ p{margin:0}a{color:inherit}
 <style>
 .kpis{margin-top:clamp(12px,1.4vw,18px)}
 .kpi{grid-column:span 3;display:flex;flex-direction:column;gap:8px}
-.kpi b{font:600 clamp(28px,3.2vw,38px)/1 Unbounded,sans-serif;color:var(--plum)}
+.kpi b{font:300 clamp(28px,3.2vw,38px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--plum)}
 .kpi span{font-size:14px}
 .kpi.l{background:var(--lime)}.kpi.l b,.kpi.l span{color:#1c1420}
 .kpi.p{background:var(--lilac2)}.kpi.o{background:var(--coral)}.kpi.o b,.kpi.o span{color:#1c1420}
@@ -96,7 +98,7 @@ p{margin:0}a{color:inherit}
 
 <style>
 .why{grid-column:span 4;display:flex;flex-direction:column;gap:10px}
-.why .big{font:600 36px/1 Unbounded,sans-serif;color:var(--plum)}
+.why .big{font:300 36px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--plum)}
 .why p{font-size:15px}
 .why:nth-child(1){background:var(--lilac)}.why:nth-child(2){background:var(--coral);color:#1c1420}.why:nth-child(2) h3,.why:nth-child(2) .big{color:#1c1420}.why:nth-child(3){background:var(--sheet);border:2px solid var(--plum)}
 @media(max-width:900px){.why{grid-column:1/-1}}
@@ -120,7 +122,7 @@ table{border-collapse:separate;border-spacing:4px;font-size:13px;min-width:760px
 th{font-weight:600;color:var(--soft);text-align:center;padding:4px}
 th[scope=row]{text-align:left;color:var(--ink);white-space:nowrap;padding-right:10px}
 td{height:34px;border-radius:10px;background:var(--card);text-align:center;padding:2px 4px;font-weight:600;font-size:12px;white-space:nowrap}
-td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{background:var(--lime);color:#1c1420}td.em{background:#2d0f3a;color:#fff}
+td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{background:var(--lime);color:#1c1420}td.em{background:#121210;color:#ecebe5}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;margin-top:10px}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:5px;display:inline-block}
 @media(max-width:900px){.plan{grid-column:1/-1}}
@@ -138,7 +140,7 @@ td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{ba
       <ul><li>Four either-or questions built on the four MBTI dimensions, each result a music creature with its own playlist.</li><li>Co-branded handwritten lyric cards to make results worth sharing; set up keyword-triggered flows in the LINE OA back end.</li><li>Planned and launched in four weeks, from concept to promotion.</li></ul></div>
     <div class="c w cal"><h3>The new-member first 14 days</h3><p class="note" style="margin-top:6px">Every touchpoint in the trial period, by channel. eDM labels show topic and open rate.</p>
       <div class="calw"><table id="cal"></table></div>
-      <div class="legend"><span><i style="background:var(--lilac)"></i>Push</span><span><i style="background:var(--lime)"></i>Leading page</span><span><i style="background:#2d0f3a"></i>eDM</span></div>
+      <div class="legend"><span><i style="background:var(--lilac)"></i>Push</span><span><i style="background:var(--lime)"></i>Leading page</span><span><i style="background:#121210"></i>eDM</span></div>
     </div>
   </div>
 </section>
@@ -155,7 +157,7 @@ td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{ba
 .erow b{text-align:right}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ba div{background:var(--card);border-radius:20px;padding:14px 16px}
-.ba b{display:block;font:600 26px/1.15 Unbounded,sans-serif;color:var(--plum)}
+.ba b{display:block;font:300 26px/1.15 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--plum)}
 @media(max-width:900px){.res{grid-column:1/-1}}
 </style>
 <section class="sec">
@@ -176,7 +178,7 @@ td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{ba
 
 <style>
 .why2{grid-column:1/-1;background:var(--lilac2);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
-.why2 b.big{font:600 clamp(30px,3.6vw,42px)/1 Unbounded,sans-serif;color:var(--plum);white-space:nowrap}
+.why2 b.big{font:300 clamp(30px,3.6vw,42px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--plum);white-space:nowrap}
 .ph{grid-column:span 3;display:flex;flex-direction:column;gap:10px}
 .ph .when{align-self:flex-start}
 .ph ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14px}
@@ -188,7 +190,7 @@ td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{ba
 .p1 dl{margin:0;display:grid;gap:10px}
 .p1 dl div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1.5px dashed var(--line);padding-bottom:8px}
 .p1 dl div:last-child{border:0}
-.p1 dt{font-size:14px}.p1 dd{margin:0;font:600 20px Unbounded,sans-serif;color:var(--plum);white-space:nowrap}
+.p1 dt{font-size:14px}.p1 dd{margin:0;font:300 20px "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--plum);white-space:nowrap}
 .p2{grid-column:span 7;display:flex;flex-direction:column;gap:12px}
 .st2{display:grid;gap:14px}
 .st2 .lab{font-size:14px;font-weight:600;margin-bottom:4px}
