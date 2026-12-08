@@ -81,7 +81,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
   <div class="hg">
     <div class="intro">
       <p>I'm a data analyst who cares how insights look and land. For five years I've studied why people click, stay or leave, and turned the answers into products, messages and automations that move the numbers.</p>
-      <p>Before Canberra: CRM at KKBOX and AsiaYo, then founding my own career-consulting studio in Taipei. Now finishing a Master of IT at the University of Canberra and building with AI.</p>
+      <p>Previously CRM at KKBOX and AsiaYo, then founder of my own career-consulting studio. Now finishing a Master of IT and building with AI.</p>
       <div class="cta"><a class="btn p" href="#work">Selected work <span aria-hidden="true">↓</span></a><a class="btn" href="#contact">Get in touch</a></div>
     </div>
     <div class="bento">
@@ -96,7 +96,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
         </svg>
         <span class="meta">Mori · data × design</span>
       </div>
-      <div class="bx bl"><span class="meta">Canberra, now</span><span class="clock" id="clock">--:--</span></div>
+      <div class="bx bl"><span class="meta">Focus</span><b>Analytics, visualisation and AI tools</b></div>
       <div class="bx"><span class="meta">Currently</span><b>Master of IT &amp; Systems, UC</b></div>
       <div class="bx wm"><span class="meta" style="color:#7a3a1f">Track record</span><b style="color:#2b1206">+148% visitor listening at KKBOX</b></div>
       <div class="bx"><span class="meta">Speaks</span><b>Data, design and plain English</b></div>
@@ -188,7 +188,7 @@ form.ask button{min-height:42px;padding:0 18px;border-radius:999px;border:0;back
     </div>
     <div class="ac story up"><span class="meta">The short story</span>
       <p style="margin-top:12px">I studied political science at National Taiwan University, which taught me to ask why people behave the way they do. At KKBOX I started answering that with data: funnels, surveys and A/B tests that turned confused visitors into listeners.</p>
-      <p>At AsiaYo I ran campaign analytics across markets, then founded Induo Studio, a career-consulting studio where I analysed 700+ clients' data and automated away almost half the admin. Now I'm in Canberra, finishing a Master of IT on scholarship and consulting with Innovation Central Canberra.</p></div>
+      <p>At AsiaYo I ran campaign analytics across markets, then founded Induo Studio, a career-consulting studio where I analysed 700+ clients' data and automated away almost half the admin. Now I'm finishing a Master of IT on scholarship and working on consulting projects with an innovation hub.</p></div>
     <div class="ac how up"><span class="meta">How I work</span>
       <ol><li><span><b>Ask before I optimise</b>Funnels show where people leave; asking them shows why.</span></li>
       <li><span><b>Treat words as product</b>A clearer sentence often beats a new feature.</span></li>
@@ -238,7 +238,7 @@ form.ask button{min-height:42px;padding:0 18px;border-radius:999px;border:0;back
 <section class="sec wrap ct" id="contact">
   <span class="meta">05 — Contact</span>
   <h2 style="margin-top:16px"><a href="#contact">Let's talk <span>data.</span></a></h2>
-  <div class="rows"><div><span class="meta">Email</span><b>your-email-here</b></div><div><span class="meta">LinkedIn</span><b>your-linkedin-here</b></div><div><span class="meta">GitHub</span><b>your-github-here</b></div><div><span class="meta">Based in</span><b>Canberra, Australia</b></div></div>
+  <div class="rows"><div><span class="meta">Email</span><b>your-email-here</b></div><div><span class="meta">LinkedIn</span><b>your-linkedin-here</b></div><div><span class="meta">GitHub</span><b>your-github-here</b></div><div><span class="meta">Based in</span><b>Australia</b></div></div>
   <div class="ft meta"><span>© 2026 Mori Chang</span><span>Designed and built by me, with a little help from AI</span></div>
 </section>
 
@@ -246,11 +246,6 @@ form.ask button{min-height:42px;padding:0 18px;border-radius:999px;border:0;back
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* clock */
-const clock=document.getElementById('clock');
-const tick=()=>{try{clock.textContent=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Sydney',hour:'numeric',minute:'2-digit'}).format(new Date())}catch(e){clock.textContent=''}};
-tick();setInterval(tick,30000);
 
 /* work list */
 const work=[
