@@ -322,7 +322,7 @@ const cases=[
  {i:'K',t:'Lifting onboarding at KKBOX',m:'CRM Marketing · 2020–2022',n:'+39%',nl:'onboarding completion',
   p:'New users were dropping out of onboarding, and engagement across email, push and SMS was uneven.',
   a:'Analysed large-scale behavioural data to find where onboarding broke down, ran A/B tests on customer messages, and built segmentation frameworks. Worked with product, engineering and data teams to turn findings into system changes.',
-  tags:['SQL','A/B testing','Segmentation']},
+  tags:['SQL','A/B testing','Segmentation'],url:'kkbox.html'},
  {i:'I',t:'Automating a consulting studio',m:'Induo Studio · Founder · 2023–2025',n:'−45%',nl:'manual admin',
   p:'A growing studio serving 700+ clients ran on manual admin and scattered customer data.',
   a:'Analysed CRM and operational data to find workflow bottlenecks, then built n8n and Make automations and a KPI dashboard framework for engagement, conversion and operations.',
@@ -339,7 +339,8 @@ document.getElementById('cases').innerHTML=cases.map(c=>`<article class="c case"
   <div class="ic">${esc(c.i)}</div><p class="meta">${esc(c.m)}</p><h3>${esc(c.t)}</h3>
   <div class="num">${esc(c.n)}<small>${esc(c.nl)}</small></div><p>${esc(c.p)}</p>
   <div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-  <details><summary>How I did it</summary><p>${esc(c.a)}</p></details></article>`).join('');
+  <details><summary>How I did it</summary><p>${esc(c.a)}</p></details>
+  ${c.url?`<a class="btn d" href="${esc(c.url)}" style="align-self:flex-start;white-space:normal">Read the full case study <span aria-hidden="true">→</span></a>`:''}</article>`).join('');
 
 /* ---------- side projects ---------- */
 const icons={

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KKBOX case study — Mori Chang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the same cheerful dashboard as the portfolio, now in report mode — finding first, evidence after.
+   IDEA: a performance review turned into a readable product story, one card per chapter.
+   PICTURE: the sign-up funnel drawn large in the opening screen, then growth bars and a messaging calendar.
+   COLOUR and TYPE: sage frame, lilac, lime, sky, plum ink; Outfit + DM Sans (shared with index.html).
+   LAYOUT: white sheet on sage, 12-col bento, chapters stack to one column under 760px. */
+:root{color-scheme:light dark;--frame:light-dark(#e8eadc,#120c16);--sheet:light-dark(#fdfdf9,#1b1420);--card:light-dark(#f2f3ec,#271e2d);--lilac:light-dark(#f3c4f5,#4a2a52);--lilac2:light-dark(#fae3fb,#3a2340);--lime:light-dark(#dcf05a,#c9e043);--sky:#7db7dc;--ink:light-dark(#1c1420,#f6eff8);--plum:light-dark(#2d0f3a,#f9d9fb);--soft:light-dark(#5e5563,#bfb2c6);--line:light-dark(#e3e4da,#3a2f40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--frame);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,"DM Sans",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0;color:var(--plum)}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px;line-height:1.25}
+p{margin:0}a{color:inherit}
+.sheet{max-width:1240px;margin:clamp(8px,2vw,24px) auto;background:var(--sheet);border-radius:clamp(24px,3vw,40px);padding:clamp(14px,2vw,24px)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
+.c{border-radius:28px;padding:clamp(20px,2.4vw,30px);background:var(--card)}.c.w{background:var(--sheet);border:1.5px solid var(--line)}
+.note{font-size:13px;color:var(--soft)}
+.pill{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--lime);color:#1c1420;white-space:nowrap}
+.sec{margin-top:clamp(28px,4vw,48px)}.sech{margin:0 6px 16px}.sech p{margin-top:6px;color:var(--soft);max-width:66ch}
+:focus-visible{outline:3px solid #b04bc0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:999px;padding:8px 8px 8px 18px;margin-bottom:clamp(12px,1.4vw,18px)}
+.top a{text-decoration:none;font-weight:600;font-size:15px}
+.top .back{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.top .home{background:#1c1420;color:#fff;border-radius:999px;padding:11px 20px}
+</style>
+<header class="top"><a class="back" href="index.html#work"><span aria-hidden="true">←</span> Back to portfolio</a><a class="home" href="index.html">Mori Chang</a></header>
+
+<style>
+.hero{grid-column:span 7;background:var(--lilac);display:flex;flex-direction:column;gap:18px;justify-content:center}
+.hero h1{font-size:clamp(34px,4.4vw,54px);font-weight:700}
+.hero p{font-size:17px;color:light-dark(#3e2a46,#ecd9f0);max-width:52ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--sheet);color:var(--plum)}
+.fun{grid-column:span 5;display:flex;flex-direction:column;gap:14px}
+.fun h3{font-size:18px}
+.frow{display:grid;gap:6px}
+.frow .lab{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.frow .lab b{white-space:nowrap}
+.ftrack{height:30px;border-radius:12px;background:var(--line);overflow:hidden}
+.ftrack i{display:block;height:100%;border-radius:12px}
+.fgroup{display:grid;gap:10px;background:var(--card);border-radius:20px;padding:14px 16px}
+.fgroup h4{margin:0;font:600 15px Outfit,sans-serif;color:var(--plum)}
+@media(max-width:1000px){.hero,.fun{grid-column:1/-1}}
+</style>
+<section class="grid">
+  <div class="c hero">
+    <div class="meta"><span>KKBOX · music streaming</span><span>CRM Marketing Specialist</span><span>Review of Feb – Jul 2021</span></div>
+    <h1>Turning curious visitors into listeners and members</h1>
+    <p>Visitor sign-ups were slipping by 0.3% every month. I used surveys and GA event tracking to find out why, then rebuilt the lifecycle messaging for visitors and new members. Visitor music listening more than doubled in one quarter.</p>
+  </div>
+  <div class="c w fun" aria-label="Sign-up funnel">
+    <h3>Where sign-ups broke down</h3>
+    <p class="note">Share of people who started sign-up and reached each step, from GA event tracking.</p>
+    <div class="fgroup"><h4>Phone sign-up</h4>
+      <div class="frow"><div class="lab"><span>Started</span><b>100%</b></div><div class="ftrack"><i style="width:100%;background:var(--sky)"></i></div></div>
+      <div class="frow"><div class="lab"><span>Code sent → profile → success</span><b>31.7%</b></div><div class="ftrack"><i style="width:31.7%;background:#c58bd0"></i></div></div>
+    </div>
+    <div class="fgroup"><h4>Email sign-up</h4>
+      <div class="frow"><div class="lab"><span>Started</span><b>100%</b></div><div class="ftrack"><i style="width:100%;background:var(--sky)"></i></div></div>
+      <div class="frow"><div class="lab"><span>Verification email → success</span><b>12.2%</b></div><div class="ftrack"><i style="width:12.2%;background:#c58bd0"></i></div></div>
+    </div>
+    <p style="font-size:14px">Nearly <b>7 in 10</b> users left as soon as they reached the KK ID screen.</p>
+  </div>
+</section>
+
+<style>
+.kpis{margin-top:clamp(12px,1.4vw,18px)}
+.kpi{grid-column:span 3;display:flex;flex-direction:column;gap:8px}
+.kpi b{font:700 clamp(38px,4.4vw,52px)/1 Outfit,sans-serif;color:var(--plum)}
+.kpi span{font-size:14px}
+.kpi.l{background:var(--lime)}.kpi.l b,.kpi.l span{color:#1c1420}
+.kpi.p{background:var(--lilac2)}
+@media(max-width:1000px){.kpi{grid-column:span 6}}@media(max-width:480px){.kpi{grid-column:1/-1}}
+</style>
+<section class="grid kpis" aria-label="Headline results">
+  <div class="c kpi l"><span>Visitor music MAU, Q1 → Q2</span><b>+148%</b><span>quarterly average of visitors playing music</span></div>
+  <div class="c kpi"><span>Visitor podcast listeners, Mar → Jun</span><b>2.65×</b><span>monthly growth every month since podcasts opened to visitors</span></div>
+  <div class="c kpi p"><span>Lossless audio switched on</span><b>11.6→25.4%</b><span>one month before vs after the new reminder</span></div>
+  <div class="c kpi"><span>Visitor podcast plays, Mar → Jun</span><b>4.6×</b><span>total monthly plays</span></div>
+</section>
+
+<style>
+.why{grid-column:span 4;display:flex;flex-direction:column;gap:10px}
+.why .big{font:700 46px/1 Outfit,sans-serif;color:var(--plum)}
+.why p{font-size:15px}
+.why:nth-child(1){background:var(--lilac)}.why:nth-child(2){background:var(--card)}.why:nth-child(3){background:var(--sheet);border:2px solid var(--plum)}
+@media(max-width:900px){.why{grid-column:1/-1}}
+</style>
+<section class="sec">
+  <div class="sech"><h2>1 · What the research said</h2><p>Visitor surveys and an NPS check explained the numbers: people weren't rejecting the product, they misunderstood it.</p></div>
+  <div class="grid">
+    <div class="c why"><span class="big">~50%</span><h3>thought signing up cost money</h3><p>Visitors assumed registering meant paying, and many already used YouTube or Spotify.</p></div>
+    <div class="c why"><span class="big">50%</span><h3>didn't know what a podcast was</h3><p>Some even thought podcasts were an extra paid feature.</p></div>
+    <div class="c why"><span class="big">−48</span><h3>visitor NPS</h3><p>59% of surveyed visitors had never recommended KKBOX. The sign-up screens also mixed "create KK ID" and "log in with KK ID" on one page, with no forgot-password option.</p></div>
+  </div>
+</section>
+
+<style>
+.plan{grid-column:span 6;display:flex;flex-direction:column;gap:12px}
+.plan ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.plan .tag{align-self:flex-start}
+.cal{grid-column:1/-1}
+.calw{overflow-x:auto;margin-top:14px}
+table{border-collapse:separate;border-spacing:4px;font-size:13px;min-width:760px}
+th{font-weight:600;color:var(--soft);text-align:center;padding:4px}
+th[scope=row]{text-align:left;color:var(--ink);white-space:nowrap;padding-right:10px}
+td{height:34px;border-radius:10px;background:var(--card);text-align:center;padding:2px 4px;font-weight:600;font-size:12px;white-space:nowrap}
+td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{background:var(--lime);color:#1c1420}td.em{background:#2d0f3a;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:5px;display:inline-block}
+@media(max-width:900px){.plan{grid-column:1/-1}}
+</style>
+<section class="sec">
+  <div class="sech"><h2>2 · What I did</h2><p>Four workstreams, all aimed at one goal: more unique music and podcast MAU, and more people using each feature.</p></div>
+  <div class="grid">
+    <div class="c plan" style="background:var(--lilac2)"><span class="pill tag">Sign-up flow</span><h3>Redesign the KK ID screens</h3>
+      <ul><li>Merge "create KK ID" and email/phone sign-up into one clean screen: log in on one side, register on the other.</li><li>Add forgot password, third-party login and a logo that matches the new brand.</li><li>Lead with "free" rather than "lossless audio", which visitors didn't recognise, and move "just browse" lower.</li><li>Rework genre and artist personalisation: artist search, more options, similar-artist suggestions.</li></ul></div>
+    <div class="c plan"><span class="pill tag">Lifecycle CRM</span><h3>Rebuild visitor and new-member journeys</h3>
+      <ul><li>A 30-day visitor plan of push and notification-centre messages, alternating sign-up nudges with podcast discovery.</li><li>A 14-day new-member plan across push, leading pages and five eDMs: Welcome, Hi-Fi class, Survey, Podcast and KK Points.</li><li>A one-tap reminder to switch on lossless audio, plus rewritten pop-up copy.</li><li>An in-journey survey to learn why visitors didn't sign up.</li></ul></div>
+    <div class="c plan"><span class="pill tag">Member data</span><h3>Get profiles completed and reachable</h3>
+      <ul><li>2 KK Points for a 100% complete profile, promoted in the points centre, eDM, leading pages and SMS for telco-bundle users.</li><li>Goal: more off-app touchpoints (eDM, SMS, ads, LINE) for win-back, and richer profiles for personalisation.</li></ul></div>
+    <div class="c plan" style="background:var(--lilac)"><span class="pill tag">Engagement</span><h3>"Summon your music beast" LINE quiz</h3>
+      <ul><li>Four either-or questions built on the four MBTI dimensions, each result a music creature with its own playlist.</li><li>Co-branded handwritten lyric cards to make results worth sharing; set up keyword-triggered flows in the LINE OA back end.</li><li>Planned and launched in four weeks, from concept to promotion.</li></ul></div>
+    <div class="c w cal"><h3>The new-member first 14 days</h3><p class="note" style="margin-top:6px">Every touchpoint in the trial period, by channel. eDM labels show topic and open rate.</p>
+      <div class="calw"><table id="cal"></table></div>
+      <div class="legend"><span><i style="background:var(--lilac)"></i>Push</span><span><i style="background:var(--lime)"></i>Leading page</span><span><i style="background:#2d0f3a"></i>eDM</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.res{grid-column:span 6;display:flex;flex-direction:column;gap:12px}
+.cols{display:flex;align-items:flex-end;gap:clamp(10px,3vw,28px);height:220px;padding-top:28px;border-bottom:1.5px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.col i{display:block;width:100%;max-width:64px;border-radius:14px 14px 6px 6px}
+.col b{font-size:13px;white-space:nowrap}
+.xl{display:flex;gap:clamp(10px,3vw,28px)}.xl span{flex:1;text-align:center;font-size:13px;color:var(--soft)}
+.erow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.erow .t{height:22px;border-radius:8px;background:var(--line);overflow:hidden}.erow .t i{display:block;height:100%;background:var(--sky);border-radius:8px}
+.erow b{text-align:right}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba div{background:var(--card);border-radius:20px;padding:14px 16px}
+.ba b{display:block;font:700 34px/1.1 Outfit,sans-serif;color:var(--plum)}
+@media(max-width:900px){.res{grid-column:1/-1}}
+</style>
+<section class="sec">
+  <div class="sech"><h2>3 · What changed</h2><p>Results from the first four months, measured before and after each change went live.</p></div>
+  <div class="grid">
+    <div class="c w res"><h3>Visitor podcast listeners grew every month</h3><p class="note">Monthly listeners indexed to March = 100. Labels show month-on-month growth.</p>
+      <div class="cols" id="pod"></div><div class="xl"><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+      <p style="font-size:14px">Milestones: podcasts open to visitors 22 Mar, survey 29 Apr, sign-up nudges 20 May, copy refresh 21 Jun.</p></div>
+    <div class="c w res"><h3>eDM open rates in the first 14 days</h3><p class="note">Open rate by email, in send order. Open rates kept rising about 1 point every 2–3 months as subject lines, layouts and GIFs were tested.</p>
+      <div id="edm" style="display:grid;gap:12px;margin-top:6px"></div></div>
+    <div class="c res" style="background:var(--lilac2)"><h3>Lossless audio adoption more than doubled</h3>
+      <div class="ba"><div><span class="note">27 Apr – 27 May</span><b>11.6%</b>average switch-on rate</div><div style="background:var(--lime);color:#1c1420"><span class="note" style="color:#3a3a2a">27 May – 27 Jun</span><b style="color:#1c1420">25.4%</b>after the reminder</div></div></div>
+    <div class="c res"><h3>More people knew about podcasts</h3>
+      <div class="ba"><div><span class="note">18 Mar – 28 Apr</span><b>68%</b>podcast awareness</div><div style="background:var(--sheet)"><span class="note">29 Apr – 9 Jun</span><b>72%</b>podcast awareness</div></div>
+      <p style="font-size:14px">But "aware, never used" rose almost 8 points. The next job was to get people listening, not just knowing.</p></div>
+  </div>
+</section>
+
+<style>
+.miss{grid-column:span 7;background:var(--card)}
+.miss ul{margin:12px 0 0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.next{grid-column:span 5;background:var(--lime);color:#1c1420}.next h3{color:#1c1420}
+.next ol{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;font-size:15px}
+@media(max-width:900px){.miss,.next{grid-column:1/-1}}
+</style>
+<section class="sec">
+  <div class="sech"><h2>4 · What didn't work, and what I changed</h2><p>Not every lever moved. The profile-completion push showed why channel choice matters.</p></div>
+  <div class="grid">
+    <div class="c miss"><h3>Profile completion barely moved</h3>
+      <ul><li>About 200 people a day joined the points-centre task, but only <b>7.9%</b> of them were trial users.</li><li>Only <b>8%</b> of new members tapped the leading-page prompt (new-member leading pages usually get about 20%), and <b>0.62%</b> clicked the notification-centre message.</li><li>Reachability didn't improve: email stayed under 10% and phone under 40%, even when broken down by user type.</li><li>Likely causes: a small incentive, no way to update the profile inside the app, and too few channels.</li></ul></div>
+    <div class="c next"><h3>The fix: move it in-app</h3>
+      <ol><li>A profile progress bar on the "More" tab, ticking green as each field is done.</li><li>An email verification card on "Discover" from day 3, repeating every 3–5 days until done.</li><li>A day-7 pop-up for users with no phone number: "Verify once, log in with your number next time."</li><li>Measure real listening after a click (AppsFlyer) and A/B test content in Infobip.</li></ol></div>
+  </div>
+</section>
+
+<style>
+.learn{background:var(--lilac);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start}
+.learn ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--sheet);color:var(--plum)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:22px 6px 4px;font-size:14px}
+.foot a{font-weight:600}
+@media(max-width:800px){.learn{grid-template-columns:1fr}}
+</style>
+<section class="sec c learn">
+  <div><h2>What I took away</h2>
+    <div class="tags"><span>GA event tracking</span><span>Funnel analysis</span><span>Survey &amp; NPS</span><span>Lifecycle CRM</span><span>Push · eDM · SMS</span><span>A/B test design</span><span>UX writing</span><span>Campaign planning</span></div></div>
+  <ul>
+    <li><b>Ask before you optimise.</b> The funnel showed where people left; only the survey showed why. Half of them believed signing up cost money.</li>
+    <li><b>Words are product.</b> Saying "free" instead of "lossless audio" and adding one reminder moved behaviour more than new features did.</li>
+    <li><b>Measure the behaviour, not the click.</b> Open rates looked healthy, but the real question was whether people played music afterwards. That drove the push for better tracking.</li>
+    <li><b>Put the ask where the user already is.</b> Off-app prompts for profile data failed; the follow-up moved them into the app.</li>
+  </ul>
+</section>
+<p class="foot"><a href="index.html#work">← Back to all work</a><span class="note">Adapted from my July 2021 performance review. Figures shown as rates and indexes; screenshots omitted.</span></p>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 14-day calendar */
+const days=Array.from({length:14},(_,i)=>i+1);
+const rows=[
+ ['Push','pu',{1:'Playlist',3:'Podcast',5:'Audio',7:'Survey',8:'Playlist',10:'Playlist',12:'Podcast'}],
+ ['Leading page','ld',{2:'Playlist',4:'Podcast',6:'Points',11:'Playlist',14:'Plans'}],
+ ['eDM','em',{1:'Welcome 28%',5:'Hi-Fi 26%',7:'Survey 27%',9:'Podcast 23%',13:'Points 12%'}]];
+document.getElementById('cal').innerHTML=`<thead><tr><th></th>${days.map(d=>`<th scope="col">D${d}</th>`).join('')}</tr></thead><tbody>${rows.map(([n,c,m])=>`<tr><th scope="row">${esc(n)}</th>${days.map(d=>m[d]?`<td class="${c}">${esc(m[d])}</td>`:'<td></td>').join('')}</tr>`).join('')}</tbody>`;
+/* podcast listeners index */
+const pod=[[100,''],[170,'+70%'],[215,'+26%'],[265,'+24%']],max=265;
+const cols=['var(--line)','var(--lilac)','#c58bd0','var(--plum)'];
+document.getElementById('pod').innerHTML=pod.map(([v,g],i)=>`<div class="col"><b>${g?esc(g):'100'}</b><i style="height:${v/max*100}%;background:${cols[i]}"></i></div>`).join('');
+/* eDM open rates */
+const edm=[['Welcome',28],['Hi-Fi class',26],['Survey',27],['Podcast',23],['KK Points',12]];
+document.getElementById('edm').innerHTML=edm.map(([n,v])=>`<div class="erow"><span>${esc(n)}</span><div class="t"><i style="width:${v/30*100}%"></i></div><b>${v}%</b></div>`).join('');
+}
+</script>
+</body>
+</html>
