@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mori Chang — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: friendly, upbeat, tidy — a cheerful studio dashboard with grown-up type.
    IDEA: the portfolio as Mori's personal dashboard: bento cards, each one a widget.
    PICTURE: a smiling laptop "data buddy" with bars on its screen, sparkles and a pie sticker.
-   COLOUR and TYPE: sage frame, lilac #f3c4f5, lime #dcf05a, sky #7db7dc, plum ink; Outfit + DM Sans.
+   COLOUR and TYPE: sage frame, lilac #f3c4f5, lime #dcf05a, sky #7db7dc, plum ink; Unbounded + Plus Jakarta Sans.
    LAYOUT: one rounded white sheet on sage, 12-col bento grid, stacks to one column under 760px. */
 :root{color-scheme:light dark;--frame:light-dark(#e8eadc,#120c16);--sheet:light-dark(#fdfdf9,#1b1420);--card:light-dark(#f2f3ec,#271e2d);--lilac:light-dark(#f3c4f5,#4a2a52);--lilac2:light-dark(#fae3fb,#3a2340);--lime:light-dark(#dcf05a,#c9e043);--sky:#7db7dc;--coral:light-dark(#ff9b78,#f4845f);--ink:light-dark(#1c1420,#f6eff8);--plum:light-dark(#2d0f3a,#f9d9fb);--soft:light-dark(#5e5563,#bfb2c6);--line:light-dark(#e3e4da,#3a2f40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--frame);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,"DM Sans",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0;color:var(--plum)}
-h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px;line-height:1.25}
+body{margin:0;background:var(--frame);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Plus Jakarta Sans",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0;color:var(--plum)}
+h2{font-size:clamp(22px,2.9vw,30px)}h3{font-size:18px;line-height:1.25}
 a{color:inherit}
 .sheet{max-width:1320px;margin:clamp(8px,2vw,24px) auto;background:var(--sheet);border-radius:clamp(24px,3vw,40px);padding:clamp(14px,2vw,24px)}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
@@ -25,7 +25,7 @@ a{color:inherit}
 .c.w{background:var(--sheet);border:1.5px solid var(--line)}
 .note{font-size:13px;color:var(--soft)}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--lime);color:#1c1420;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px "DM Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
 .btn.d{background:#1c1420;color:#fff}.btn.l{background:var(--lime);color:#1c1420}.btn.o{background:var(--sheet);color:var(--ink)}
 .fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 html{scroll-padding-top:90px;scroll-behavior:smooth}
@@ -39,8 +39,8 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 <style>
 .top{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;background:var(--card);border-radius:999px;padding:8px 8px 8px 10px;margin-bottom:clamp(12px,1.4vw,18px);position:sticky;top:10px;z-index:5;box-shadow:0 10px 30px -20px #2d0f3a55}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.logo i{width:40px;height:40px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;font:700 18px Outfit,sans-serif;font-style:normal;color:#2d0f3a;box-shadow:inset 0 0 0 3px var(--sheet),0 0 0 2px #2d0f3a}
-.logo b{font:600 18px/1.1 Outfit,sans-serif;color:var(--plum)}.logo small{display:block;font-size:12px;color:var(--soft);font-weight:400}
+.logo i{width:40px;height:40px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;font:700 18px Unbounded,sans-serif;font-style:normal;color:#2d0f3a;box-shadow:inset 0 0 0 3px var(--sheet),0 0 0 2px #2d0f3a}
+.logo b{font:600 15px/1.2 Unbounded,sans-serif;color:var(--plum)}.logo small{display:block;font-size:12px;color:var(--soft);font-weight:400}
 .top nav{display:flex;gap:4px;flex-wrap:wrap}
 .top nav a{text-decoration:none;font-size:15px;font-weight:500;padding:9px 14px;border-radius:999px;white-space:nowrap}
 .top nav a:hover{background:var(--lime);color:#1c1420}
@@ -54,7 +54,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 
 <style>
 .hero{grid-column:span 8;background:var(--lilac);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:12px;overflow:hidden;position:relative;min-height:420px}
-.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:700;letter-spacing:-.01em}
+.hero h1{font-size:clamp(30px,3.9vw,46px);font-weight:600;letter-spacing:-.01em}
 .hero p{font-size:17px;color:light-dark(#3e2a46,#ecd9f0);max-width:44ch;margin:16px 0 26px}
 .hero .pill{margin-bottom:18px;background:var(--sheet);color:var(--plum)}
 .hero .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#3fbf6a;box-shadow:0 0 0 4px #3fbf6a33}
@@ -65,7 +65,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 .blink{animation:bl 5s infinite;transform-origin:center;transform-box:fill-box}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .side{grid-column:span 4;display:grid;gap:inherit;grid-template-rows:auto 1fr}
 .stat{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.stat b{font:700 clamp(44px,5vw,60px)/1 Outfit,sans-serif;color:var(--plum)}
+.stat b{font:600 clamp(36px,4vw,48px)/1 Unbounded,sans-serif;color:var(--plum)}
 .stat.lime{background:var(--lime)}.stat.lime b,.stat.lime span{color:#1c1420}
 .stat.coral{background:var(--coral)}.stat.coral b,.stat.coral span{color:#1c1420}.stat.coral .bar{background:#ffffff80}.stat.coral .bar i{background:#2d0f3a}
 .stat span{font-size:14px;font-weight:500}
@@ -144,10 +144,10 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 .case:hover{transform:translateY(-6px) rotate(-.6deg)}
 .case:nth-child(1){background:var(--lilac)}.case:nth-child(2){background:var(--lime);color:#1c1420}.case:nth-child(2) h3,.case:nth-child(2) .num{color:#1c1420}
 .case:nth-child(3){background:var(--sheet);border:2px solid var(--plum)}.case:nth-child(4){background:var(--coral);color:#1c1420}.case:nth-child(4) h3,.case:nth-child(4) .num{color:#1c1420}
-.case .ic{width:44px;height:44px;border-radius:14px;background:var(--sheet);display:grid;place-items:center;font:700 18px Outfit,sans-serif;color:var(--plum)}
+.case .ic{width:44px;height:44px;border-radius:14px;background:var(--sheet);display:grid;place-items:center;font:700 18px Unbounded,sans-serif;color:var(--plum)}
 .case:nth-child(3) .ic{background:var(--lime);color:#1c1420}
 .case .meta{font-size:13px;font-weight:500;opacity:.75;margin:0}
-.case .num{font:700 40px/1 Outfit,sans-serif;color:var(--plum)}.case .num small{font:500 14px "DM Sans",sans-serif;margin-left:6px;opacity:.8}
+.case .num{font:600 32px/1 Unbounded,sans-serif;color:var(--plum)}.case .num small{font:500 14px "Plus Jakarta Sans",sans-serif;margin-left:6px;opacity:.8}
 .case p{margin:0;font-size:15px}
 .case details{font-size:14px;margin-top:auto}
 .case summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
@@ -183,7 +183,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 
 <style>
 #ask .wrap{background:var(--lilac);border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,40px)}
-#ask h2{font-size:clamp(28px,3.6vw,40px)}
+#ask h2{font-size:clamp(24px,3vw,32px)}
 #ask .lede{color:light-dark(#3e2a46,#ecd9f0);margin:12px 0 18px}
 .steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:14px}
 .steps li{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--sheet) 60%,transparent);border-radius:16px;padding:10px 14px}
@@ -194,10 +194,10 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 .msg.u{align-self:flex-end;background:#2d0f3a;color:#fff;border-bottom-right-radius:6px}
 .msg.a{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:500 14px "DM Sans",sans-serif;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button{font:500 14px "Plus Jakarta Sans",sans-serif;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .chips button:hover{background:var(--lime);border-color:var(--lime);color:#1c1420}
 form.ask{display:flex;gap:8px;background:var(--card);border-radius:999px;padding:6px}
-form.ask input{flex:1;font:16px "DM Sans",sans-serif;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink)}
+form.ask input{flex:1;font:16px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink)}
 form.ask input:focus{outline:none}form.ask:focus-within{box-shadow:0 0 0 3px #b04bc0}
 form.ask button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--lime);color:#1c1420;font-size:20px;cursor:pointer}
 form.ask button:disabled{opacity:.5}
@@ -241,7 +241,7 @@ form.ask button:disabled{opacity:.5}
 .job{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:18px 0;border-bottom:1.5px dashed var(--line)}
 .job:first-of-type{padding-top:6px}.job:last-child{border:0;padding-bottom:0}
 .dot{width:14px;height:14px;border-radius:50%;margin-top:6px;background:var(--lime);box-shadow:0 0 0 4px var(--sheet),0 0 0 5.5px var(--plum)}
-.job h4{margin:0;font:600 17px Outfit,sans-serif;color:var(--plum)}
+.job h4{margin:0;font:600 17px Unbounded,sans-serif;color:var(--plum)}
 .job .when{font-size:13px;font-weight:600;color:var(--soft)}
 .job .org{font-size:14px;color:var(--soft);margin:0 0 6px}
 .job ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
@@ -266,7 +266,7 @@ form.ask button:disabled{opacity:.5}
 
 <style>
 .contact{margin-top:clamp(28px,4vw,48px);background:var(--lime);color:#1c1420;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
-.contact h2{color:#1c1420;font-size:clamp(30px,4vw,46px);font-weight:700}
+.contact h2{color:#1c1420;font-size:clamp(24px,3.2vw,36px);font-weight:600}
 .contact dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;background:#fdfdf9;border-radius:20px;padding:18px 20px;font-size:15px}
 .contact dt{color:#5e5563}.contact dd{margin:0;font-weight:600}
 .foot{text-align:center;font-size:13px;color:var(--soft);padding:22px 0 6px}
