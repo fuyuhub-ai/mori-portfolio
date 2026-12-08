@@ -160,7 +160,7 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 </section>
 
 <style>
-.proj{grid-column:span 4;display:flex;flex-direction:column;gap:12px;background:var(--sheet);border:1.5px dashed var(--line)}
+.proj{grid-column:span 3;display:flex;flex-direction:column;gap:12px;background:var(--sheet);border:1.5px dashed var(--line)}
 .proj:hover{transform:translateY(-4px)}
 .proj .top2{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .proj .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
@@ -172,10 +172,11 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 .proj ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px;color:var(--soft)}
 .proj .metric{margin-top:auto;background:var(--card);border-radius:16px;padding:10px 14px;font-size:14px}
 .proj .metric b{display:block;font-size:12px;color:var(--soft);font-weight:600}
-@media(max-width:1000px){.proj{grid-column:1/-1}}
+.proj .btn{align-self:flex-start;white-space:normal;min-height:44px;padding:10px 18px}
+@media(max-width:1180px){.proj{grid-column:span 6}}@media(max-width:700px){.proj{grid-column:1/-1}}
 </style>
 <section class="sec" id="projects">
-  <div class="sech"><div><h2>Side projects</h2><p>AI and data projects I'm building now, each with a demo, an evaluation and open code.</p></div><span class="note">Results and links will be added as each project ships.</span></div>
+  <div class="sech"><div><h2>Side projects</h2><p>AI and data projects: one shipped, three in the works, each with a demo, an evaluation and open code.</p></div><span class="note">Results and links are added as each project ships.</span></div>
   <div class="grid" id="projs"></div>
 </section>
 
@@ -344,8 +345,14 @@ document.getElementById('cases').innerHTML=cases.map(c=>`<article class="c case"
 const icons={
  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="#1c1420" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
  chat:'<path d="M4 5h16v11H9l-5 4z" stroke="#1c1420" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M8 10h8" stroke="#1c1420" stroke-width="2.2" stroke-linecap="round"/>',
+ spark:'<path d="M12 2l2.6 6.9L21.5 11l-6.9 2.6L12 20.5l-2.6-6.9L2.5 11l6.9-2.1z" stroke="#1c1420" stroke-width="2.2" fill="none" stroke-linejoin="round"/>',
  db:'<ellipse cx="12" cy="6" rx="8" ry="3" stroke="#1c1420" stroke-width="2.2" fill="none"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke="#1c1420" stroke-width="2.2" fill="none"/>'};
 const projs=[
+ {ic:'spark',col:'#c58bd0',st:'Shipped',on:true,t:'Wealth Code Reading Pack',pr:'Proves: AI product building',
+  p:'A bilingual digital product I designed and built with AI: a self-reflection guide that pairs Human Design and numerology with ready-to-use ChatGPT prompts.',
+  l:['Landing page in Traditional Chinese and English (?lang=en)','Live Life Path Number calculator with worked steps','Structured prompts that check their inputs before answering','Free prompt as lead magnet, paid full version with 6 advanced prompts'],
+  mk:'Built with',m:'AI-assisted design and code, HTML/CSS/JS, GitHub Pages, ChatGPT prompt design',
+  url:'https://fuyuhub-ai.github.io/wealth/?lang=en',ul:'Visit the live product'},
  {ic:'chart',col:'var(--lilac)',st:'In progress',on:true,t:'Customer churn: segment, predict, act',pr:'Proves: data analysis',
   p:'An end-to-end retention study on a public retail dataset, the kind of work I did at KKBOX and AsiaYo.',
   l:['RFM segmentation and cohort retention','Churn prediction model (logistic regression, XGBoost)','Interactive dashboard, plus LLM-written action briefs per segment'],
@@ -362,7 +369,8 @@ document.getElementById('projs').innerHTML=projs.map(p=>`<article class="c proj"
   <div class="top2"><span class="ic" style="background:${p.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[p.ic]}</svg></span><span class="st${p.on?' on':''}">${esc(p.st)}</span></div>
   <p class="proves">${esc(p.pr)}</p><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p>
   <ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  <div class="metric"><b>How it will be measured</b>${esc(p.m)}</div></article>`).join('');
+  <div class="metric"><b>${esc(p.mk||'How it will be measured')}</b>${esc(p.m)}</div>
+  ${p.url?`<a class="btn d" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.ul)} <span aria-hidden="true">↗</span></a>`:''}</article>`).join('');
 
 /* ---------- toolkit ---------- */
 const kit=[
