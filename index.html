@@ -129,9 +129,9 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
   </div>
   <div class="c w imp">
     <div class="hd"><h3>Impact so far</h3></div>
-    <div class="r"><div><span>Onboarding completion · KKBOX</span><b>+39%</b></div><div class="bar"><i style="width:39%"></i></div></div>
-    <div class="r"><div><span>Customer engagement · AsiaYo</span><b>+31%</b></div><div class="bar"><i style="width:31%"></i></div></div>
-    <div class="r"><div><span>Manual admin effort · Induo</span><b>−45%</b></div><div class="bar"><i style="width:45%;background:var(--coral)"></i></div></div>
+    <div class="r" tabindex="0" data-tip="KKBOX, 2020–2022: onboarding completion up 39%"><div><span>Onboarding completion · KKBOX</span><b>+39%</b></div><div class="bar"><i style="width:39%"></i></div></div>
+    <div class="r" tabindex="0" data-tip="AsiaYo, 2022–2023: customer engagement up 31%"><div><span>Customer engagement · AsiaYo</span><b>+31%</b></div><div class="bar"><i style="width:31%"></i></div></div>
+    <div class="r" tabindex="0" data-tip="Induo Studio, 2023–2025: manual admin effort down 45% with automation"><div><span>Manual admin effort · Induo</span><b>−45%</b></div><div class="bar"><i style="width:45%;background:var(--coral)"></i></div></div>
     <div class="tip"><b>The common thread</b>Find where people drop off or where time leaks, then fix the system, not just the report.</div>
   </div>
 </section>
@@ -291,7 +291,8 @@ const roles=[
  {lane:1,a:2025.0,b:2027.95,t:'Master of IT & Systems · UC',s:'Master · UC',r:'GPA 6.5/7 · Scholarship',f:'#e7d7ea'},
  {lane:2,a:2026.42,b:2026.67,t:'ICN BA',s:'ICN',r:'Business Analysis Intern',f:'#2d0f3a'},
  {lane:2,a:2026.68,b:2026.92,t:'Cisco',s:'Cisco',r:'Vidcast Project Intern',f:'#b04bc0'}];
-const impacts=[{x:2021.5,v:'+39% onboarding'},{x:2023.17,v:'+31% engagement'},{x:2024.75,v:'−45% manual work'}];
+const dates=['Aug 2020 – May 2022','Jul 2022 – Oct 2023','Nov 2023 – Aug 2025','2025 – 2027','Jun – Aug 2026','Sep – Nov 2026'];
+const impacts=[{x:2021.5,v:'+39% onboarding',d:'KKBOX: onboarding completion up 39% after fixing the flow from behaviour data'},{x:2023.17,v:'+31% engagement',d:'AsiaYo: customer engagement up 31% by joining CRM and analytics insights'},{x:2024.75,v:'−45% manual work',d:'Induo Studio: manual admin cut by 45% with n8n and Make automations'}];
 const lanes=['Industry · Taipei','Study · Canberra','Internships'];
 const svg=document.getElementById('tl');
 const draw=()=>{
@@ -304,7 +305,7 @@ const draw=()=>{
   roles.forEach((r,i)=>{
     const x=X(r.a),w=Math.max(6,X(r.b)-x),y=laneY[r.lane]-bh/2,dark=r.lane==2,tc=dark?'#fff':'#1c1420';
     const lab=narrow?r.s:r.t,fits=lab.length*7.4+18<w;
-    o+=`<rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="${bh/2}" fill="${r.f}"><title>${esc(r.t+' — '+r.r)}</title></rect>`;
+    o+=`<rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="${bh/2}" fill="${r.f}" tabindex="0" data-tip="${esc(r.t+' · '+r.r+' · '+dates[i])}"></rect>`;
     if(fits)o+=`<text x="${x+14}" y="${y+bh/2+5}" font-size="13" font-weight="600" fill="${tc}">${esc(lab)}</text>`;
     else if(dark){const up=i%2==0;o+=`<text x="${x+w/2}" y="${up?y-7:y+bh+16}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${esc(r.s)}</text>`}
   });
@@ -312,7 +313,7 @@ const draw=()=>{
     const x=X(m.x),y=laneY[0]-bh/2,top=30+(narrow?(i%2)*18:0),lab=narrow?m.v.split(' ')[0]:m.v,tw=lab.length*7+18;
     const bx=Math.min(Math.max(x-tw/2,L),W-R-tw);
     o+=`<line x1="${x}" x2="${x}" y1="${top+10}" y2="${y}" stroke="var(--plum)" stroke-width="1.5"/>`;
-    o+=`<rect x="${bx}" y="${top-14}" width="${tw}" height="24" rx="12" fill="var(--plum)"/><text x="${bx+tw/2}" y="${top+2}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--sheet)">${esc(lab)}</text>`;
+    o+=`<rect x="${bx}" y="${top-14}" width="${tw}" height="24" rx="12" fill="var(--plum)" tabindex="0" data-tip="${esc(m.d)}"/><text x="${bx+tw/2}" y="${top+2}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--sheet)">${esc(lab)}</text>`;
   });
   svg.innerHTML=o;
 };
@@ -425,6 +426,46 @@ async function ask(text){
 }
 form.addEventListener('submit',e=>{e.preventDefault();ask(q.value)});
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(qs[+b.dataset.i])});
+}
+</script>
+<style>
+.tt{position:fixed;z-index:50;pointer-events:none;max-width:260px;background:#1c1420;color:#fff;font:500 13px/1.45 "Plus Jakarta Sans",sans-serif;padding:8px 12px;border-radius:12px;box-shadow:0 10px 30px -10px #0006;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tt.on{opacity:1;transform:none}
+[data-tip]{cursor:default}[data-tip]:focus-visible{outline:3px solid #b04bc0;outline-offset:2px}
+.grow{transition:width 1s cubic-bezier(.2,.8,.2,1),height 1s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.hl:hover>*:not(:hover){opacity:.45;transition:opacity .2s}
+svg rect[data-tip]{transition:opacity .2s}svg:hover rect[data-tip]:not(:hover){opacity:.55}
+</style>
+<script>window.GROW_SEL='.bar i';window.COUNT_SEL='.stat b,.imp .r b,.case .num';</script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* tooltip */
+const tt=document.createElement('div');tt.className='tt';tt.setAttribute('role','tooltip');document.body.appendChild(tt);
+let cur=null;
+const place=(x,y)=>{const r=tt.getBoundingClientRect();let l=x+14,t=y+16;if(l+r.width>innerWidth-8)l=x-r.width-14;if(t+r.height>innerHeight-8)t=y-r.height-12;tt.style.left=Math.max(8,l)+'px';tt.style.top=Math.max(8,t)+'px'};
+const show=(el,x,y)=>{cur=el;tt.textContent=el.getAttribute('data-tip');tt.classList.add('on');place(x,y)};
+const hide=()=>{cur=null;tt.classList.remove('on')};
+document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&e.pointerType!=='touch')show(el,e.clientX,e.clientY)});
+document.addEventListener('pointermove',e=>{if(cur&&e.pointerType!=='touch')place(e.clientX,e.clientY)});
+document.addEventListener('pointerout',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&!el.contains(e.relatedTarget))hide()});
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();show(el,r.left+r.width/2,r.top)}else hide()});
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();show(el,r.left+r.width/2,r.bottom)}});
+document.addEventListener('focusout',hide);addEventListener('scroll',()=>{if(cur&&matchMedia('(pointer:coarse)').matches)hide()},{passive:true});
+/* grow bars and count numbers when they scroll into view */
+if(!reduce&&'IntersectionObserver'in window){
+  const bars=[...document.querySelectorAll(window.GROW_SEL||'')];
+  bars.forEach(b=>{const v=b.style.height&&b.closest('.cols')?'height':'width';b.dataset.k=v;b.dataset.t=b.style[v];b.style[v]='0';b.classList.add('grow')});
+  const nums=[...document.querySelectorAll(window.COUNT_SEL||'')].filter(n=>{const t=n.firstChild;return t&&t.nodeType===3&&/\d/.test(t.nodeValue)});
+  const fmt=(v,d)=>d?v.toFixed(d):Math.round(v).toLocaleString('en-AU');
+  const count=n=>{const node=n.firstChild,src=node.nodeValue,parts=src.split(/(\d+(?:\.\d+)?)/),t0=performance.now();
+    const step=now=>{const k=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-k,3);node.nodeValue=parts.map((p,i)=>i%2?fmt(parseFloat(p)*e,(p.split('.')[1]||'').length):p).join('');if(k<1)requestAnimationFrame(step);else node.nodeValue=src};
+    requestAnimationFrame(step)};
+  nums.forEach(n=>{n.dataset.src=n.firstChild.nodeValue});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;io.unobserve(el);
+    if(el.dataset.t!==undefined){requestAnimationFrame(()=>{el.style[el.dataset.k]=el.dataset.t})}else count(el)}),{threshold:.35});
+  bars.forEach(b=>io.observe(b));nums.forEach(n=>io.observe(n));
+}
 }
 </script>
 </body>

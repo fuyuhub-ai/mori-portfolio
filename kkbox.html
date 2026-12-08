@@ -68,11 +68,11 @@ p{margin:0}a{color:inherit}
     <p class="note">Share of people who started sign-up and reached each step, from GA event tracking.</p>
     <div class="fgroup"><h4>Phone sign-up</h4>
       <div class="frow"><div class="lab"><span>Started</span><b>100%</b></div><div class="ftrack"><i style="width:100%;background:var(--sky)"></i></div></div>
-      <div class="frow"><div class="lab"><span>Code sent → profile → success</span><b>31.7%</b></div><div class="ftrack"><i style="width:31.7%;background:#c58bd0"></i></div></div>
+      <div class="frow" tabindex="0" data-tip="Phone: 31.7% finished sign-up. About 2 in 3 dropped out at the verification code step."><div class="lab"><span>Code sent → profile → success</span><b>31.7%</b></div><div class="ftrack"><i style="width:31.7%;background:#c58bd0"></i></div></div>
     </div>
     <div class="fgroup"><h4>Email sign-up</h4>
       <div class="frow"><div class="lab"><span>Started</span><b>100%</b></div><div class="ftrack"><i style="width:100%;background:var(--sky)"></i></div></div>
-      <div class="frow"><div class="lab"><span>Verification email → success</span><b>12.2%</b></div><div class="ftrack"><i style="width:12.2%;background:#c58bd0"></i></div></div>
+      <div class="frow" tabindex="0" data-tip="Email: only 12.2% finished. The verification link sent people out of the app, and most never came back."><div class="lab"><span>Verification email → success</span><b>12.2%</b></div><div class="ftrack"><i style="width:12.2%;background:#c58bd0"></i></div></div>
     </div>
     <p style="font-size:14px">Nearly <b>7 in 10</b> users left as soon as they reached the KK ID screen.</p>
   </div>
@@ -162,10 +162,10 @@ td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{ba
   <div class="sech"><h2>3 · What changed</h2><p>Results from the first four months, measured before and after each change went live.</p></div>
   <div class="grid">
     <div class="c w res"><h3>Visitor podcast listeners grew every month</h3><p class="note">Monthly listeners indexed to March = 100. Labels show month-on-month growth.</p>
-      <div class="cols" id="pod"></div><div class="xl"><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+      <div class="cols hl" id="pod"></div><div class="xl"><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
       <p style="font-size:14px">Milestones: podcasts open to visitors 22 Mar, survey 29 Apr, sign-up nudges 20 May, copy refresh 21 Jun.</p></div>
     <div class="c w res"><h3>eDM open rates in the first 14 days</h3><p class="note">Open rate by email, in send order. Open rates kept rising about 1 point every 2–3 months as subject lines, layouts and GIFs were tested.</p>
-      <div id="edm" style="display:grid;gap:12px;margin-top:6px"></div></div>
+      <div id="edm" class="hl" style="display:grid;gap:12px;margin-top:6px"></div></div>
     <div class="c res" style="background:var(--lilac2)"><h3>Lossless audio adoption more than doubled</h3>
       <div class="ba"><div><span class="note">27 Apr – 27 May</span><b>11.6%</b>average switch-on rate</div><div style="background:var(--lime);color:#1c1420"><span class="note" style="color:#3a3a2a">27 May – 27 Jun</span><b style="color:#1c1420">25.4%</b>after the reminder</div></div></div>
     <div class="c res"><h3>More people knew about podcasts</h3>
@@ -217,7 +217,7 @@ td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{ba
       <dl><div><dt>Phone sign-up success</dt><dd>+12%</dd></div><div><dt>Email sign-up success</dt><dd>+2%</dd></div><div><dt>Drop-off on the app sign-up screen</dt><dd>−30%</dd></div><div><dt>November visitor sign-up rate</dt><dd>10%</dd></div></dl>
       <p style="font-size:14px">The November rate was 3 points up on October, reversing a monthly decline.</p></div>
     <div class="c w p2"><h3>Phase 2: the email funnel, before and after</h3><p class="note">GA goal-flow conversion, 7 days on the old flow vs 7 days on the new one. Each step is the share of people who reached it.</p>
-      <div class="st2" id="emf"></div>
+      <div class="st2 hl" id="emf"></div>
       <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px"><span><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--soft);opacity:.45;vertical-align:-1px;margin-right:6px"></i>Old flow</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--plum);vertical-align:-1px;margin-right:6px"></i>New flow</span></div>
       <p style="font-size:14px">The verification step did most of the work: 45.5% of people got through it before, 92.7% after.</p></div>
   </div>
@@ -258,21 +258,65 @@ td.pu{background:var(--lilac)}td.nc{background:var(--sky);color:#1c1420}td.ld{ba
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* 14-day calendar */
 const days=Array.from({length:14},(_,i)=>i+1);
+const info={Playlist:'Hi-Fi / Hi-Res mood and themed playlists, or a personalised playlist',Podcast:'Free podcasts: a starter pack, exclusive shows and how to follow and share',Audio:'One-tap reminder to switch on lossless audio',Survey:'Member satisfaction survey',Points:'Complete your profile and get 2 KK Points',Plans:'Paid plans and member benefits',Welcome:'Welcome: genre picks, podcasts and a profile reminder','Hi-Fi':'Hi-Fi class: what Hi-Fi is, audio settings and Hi-Fi playlists'};
 const rows=[
  ['Push','pu',{1:'Playlist',3:'Podcast',5:'Audio',7:'Survey',8:'Playlist',10:'Playlist',12:'Podcast'}],
  ['Leading page','ld',{2:'Playlist',4:'Podcast',6:'Points',11:'Playlist',14:'Plans'}],
  ['eDM','em',{1:'Welcome 28%',5:'Hi-Fi 26%',7:'Survey 27%',9:'Podcast 23%',13:'Points 12%'}]];
-document.getElementById('cal').innerHTML=`<thead><tr><th></th>${days.map(d=>`<th scope="col">D${d}</th>`).join('')}</tr></thead><tbody>${rows.map(([n,c,m])=>`<tr><th scope="row">${esc(n)}</th>${days.map(d=>m[d]?`<td class="${c}">${esc(m[d])}</td>`:'<td></td>').join('')}</tr>`).join('')}</tbody>`;
+const tipFor=(ch,d,lab)=>{const [k,rate]=lab.split(' ');return `Day ${d} · ${ch} · ${info[k]||k}${rate?` · ${rate} opened`:''}`};
+document.getElementById('cal').innerHTML=`<thead><tr><th></th>${days.map(d=>`<th scope="col">D${d}</th>`).join('')}</tr></thead><tbody>${rows.map(([n,c,m])=>`<tr><th scope="row">${esc(n)}</th>${days.map(d=>m[d]?`<td class="${c}" tabindex="0" data-tip="${esc(tipFor(n,d,m[d]))}">${esc(m[d])}</td>`:'<td></td>').join('')}</tr>`).join('')}</tbody>`;
 /* podcast listeners index */
 const pod=[[100,''],[170,'+70%'],[215,'+26%'],[265,'+24%']],max=265;
 const cols=['var(--line)','var(--lilac)','#c58bd0','var(--plum)'];
-document.getElementById('pod').innerHTML=pod.map(([v,g],i)=>`<div class="col"><b>${g?esc(g):'100'}</b><i style="height:${v/max*100}%;background:${cols[i]}"></i></div>`).join('');
+const mon=['March','April','May','June'],ms=['Podcasts opened to visitors on 22 Mar','In-journey survey launched 29 Apr','Sign-up nudges launched 20 May','Copy refresh on 21 Jun'];
+document.getElementById('pod').innerHTML=pod.map(([v,g],i)=>`<div class="col" tabindex="0" data-tip="${esc(mon[i]+': index '+v+(g?' · '+g+' on the month before':' (baseline)')+'. '+ms[i])}"><b>${g?esc(g):'100'}</b><i style="height:${v/max*100}%;background:${cols[i]}"></i></div>`).join('');
 /* eDM open rates */
 const edm=[['Welcome',28],['Hi-Fi class',26],['Survey',27],['Podcast',23],['KK Points',12]];
-document.getElementById('edm').innerHTML=edm.map(([n,v])=>`<div class="erow"><span>${esc(n)}</span><div class="t"><i style="width:${v/30*100}%"></i></div><b>${v}%</b></div>`).join('');
+const eday=[1,5,7,9,13];
+document.getElementById('edm').innerHTML=edm.map(([n,v],i)=>`<div class="erow" tabindex="0" data-tip="${esc('Day '+eday[i]+' · '+n+' eDM · '+v+'% of recipients opened it')}"><span>${esc(n)}</span><div class="t"><i style="width:${v/30*100}%"></i></div><b>${v}%</b></div>`).join('');
 /* email funnel old vs new */
 const emf=[['Entered email',100,100],['Entered the code',36.7,52.8],['Signed up',16.7,49]];
-document.getElementById('emf').innerHTML=emf.map(([n,o,v])=>`<div><div class="lab">${esc(n)}</div><div class="br"><span>Old</span><div class="t"><i style="width:${o}%;background:var(--soft);opacity:.45"></i></div><b>${o}%</b></div><div class="br"><span>New</span><div class="t"><i style="width:${v}%;background:var(--plum)"></i></div><b>${v}%</b></div></div>`).join('');
+document.getElementById('emf').innerHTML=emf.map(([n,o,v])=>`<div tabindex="0" data-tip="${esc(n+': '+o+'% on the old flow → '+v+'% on the new one'+(v>o?' (+'+(v-o).toFixed(1)+' points)':''))}"><div class="lab">${esc(n)}</div><div class="br"><span>Old</span><div class="t"><i style="width:${o}%;background:var(--soft);opacity:.45"></i></div><b>${o}%</b></div><div class="br"><span>New</span><div class="t"><i style="width:${v}%;background:var(--plum)"></i></div><b>${v}%</b></div></div>`).join('');
+}
+</script>
+<style>
+.tt{position:fixed;z-index:50;pointer-events:none;max-width:260px;background:#1c1420;color:#fff;font:500 13px/1.45 "Plus Jakarta Sans",sans-serif;padding:8px 12px;border-radius:12px;box-shadow:0 10px 30px -10px #0006;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tt.on{opacity:1;transform:none}
+[data-tip]{cursor:default}[data-tip]:focus-visible{outline:3px solid #b04bc0;outline-offset:2px}
+.grow{transition:width 1s cubic-bezier(.2,.8,.2,1),height 1s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.hl:hover>*:not(:hover){opacity:.45;transition:opacity .2s}
+svg rect[data-tip]{transition:opacity .2s}svg:hover rect[data-tip]:not(:hover){opacity:.55}
+</style>
+<script>window.GROW_SEL='.ftrack i,.col i,.erow .t i,.br .t i';window.COUNT_SEL='.kpi b,.why .big,.why2 b.big,.p1 dd,.ba b,.erow b';</script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* tooltip */
+const tt=document.createElement('div');tt.className='tt';tt.setAttribute('role','tooltip');document.body.appendChild(tt);
+let cur=null;
+const place=(x,y)=>{const r=tt.getBoundingClientRect();let l=x+14,t=y+16;if(l+r.width>innerWidth-8)l=x-r.width-14;if(t+r.height>innerHeight-8)t=y-r.height-12;tt.style.left=Math.max(8,l)+'px';tt.style.top=Math.max(8,t)+'px'};
+const show=(el,x,y)=>{cur=el;tt.textContent=el.getAttribute('data-tip');tt.classList.add('on');place(x,y)};
+const hide=()=>{cur=null;tt.classList.remove('on')};
+document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&e.pointerType!=='touch')show(el,e.clientX,e.clientY)});
+document.addEventListener('pointermove',e=>{if(cur&&e.pointerType!=='touch')place(e.clientX,e.clientY)});
+document.addEventListener('pointerout',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&!el.contains(e.relatedTarget))hide()});
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();show(el,r.left+r.width/2,r.top)}else hide()});
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();show(el,r.left+r.width/2,r.bottom)}});
+document.addEventListener('focusout',hide);addEventListener('scroll',()=>{if(cur&&matchMedia('(pointer:coarse)').matches)hide()},{passive:true});
+/* grow bars and count numbers when they scroll into view */
+if(!reduce&&'IntersectionObserver'in window){
+  const bars=[...document.querySelectorAll(window.GROW_SEL||'')];
+  bars.forEach(b=>{const v=b.style.height&&b.closest('.cols')?'height':'width';b.dataset.k=v;b.dataset.t=b.style[v];b.style[v]='0';b.classList.add('grow')});
+  const nums=[...document.querySelectorAll(window.COUNT_SEL||'')].filter(n=>{const t=n.firstChild;return t&&t.nodeType===3&&/\d/.test(t.nodeValue)});
+  const fmt=(v,d)=>d?v.toFixed(d):Math.round(v).toLocaleString('en-AU');
+  const count=n=>{const node=n.firstChild,src=node.nodeValue,parts=src.split(/(\d+(?:\.\d+)?)/),t0=performance.now();
+    const step=now=>{const k=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-k,3);node.nodeValue=parts.map((p,i)=>i%2?fmt(parseFloat(p)*e,(p.split('.')[1]||'').length):p).join('');if(k<1)requestAnimationFrame(step);else node.nodeValue=src};
+    requestAnimationFrame(step)};
+  nums.forEach(n=>{n.dataset.src=n.firstChild.nodeValue});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;io.unobserve(el);
+    if(el.dataset.t!==undefined){requestAnimationFrame(()=>{el.style[el.dataset.k]=el.dataset.t})}else count(el)}),{threshold:.35});
+  bars.forEach(b=>io.observe(b));nums.forEach(n=>io.observe(n));
+}
 }
 </script>
 </body>
