@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mori Chang — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, upbeat, tidy — a cheerful studio dashboard with grown-up type.
+   IDEA: the portfolio as Mori's personal dashboard: bento cards, each one a widget.
+   PICTURE: a smiling laptop "data buddy" with bars on its screen, sparkles and a pie sticker.
+   COLOUR and TYPE: sage frame, lilac #f3c4f5, lime #dcf05a, sky #7db7dc, plum ink; Outfit + DM Sans.
+   LAYOUT: one rounded white sheet on sage, 12-col bento grid, stacks to one column under 760px. */
+:root{color-scheme:light dark;--frame:light-dark(#e8eadc,#120c16);--sheet:light-dark(#fdfdf9,#1b1420);--card:light-dark(#f2f3ec,#271e2d);--lilac:light-dark(#f3c4f5,#4a2a52);--lilac2:light-dark(#fae3fb,#3a2340);--lime:light-dark(#dcf05a,#c9e043);--sky:#7db7dc;--ink:light-dark(#1c1420,#f6eff8);--plum:light-dark(#2d0f3a,#f9d9fb);--soft:light-dark(#5e5563,#bfb2c6);--line:light-dark(#e3e4da,#3a2f40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--frame);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,"DM Sans",sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0;color:var(--plum)}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px;line-height:1.25}
+a{color:inherit}
+.sheet{max-width:1320px;margin:clamp(8px,2vw,24px) auto;background:var(--sheet);border-radius:clamp(24px,3vw,40px);padding:clamp(14px,2vw,24px)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
+.c{border-radius:28px;padding:clamp(20px,2.4vw,30px);background:var(--card);transition:transform .25s cubic-bezier(.3,1.6,.6,1)}
+.c.w{background:var(--sheet);border:1.5px solid var(--line)}
+.note{font-size:13px;color:var(--soft)}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--lime);color:#1c1420;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px "DM Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn.d{background:#1c1420;color:#fff}.btn.l{background:var(--lime);color:#1c1420}.btn.o{background:var(--sheet);color:var(--ink)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid #b04bc0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="sheet" id="top">
+
+<style>
+.top{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;background:var(--card);border-radius:999px;padding:8px 8px 8px 10px;margin-bottom:clamp(12px,1.4vw,18px);position:sticky;top:10px;z-index:5;box-shadow:0 10px 30px -20px #2d0f3a55}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo i{width:40px;height:40px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;font:700 18px Outfit,sans-serif;font-style:normal;color:#2d0f3a;box-shadow:inset 0 0 0 3px var(--sheet),0 0 0 2px #2d0f3a}
+.logo b{font:600 18px/1.1 Outfit,sans-serif;color:var(--plum)}.logo small{display:block;font-size:12px;color:var(--soft);font-weight:400}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:15px;font-weight:500;padding:9px 14px;border-radius:999px;white-space:nowrap}
+.top nav a:hover{background:var(--lime);color:#1c1420}
+@media(max-width:760px){.top{position:static;border-radius:24px}.top nav{width:100%}.top .btn{display:none}}
+</style>
+<header class="top">
+  <a class="logo" href="#top"><i>M</i><span><b>Mori Chang</b><small>Data · Design · AI</small></span></a>
+  <nav><a href="#work">Work</a><a href="#projects">Projects</a><a href="#ask">Ask me</a><a href="#toolkit">Toolkit</a><a href="#resume">Resume</a></nav>
+  <a class="btn d" href="#contact">Say hello</a>
+</header>
+
+<style>
+.hero{grid-column:span 8;background:var(--lilac);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:12px;overflow:hidden;position:relative;min-height:420px}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:700;letter-spacing:-.01em}
+.hero p{font-size:17px;color:light-dark(#3e2a46,#ecd9f0);max-width:44ch;margin:16px 0 26px}
+.hero .pill{margin-bottom:18px;background:var(--sheet);color:var(--plum)}
+.hero .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#3fbf6a;box-shadow:0 0 0 4px #3fbf6a33}
+.buddy{width:100%;max-width:360px;justify-self:center;aspect-ratio:1;position:relative}
+.buddy::before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--lilac2)}
+.buddy svg{position:relative;width:100%;height:100%;overflow:visible}
+.float{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+.blink{animation:bl 5s infinite;transform-origin:center;transform-box:fill-box}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.side{grid-column:span 4;display:grid;gap:inherit;grid-template-rows:auto 1fr}
+.stat{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.stat b{font:700 clamp(44px,5vw,60px)/1 Outfit,sans-serif;color:var(--plum)}
+.stat.lime{background:var(--lime)}.stat.lime b,.stat.lime span{color:#1c1420}
+.stat span{font-size:14px;font-weight:500}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--sky)}
+@media(max-width:1000px){.hero,.side{grid-column:1/-1}.side{grid-template-columns:1fr 1fr;grid-template-rows:auto}}
+@media(max-width:620px){.hero{grid-template-columns:1fr}.buddy{max-width:260px;grid-row:1}.side{grid-template-columns:1fr}}
+</style>
+<section class="grid">
+  <div class="c hero">
+    <div>
+      <span class="pill">Open to data &amp; AI roles in Australia</span>
+      <h1>Hi, I'm Mori. I make data friendly.</h1>
+      <p>Data analyst with 5+ years across CRM marketing, operations and IT consulting. I find the story in customer data, design how it's seen, and let AI handle the busywork.</p>
+      <a class="btn d" href="#work">See my work <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="buddy" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <g class="float">
+          <rect x="62" y="82" width="176" height="122" rx="22" fill="#2d0f3a"/>
+          <rect x="74" y="94" width="152" height="98" rx="12" fill="#fdfdf9"/>
+          <rect x="92" y="150" width="16" height="28" rx="5" fill="#7db7dc"/>
+          <rect x="114" y="136" width="16" height="42" rx="5" fill="#f3c4f5"/>
+          <rect x="136" y="122" width="16" height="56" rx="5" fill="#dcf05a"/>
+          <rect x="158" y="108" width="16" height="70" rx="5" fill="#7db7dc"/>
+          <path d="M44 204h212l-14 20a14 14 0 0 1-12 6H70a14 14 0 0 1-12-6z" fill="#2d0f3a"/>
+          <path d="M44 204h212" stroke="#5b3a68" stroke-width="3"/>
+          <ellipse class="blink" cx="196" cy="128" rx="5" ry="7" fill="#2d0f3a"/>
+          <ellipse class="blink" cx="214" cy="128" rx="5" ry="7" fill="#2d0f3a"/>
+          <path d="M196 146q9 9 18 0" stroke="#2d0f3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <circle cx="190" cy="142" r="4" fill="#f7a6c9"/><circle cx="221" cy="142" r="4" fill="#f7a6c9"/>
+        </g>
+        <ellipse cx="150" cy="252" rx="90" ry="9" fill="#2d0f3a" opacity=".12"/>
+        <g transform="translate(232 48) rotate(12)"><circle r="28" fill="#dcf05a"/><path d="M0 0V-28A28 28 0 0 1 24 14z" fill="#7db7dc"/><circle r="10" fill="#dcf05a"/></g>
+        <path d="M58 52l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#fdfdf9"/>
+        <path d="M262 214l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#2d0f3a"/>
+        <path d="M30 168l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#dcf05a"/>
+      </svg>
+    </div>
+  </div>
+  <div class="side">
+    <div class="c stat lime"><span>Onboarding completion at KKBOX</span><b>+39%</b><span>after redesigning flows from behaviour data</span></div>
+    <div class="c stat"><span>Clients' data analysed at Induo Studio</span><b>700+</b><div class="bar" role="img" aria-label="Manual admin effort cut by 45 percent"><i style="width:45%"></i></div><span>and manual admin effort cut by 45% with automation</span></div>
+  </div>
+</section>
+
+<style>
+.row2{margin-top:clamp(12px,1.4vw,18px)}
+.tlc{grid-column:span 8}.imp{grid-column:span 4;display:flex;flex-direction:column;gap:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.imp .r{display:grid;gap:6px}
+.imp .r div{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.imp .r b{font-weight:600;white-space:nowrap}
+.tip{background:var(--card);border-radius:18px;padding:14px 16px;font-size:14px;color:var(--soft);margin-top:auto}
+.tip b{display:block;color:var(--ink);margin-bottom:2px}
+@media(max-width:1000px){.tlc,.imp{grid-column:1/-1}}
+</style>
+<section class="grid row2">
+  <div class="c w tlc">
+    <div class="hd"><h3>My career, as a chart</h3><span class="pill">2020 → 2027</span></div>
+    <div class="fig"><svg id="tl" role="img" aria-label="Career timeline from KKBOX in 2020 to Innovation Central Canberra in 2026"></svg></div>
+  </div>
+  <div class="c w imp">
+    <div class="hd"><h3>Impact so far</h3></div>
+    <div class="r"><div><span>Onboarding completion · KKBOX</span><b>+39%</b></div><div class="bar"><i style="width:39%"></i></div></div>
+    <div class="r"><div><span>Customer engagement · AsiaYo</span><b>+31%</b></div><div class="bar"><i style="width:31%"></i></div></div>
+    <div class="r"><div><span>Manual admin effort · Induo</span><b>−45%</b></div><div class="bar"><i style="width:45%;background:#c58bd0"></i></div></div>
+    <div class="tip"><b>The common thread</b>Find where people drop off or where time leaks, then fix the system, not just the report.</div>
+  </div>
+</section>
+
+<style>
+.sec{margin-top:clamp(28px,4vw,48px)}
+.sech{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:0 6px 16px}
+.sech p{margin:6px 0 0;color:var(--soft);max-width:60ch}
+.case{grid-column:span 3;display:flex;flex-direction:column;gap:12px}
+.case:hover{transform:translateY(-6px) rotate(-.6deg)}
+.case:nth-child(1){background:var(--lilac)}.case:nth-child(2){background:var(--lime);color:#1c1420}.case:nth-child(2) h3,.case:nth-child(2) .num{color:#1c1420}
+.case:nth-child(3){background:var(--sheet);border:2px solid var(--plum)}.case:nth-child(4){background:var(--card)}
+.case .ic{width:44px;height:44px;border-radius:14px;background:var(--sheet);display:grid;place-items:center;font:700 18px Outfit,sans-serif;color:var(--plum)}
+.case:nth-child(3) .ic{background:var(--lime);color:#1c1420}
+.case .meta{font-size:13px;font-weight:500;opacity:.75;margin:0}
+.case .num{font:700 40px/1 Outfit,sans-serif;color:var(--plum)}.case .num small{font:500 14px "DM Sans",sans-serif;margin-left:6px;opacity:.8}
+.case p{margin:0;font-size:15px}
+.case details{font-size:14px;margin-top:auto}
+.case summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--sheet) 70%,transparent)}
+@media(max-width:1100px){.case{grid-column:span 6}}@media(max-width:620px){.case{grid-column:1/-1}}
+</style>
+<section class="sec" id="work">
+  <div class="sech"><div><h2>Selected work</h2><p>Four projects, each one problem → approach → result. Open a card for the details.</p></div><span class="note">Drafted from the resume; add your own charts and screenshots.</span></div>
+  <div class="grid" id="cases"></div>
+</section>
+
+<style>
+.proj{grid-column:span 4;display:flex;flex-direction:column;gap:12px;background:var(--sheet);border:1.5px dashed var(--line)}
+.proj:hover{transform:translateY(-4px)}
+.proj .top2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.proj .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.proj .ic svg{width:24px;height:24px}
+.st{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;background:var(--card);color:var(--soft)}
+.st.on{background:var(--lime);color:#1c1420}
+.proj .proves{font-size:13px;font-weight:600;color:var(--soft);margin:0}
+.proj p{margin:0;font-size:15px}
+.proj ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px;color:var(--soft)}
+.proj .metric{margin-top:auto;background:var(--card);border-radius:16px;padding:10px 14px;font-size:14px}
+.proj .metric b{display:block;font-size:12px;color:var(--soft);font-weight:600}
+@media(max-width:1000px){.proj{grid-column:1/-1}}
+</style>
+<section class="sec" id="projects">
+  <div class="sech"><div><h2>Side projects</h2><p>AI and data projects I'm building now, each with a demo, an evaluation and open code.</p></div><span class="note">Results and links will be added as each project ships.</span></div>
+  <div class="grid" id="projs"></div>
+</section>
+
+<style>
+#ask .wrap{background:var(--lilac);border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,40px)}
+#ask h2{font-size:clamp(28px,3.6vw,40px)}
+#ask .lede{color:light-dark(#3e2a46,#ecd9f0);margin:12px 0 18px}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:14px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--sheet) 60%,transparent);border-radius:16px;padding:10px 14px}
+.steps li b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--lime);color:#1c1420;display:grid;place-items:center;font-size:13px}
+.panel{background:var(--sheet);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.log{min-height:280px;max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.msg{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:#2d0f3a;color:#fff;border-bottom-right-radius:6px}
+.msg.a{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 14px "DM Sans",sans-serif;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button:hover{background:var(--lime);border-color:var(--lime);color:#1c1420}
+form.ask{display:flex;gap:8px;background:var(--card);border-radius:999px;padding:6px}
+form.ask input{flex:1;font:16px "DM Sans",sans-serif;min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--ink)}
+form.ask input:focus{outline:none}form.ask:focus-within{box-shadow:0 0 0 3px #b04bc0}
+form.ask button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--lime);color:#1c1420;font-size:20px;cursor:pointer}
+form.ask button:disabled{opacity:.5}
+@media(max-width:900px){#ask .wrap{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="ask"><div class="wrap">
+  <div>
+    <span class="pill">Live AI demo</span>
+    <h2 style="margin-top:14px">Ask my resume anything</h2>
+    <p class="lede">A tiny assistant built into this page. It answers only from my resume and says so when something isn't there.</p>
+    <ol class="steps">
+      <li><b>1</b><span>The full resume goes to the model as its only source.</span></li>
+      <li><b>2</b><span>The instructions require short, grounded answers and no invented facts.</span></li>
+      <li><b>3</b><span>Replies stream in live, and the chat remembers your earlier questions.</span></li>
+    </ol>
+  </div>
+  <div class="panel">
+    <div class="log" id="log" aria-live="polite"><div class="msg a">Hi! I'm Mori's resume buddy. What would you like to know?</div></div>
+    <div class="chips" id="chips"></div>
+    <form class="ask" id="askf"><label for="q" style="position:absolute;left:-9999px">Your question</label><input id="q" autocomplete="off" placeholder="What do you want to know?"><button id="send" aria-label="Ask">↑</button></form>
+    <p class="note" style="margin:0 6px">Answers are AI-generated from the resume and may be imperfect.</p>
+  </div>
+</div></section>
+
+<style>
+.kitc{grid-column:span 3}
+.kitc h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.kitc h3 i{width:30px;height:30px;border-radius:10px;display:inline-block;flex:none}
+.kitc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kitc li{background:var(--sheet);border-radius:14px;padding:8px 12px;font-weight:600;font-size:15px}
+.kitc li span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+@media(max-width:1100px){.kitc{grid-column:span 6}}@media(max-width:560px){.kitc{grid-column:1/-1}}
+</style>
+<section class="sec" id="toolkit">
+  <div class="sech"><div><h2>Toolkit</h2><p>Grouped by what each tool does in my work.</p></div></div>
+  <div class="grid" id="kit"></div>
+</section>
+
+<style>
+.rsw{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(12px,1.4vw,18px)}
+.job{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:18px 0;border-bottom:1.5px dashed var(--line)}
+.job:first-of-type{padding-top:6px}.job:last-child{border:0;padding-bottom:0}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:6px;background:var(--lime);box-shadow:0 0 0 4px var(--sheet),0 0 0 5.5px var(--plum)}
+.job h4{margin:0;font:600 17px Outfit,sans-serif;color:var(--plum)}
+.job .when{font-size:13px;font-weight:600;color:var(--soft)}
+.job .org{font-size:14px;color:var(--soft);margin:0 0 6px}
+.job ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.mini{display:grid;gap:inherit;align-content:start}
+.mini .c h3{font-size:18px;margin-bottom:8px}
+.mini .c p{margin:0 0 10px;font-size:15px}.mini .c p:last-child{margin:0}
+@media(max-width:900px){.rsw{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="resume">
+  <div class="sech"><div><h2>Resume</h2><p>The full record behind everything above.</p></div></div>
+  <div class="rsw">
+    <div class="c w"><h3 style="margin-bottom:6px">Experience</h3><div id="jobs"></div></div>
+    <div class="mini">
+      <div class="c" style="background:var(--lilac2)"><h3>Education</h3>
+        <p><b>Master of Information Technology &amp; Systems</b><br>University of Canberra · 2025–2027<br>GPA 6.5 / 7.0 · Academic Scholarship for Academic Excellence</p>
+        <p><b>Bachelor of Arts in Political Science</b><br>National Taiwan University · 2020</p></div>
+      <div class="c"><h3>Certificates</h3><p>AWS Certified AI Practitioner</p><p>Google Project Management Certificate</p><p>DataCamp Introduction to SQL</p></div>
+      <div class="c"><h3>Community</h3><p>Information Tent / Precinct Assistant<br><span class="note">National Multicultural Festival 2026</span></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{margin-top:clamp(28px,4vw,48px);background:var(--lime);color:#1c1420;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.contact h2{color:#1c1420;font-size:clamp(30px,4vw,46px);font-weight:700}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;background:#fdfdf9;border-radius:20px;padding:18px 20px;font-size:15px}
+.contact dt{color:#5e5563}.contact dd{margin:0;font-weight:600}
+.foot{text-align:center;font-size:13px;color:var(--soft);padding:22px 0 6px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+</style>
+<section class="c contact" id="contact">
+  <div><h2>Let's make your data a little friendlier.</h2><p style="margin:12px 0 0;max-width:46ch">Looking for a data analyst who designs how insights are seen and puts AI to work? I'd love to chat.</p></div>
+  <dl><dt>Email</dt><dd>your-email-here</dd><dt>LinkedIn</dt><dd>your-linkedin-here</dd><dt>GitHub</dt><dd>your-github-here</dd><dt>Based in</dt><dd>Canberra, Australia</dd></dl>
+</section>
+<p class="foot">© 2026 Mori Chang · Designed and built with care, and a little help from AI.</p>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- timeline ---------- */
+const roles=[
+ {lane:0,a:2020.58,b:2022.42,t:'KKBOX',s:'KKBOX',r:'CRM Marketing Specialist',f:'#f3c4f5'},
+ {lane:0,a:2022.5,b:2023.83,t:'AsiaYo',s:'AsiaYo',r:'Marketing Specialist',f:'#7db7dc'},
+ {lane:0,a:2023.84,b:2025.67,t:'Induo Studio',s:'Induo',r:'Founder & Marketing Director',f:'#dcf05a'},
+ {lane:1,a:2025.0,b:2027.95,t:'Master of IT & Systems · UC',s:'Master · UC',r:'GPA 6.5/7 · Scholarship',f:'#e7d7ea'},
+ {lane:2,a:2026.42,b:2026.67,t:'ICN BA',s:'ICN',r:'Business Analysis Intern',f:'#2d0f3a'},
+ {lane:2,a:2026.68,b:2026.92,t:'Cisco',s:'Cisco',r:'Vidcast Project Intern',f:'#b04bc0'}];
+const impacts=[{x:2021.5,v:'+39% onboarding'},{x:2023.17,v:'+31% engagement'},{x:2024.75,v:'−45% manual work'}];
+const lanes=['Industry · Taipei','Study · Canberra','Internships'];
+const svg=document.getElementById('tl');
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const narrow=W<520,L=4,R=4,x0=2020.4,x1=2028.05,X=v=>L+(v-x0)/(x1-x0)*(W-L-R);
+  const laneY=[H*.32,H*.60,H*.82],bh=narrow?28:34;
+  let o='';
+  for(let y=2021;y<=2027;y++){if(narrow&&y%2==0)continue;const x=X(y);o+=`<line x1="${x}" x2="${x}" y1="20" y2="${H-24}" stroke="var(--line)" stroke-dasharray="3 5"/><text x="${x}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--soft)">${y}</text>`}
+  lanes.forEach((n,i)=>{o+=`<text x="${L}" y="${laneY[i]-bh/2-8}" font-size="12" font-weight="600" fill="var(--soft)">${esc(n)}</text>`});
+  roles.forEach((r,i)=>{
+    const x=X(r.a),w=Math.max(6,X(r.b)-x),y=laneY[r.lane]-bh/2,dark=r.lane==2,tc=dark?'#fff':'#1c1420';
+    const lab=narrow?r.s:r.t,fits=lab.length*7.4+18<w;
+    o+=`<rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="${bh/2}" fill="${r.f}"><title>${esc(r.t+' — '+r.r)}</title></rect>`;
+    if(fits)o+=`<text x="${x+14}" y="${y+bh/2+5}" font-size="13" font-weight="600" fill="${tc}">${esc(lab)}</text>`;
+    else if(dark){const up=i%2==0;o+=`<text x="${x+w/2}" y="${up?y-7:y+bh+16}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${esc(r.s)}</text>`}
+  });
+  impacts.forEach((m,i)=>{
+    const x=X(m.x),y=laneY[0]-bh/2,top=30+(narrow?(i%2)*18:0),lab=narrow?m.v.split(' ')[0]:m.v,tw=lab.length*7+18;
+    const bx=Math.min(Math.max(x-tw/2,L),W-R-tw);
+    o+=`<line x1="${x}" x2="${x}" y1="${top+10}" y2="${y}" stroke="var(--plum)" stroke-width="1.5"/>`;
+    o+=`<rect x="${bx}" y="${top-14}" width="${tw}" height="24" rx="12" fill="var(--plum)"/><text x="${bx+tw/2}" y="${top+2}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--sheet)">${esc(lab)}</text>`;
+  });
+  svg.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* ---------- case studies ---------- */
+const cases=[
+ {i:'K',t:'Lifting onboarding at KKBOX',m:'CRM Marketing · 2020–2022',n:'+39%',nl:'onboarding completion',
+  p:'New users were dropping out of onboarding, and engagement across email, push and SMS was uneven.',
+  a:'Analysed large-scale behavioural data to find where onboarding broke down, ran A/B tests on customer messages, and built segmentation frameworks. Worked with product, engineering and data teams to turn findings into system changes.',
+  tags:['SQL','A/B testing','Segmentation']},
+ {i:'I',t:'Automating a consulting studio',m:'Induo Studio · Founder · 2023–2025',n:'−45%',nl:'manual admin',
+  p:'A growing studio serving 700+ clients ran on manual admin and scattered customer data.',
+  a:'Analysed CRM and operational data to find workflow bottlenecks, then built n8n and Make automations and a KPI dashboard framework for engagement, conversion and operations.',
+  tags:['n8n','Make','KPI dashboards']},
+ {i:'A',t:'Brisbane Airbnb pricing patterns',m:'University of Canberra · 2025',n:'EDA',nl:'end to end',
+  p:'What drives Airbnb prices across Brisbane, and how do property features and location interact?',
+  a:'Cleaned and transformed a real-world listings dataset in R/Python, ran exploratory and statistical analysis on pricing, property and location, and presented the findings in visualisations and a technical report.',
+  tags:['R','Python','Data viz']},
+ {i:'C',t:'Membership insight & EdTech fit',m:'Innovation Central Canberra · 2026',n:'2',nl:'consulting projects',
+  p:'An innovation hub needed evidence on member behaviour, and a clear view of how Cisco Vidcast, Canvas and Echo360 fit together.',
+  a:'Analysed membership and market data for strategic recommendations; built system inventories, interoperability matrices and workflow models, and scored platforms on functionality, accessibility, security, analytics and integration.',
+  tags:['Business analysis','Systems']}];
+document.getElementById('cases').innerHTML=cases.map(c=>`<article class="c case">
+  <div class="ic">${esc(c.i)}</div><p class="meta">${esc(c.m)}</p><h3>${esc(c.t)}</h3>
+  <div class="num">${esc(c.n)}<small>${esc(c.nl)}</small></div><p>${esc(c.p)}</p>
+  <div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+  <details><summary>How I did it</summary><p>${esc(c.a)}</p></details></article>`).join('');
+
+/* ---------- side projects ---------- */
+const icons={
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="#1c1420" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z" stroke="#1c1420" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M8 10h8" stroke="#1c1420" stroke-width="2.2" stroke-linecap="round"/>',
+ db:'<ellipse cx="12" cy="6" rx="8" ry="3" stroke="#1c1420" stroke-width="2.2" fill="none"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke="#1c1420" stroke-width="2.2" fill="none"/>'};
+const projs=[
+ {ic:'chart',col:'var(--lilac)',st:'In progress',on:true,t:'Customer churn: segment, predict, act',pr:'Proves: data analysis',
+  p:'An end-to-end retention study on a public retail dataset, the kind of work I did at KKBOX and AsiaYo.',
+  l:['RFM segmentation and cohort retention','Churn prediction model (logistic regression, XGBoost)','Interactive dashboard, plus LLM-written action briefs per segment'],
+  m:'Model quality on a held-out test set (ROC-AUC, precision at top 10%)'},
+ {ic:'chat',col:'var(--lime)',st:'Planned',t:'Airbnb review analyser',pr:'Proves: applied AI',
+  p:'An LLM that tags thousands of Brisbane Airbnb reviews by topic and sentiment, extending my master\'s project.',
+  l:['Topic and sentiment tagging with an LLM','Links review themes to price and rating','Weekly automated run and digest with n8n'],
+  m:'Agreement with 100 hand-labelled reviews, compared with a classic baseline'},
+ {ic:'db',col:'var(--sky)',st:'Planned',t:'Ask-your-data: text-to-SQL assistant',pr:'Proves: AI engineering',
+  p:'Ask a question in plain English; it writes the SQL, runs it on a multi-table e-commerce database and explains the chart.',
+  l:['Schema-aware prompting with retry on SQL errors','Read-only database access and logging','Python API, deployed demo and architecture diagram'],
+  m:'SQL accuracy on a 50-question test set, plus latency and cost per query'}];
+document.getElementById('projs').innerHTML=projs.map(p=>`<article class="c proj">
+  <div class="top2"><span class="ic" style="background:${p.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[p.ic]}</svg></span><span class="st${p.on?' on':''}">${esc(p.st)}</span></div>
+  <p class="proves">${esc(p.pr)}</p><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p>
+  <ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <div class="metric"><b>How it will be measured</b>${esc(p.m)}</div></article>`).join('');
+
+/* ---------- toolkit ---------- */
+const kit=[
+ ['Analysis','var(--lilac)',[['Python','Airbnb EDA, data cleaning'],['R','Statistical analysis'],['SQL','Customer and CRM data'],['A/B testing','Campaigns at KKBOX']]],
+ ['Visualisation','var(--sky)',[['Tableau','Dashboards and KPI reporting'],['Excel','Reporting and modelling'],['Data storytelling','Reports and stakeholder decks']]],
+ ['Automation & AI','var(--lime)',[['n8n','Workflow automation'],['Make','CRM and web integrations'],['Generative AI tools','Research and analysis workflows']]],
+ ['Certificates','#c58bd0',[['AWS Certified AI Practitioner',''],['Google Project Management',''],['DataCamp Intro to SQL','']]]];
+document.getElementById('kit').innerHTML=kit.map(([h,col,items])=>`<div class="c kitc"><h3><i style="background:${col}"></i>${esc(h)}</h3><ul>${items.map(([a,b])=>`<li>${esc(a)}${b?`<span>${esc(b)}</span>`:''}</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- resume ---------- */
+const jobs=[
+ ['Cisco Vidcast Project Intern','Innovation Central Canberra','Sep – Nov 2026',['Investigated interoperability of Cisco Vidcast, Canvas and Echo360.','Built system inventories, interoperability matrices and workflow models.','Evaluated platforms on functionality, accessibility, security, analytics and integration.']],
+ ['ICN Business Analysis Intern','Innovation Central Canberra','Jun – Aug 2026',['Analysed membership data for behaviour patterns, engagement trends and opportunities.','Ran quantitative and qualitative market, industry and competitor analysis.','Turned complex findings into reports, visualisations and stakeholder presentations.']],
+ ['Founder & Marketing Director','Induo Studio (career consulting)','Nov 2023 – Aug 2025',['Analysed CRM and operational data across 700+ clients.','Built dashboards and KPI frameworks for engagement, conversion and operations.','Implemented n8n and Make automations, cutting manual admin effort by 45%.']],
+ ['Marketing Specialist','AsiaYo','Jul 2022 – Oct 2023',['Built campaign KPI reports and dashboards across multiple markets.','Integrated CRM and digital analytics insights, contributing to a 31% engagement increase.','Ran segmentation analysis to improve targeting and resource allocation.']],
+ ['CRM Marketing Specialist','KKBOX','Aug 2020 – May 2022',['Analysed large-scale behavioural data across email, push and SMS.','Applied A/B testing and statistical analysis to customer communications.','Improved onboarding flows, contributing to a 39% increase in completion.']]];
+document.getElementById('jobs').innerHTML=jobs.map(([h,o,w,l])=>`<div class="job"><span class="dot"></span><div><h4>${esc(h)}</h4><span class="when">${esc(w)}</span><p class="org">${esc(o)}</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
+
+/* ---------- Ask my resume ---------- */
+const RESUME=`Mori Chang — Data analytics professional, 5+ years in business operations, CRM marketing and IT consulting. Tools: R, Python, SQL, Tableau, Excel, n8n, Make. Improved onboarding completion by 39% and reduced manual operational effort by 45%.
+EDUCATION: Master of Information Technology & Systems, University of Canberra, 2025–2027, GPA 6.5/7.0, Academic Scholarship for Academic Excellence. Academic project: Brisbane Airbnb data analysis & visualisation — cleaned/transformed real-world data in R/Python, EDA and statistical analysis of pricing, property characteristics and location, visualisations, technical report. Bachelor of Arts in Political Science, National Taiwan University, graduated 2020.
+EXPERIENCE: Cisco Vidcast Project Intern, Innovation Central Canberra, Sep–Nov 2026: interoperability of Cisco Vidcast, Canvas, Echo360; system inventories, interoperability matrices, workflow models; evaluated platforms on functionality, accessibility, security, analytics, integration.
+ICN Business Analysis Intern, Innovation Central Canberra, Jun–Aug 2026: analysed platform membership data for behaviour patterns and engagement trends; quantitative and qualitative market, industry and competitor analysis for a consulting project; reports, visualisations, stakeholder presentations; worked with multidisciplinary teams and external stakeholders.
+Founder & Marketing Director, Induo Studio (career consulting studio, Taiwan), Nov 2023–Aug 2025: analysed customer, CRM and operational data across 700+ clients; built dashboards and KPI reporting frameworks; implemented n8n and Make automations reducing manual admin effort by 45%; managed CRM, website and digital data systems.
+Marketing Specialist, AsiaYo, Jul 2022–Oct 2023: analysed CRM, engagement and campaign data; built KPI reports and dashboards across multiple markets; integrated CRM and digital analytics insights contributing to a 31% increase in engagement; campaign and customer segmentation analysis.
+CRM Marketing Specialist, KKBOX, Aug 2020–May 2022: analysed large-scale behavioural data across email, push and SMS; A/B testing and statistical analysis; onboarding analysis contributing to a 39% increase in onboarding completion; segmentation frameworks; collaborated with product, engineering and data teams.
+CERTIFICATES: AWS Certified AI Practitioner; Google Project Management Certificate; DataCamp Introduction to SQL.
+VOLUNTEER: National Multicultural Festival 2026, Information Tent Assistant / Precinct Assistant.`;
+const SYS=`You are the friendly resume assistant on Mori Chang's portfolio website. Answer the visitor's question using ONLY the resume below. Refer to Mori in the third person. Keep answers to 2–4 plain, warm sentences, no markdown. If the resume does not contain the answer, say it isn't covered in the resume and suggest contacting Mori directly. Never invent employers, numbers, dates or skills. Reply in the language the visitor writes in.\n\nRESUME:\n${RESUME}`;
+const log=document.getElementById('log'),form=document.getElementById('askf'),q=document.getElementById('q'),send=document.getElementById('send');
+const qs=['What did Mori achieve at KKBOX?','What has Mori automated?','Which data tools does Mori use?','Does Mori have AI experience?'];
+document.getElementById('chips').innerHTML=qs.map((t,i)=>`<button type="button" data-i="${i}">${esc(t)}</button>`).join('');
+const hist=[];let busy=false,sampleP=null;
+const add=(cls,text)=>{const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+async function ask(text){
+  text=text.trim();if(!text||busy)return;
+  busy=true;send.disabled=true;add('u',text);q.value='';
+  const out=add('a','Thinking…');let pushed=false;
+  try{
+    sampleP=sampleP||(window.claude?.use?window.claude.use('sample'):Promise.resolve(null));
+    const sample=await sampleP;
+    if(!sample){out.textContent='The live demo is moving to its own API backend and will be back soon. Meanwhile, everything it knows is in the Resume section below.';return}
+    hist.push({role:'user',content:hist.length?text:SYS+'\n\nVISITOR QUESTION: '+text});pushed=true;
+    const r=await sample(hist,{modelTier:'quick',cache:false,onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight}});
+    out.textContent=r.text;hist.push({role:'assistant',content:r.text});
+  }catch(e){
+    if(pushed)hist.pop();
+    out.textContent=e&&e.code==='rate_limited'?'Too many questions at once. Please wait a moment and try again.':e&&e.code==='not_granted'?'The AI demo needs permission to run in this view.':'Something went wrong. Please try again.';
+  }finally{busy=false;send.disabled=false}
+}
+form.addEventListener('submit',e=>{e.preventDefault();ask(q.value)});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(qs[+b.dataset.i])});
+}
+</script>
+</body>
+</html>
