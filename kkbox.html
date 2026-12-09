@@ -94,6 +94,26 @@ p{margin:0}a{color:inherit}
 .mchart{display:none;background:var(--card);border-radius:20px;padding:18px;min-height:300px;flex-direction:column;gap:8px}
 @media(max-width:900px){.scrolly{grid-template-columns:1fr}.stage{display:none}.step{min-height:0;opacity:1;padding:36px 0;border-top:1px solid var(--line)}.mchart{display:flex}.mchart .cv{position:relative;flex:1;min-height:250px}}
 /* chart parts */
+.ch{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ch text{font:500 13px "Plus Jakarta Sans",sans-serif;fill:var(--ink)}
+.ch .mono{font:400 11px "JetBrains Mono",monospace;fill:var(--soft)}
+.ch .big{font:600 30px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;fill:var(--ink)}
+.ch .ax{stroke:var(--line);stroke-width:1}
+.ch [data-tip]{outline:none}
+.an{animation-duration:.8s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both;animation-play-state:paused;transform-box:fill-box}
+.go .an{animation-play-state:running}
+.a-up{animation-name:aUp;transform-origin:50% 100%}@keyframes aUp{from{transform:scaleY(0)}}
+.a-x{animation-name:aX;transform-origin:0 50%}.a-xr{animation-name:aX;transform-origin:100% 50%}@keyframes aX{from{transform:scaleX(0)}}
+.a-pop{animation-name:aPop;transform-origin:50% 50%}@keyframes aPop{from{transform:scale(0);opacity:0}}
+.a-fade{animation-name:aFade}@keyframes aFade{from{opacity:0;transform:translateY(6px)}}
+.a-draw{animation-name:aDraw;animation-duration:1.4s;stroke-dasharray:1}@keyframes aDraw{from{stroke-dashoffset:1}}
+.a-ring{animation-name:aRing;animation-duration:1.2s}@keyframes aRing{from{stroke-dashoffset:var(--o)}}
+@media (prefers-reduced-motion:reduce){.an{animation:none!important}}
+.stage .tlp{gap:6px;font-size:14px;line-height:1.45}.stage .tlp .p{padding:10px 0}.stage .kpi b{font-size:16px}.stage .kpi span{padding:4px 10px}
+.me{display:block;font:normal 400 12px/1.5 "JetBrains Mono",monospace;color:var(--warm);margin-top:6px}
+.kpi{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.kpi span{display:flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:12px;background:var(--bu);color:#2b1a14;font-size:12px}.kpi b{font-size:18px;font-weight:600;letter-spacing:-.02em;display:inline;margin:0}
+.kk5{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}.kk5 span{background:var(--bg);border-radius:14px;padding:12px;font-size:12px;color:var(--soft);display:flex;flex-direction:column}.kk5 b{font:600 26px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;color:var(--ink)}
+
 .hb{display:grid;gap:6px;margin-bottom:18px}.hb .l{display:flex;justify-content:space-between;gap:10px;font-size:14px}.hb .l b{font-family:"JetBrains Mono",monospace;font-weight:400;white-space:nowrap}
 .tk{height:26px;border-radius:8px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}.tk i{display:block;height:100%;border-radius:8px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .grp{font:500 13px "JetBrains Mono",monospace;color:var(--soft);margin:6px 0 10px;text-transform:uppercase;letter-spacing:.06em}
@@ -142,6 +162,35 @@ p{margin:0}a{color:inherit}
 .nextp a{font:600 clamp(32px,5vw,64px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;text-decoration:none}.nextp a:hover{color:var(--warm)}
 @media(max-width:800px){.refl{grid-template-columns:1fr}}
 </style>
+<style>
+.ins{margin-top:clamp(80px,10vw,140px);padding-top:24px;border-top:1px solid var(--ink)}
+.insg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.ic{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--card)}
+.ic .t{padding:24px 24px 22px;color:var(--dk);position:relative;flex:1}
+.ic:nth-child(1) .t{background:var(--li)}.ic:nth-child(2) .t{background:var(--sk)}.ic:nth-child(3) .t{background:var(--bu)}
+.ic .t .meta{color:#2b1a14b0}.ic .t h3{margin:10px 0 8px;font-size:21px}.ic .t p{font-size:15px;line-height:1.55;color:#2b1a14cc}
+.ic .f{padding:20px 24px 24px}.ic .f .meta{color:var(--warm)}
+.ic .f ul{margin:10px 0 0;padding:0 0 0 18px;display:grid;gap:8px;font-size:15px;line-height:1.5;color:var(--soft)}.ic .f li b{color:var(--ink);font-weight:600}
+.ic .t{flex:none;min-height:190px}.ic .f{flex:1}@media(max-width:900px){.ic .t{min-height:0}}
+.ic .r{padding:0 24px 24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.ic .r b{font:600 34px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--blue)}.ic .r span{font-size:13px;color:var(--soft)}
+@media(max-width:900px){.insg{grid-template-columns:1fr}}
+</style>
+<section class="wrap">
+  <div class="ins">
+    <span class="meta">Insight → action → result</span><h2 style="margin-top:10px">Three insights, and what I did with them</h2>
+    <div class="insg">
+      <div class="ic"><div class="t"><span class="meta">Insight 01</span><h3>Visitors misunderstood, they didn’t reject</h3><p>Half thought signing up meant <b>paying</b>, and half didn’t know what a <b>podcast</b> was.</p></div>
+        <div class="f"><span class="meta">What I did</span><ul><li>Rebuilt the first 14 days across <b>push, leading pages and 5 eDMs</b>, leading with “free”.</li><li>Wrote podcast messages as <b>mini tutorials</b>, not announcements.</li></ul></div>
+        <div class="r"><b>+148%</b><span>visitors playing music, Q1 → Q2</span></div></div>
+      <div class="ic"><div class="t"><span class="meta">Insight 02</span><h3>People don’t switch on what they can’t picture</h3><p>“Lossless audio” meant nothing to visitors, so only <b>11.6%</b> turned it on.</p></div>
+        <div class="f"><span class="meta">What I did</span><ul><li>Rewrote the pop-up around <b>what you’ll hear</b>.</li><li>Added a <b>one-tap reminder</b>; no new feature built.</li></ul></div>
+        <div class="r"><b>2.2×</b><span>switch-on rate, 11.6% → 25.4%</span></div></div>
+      <div class="ic"><div class="t"><span class="meta">Insight 03</span><h3>Sign-up broke at verification</h3><p>GA showed the email link sent people <b>out of the app</b>; only 45.5% got through that step.</p></div>
+        <div class="f"><span class="meta">What I did</span><ul><li>Led the marketing side of a <b>3-phase redesign</b>: research, requirements, copy, tracking plan.</li><li>Backed a <b>one-time code</b> after hallway testing.</li></ul></div>
+        <div class="r"><b>≈3×</b><span>email sign-up completion, 16.7% → 49%</span></div></div>
+    </div>
+  </div>
+</section>
 <section class="wrap">
   <div class="refl">
     <div><span class="meta">Reflection</span><h2 style="margin-top:10px">What made it work</h2>
@@ -167,25 +216,75 @@ const hb=(l,v,w,col,tip)=>`<div class="hb" data-tip="${esc(tip||l+': '+v)}"><div
 const days=Array.from({length:14},(_,i)=>i+1);
 const info={Playlist:'Hi-Fi mood and themed playlists',Podcast:'Free podcasts: starter pack and exclusive shows',Audio:'One-tap reminder to switch on lossless audio',Survey:'Member satisfaction survey',Points:'Complete your profile for 2 KK Points',Plans:'Paid plans and benefits',Welcome:'Welcome: genre picks, podcasts, profile reminder','Hi-Fi':'Hi-Fi class: what Hi-Fi is and how to turn it on'};
 const cal=[['Push','var(--ink)',{1:'Playlist',3:'Podcast',5:'Audio',7:'Survey',8:'Playlist',10:'Playlist',12:'Podcast'}],['Leading page','var(--warm)',{2:'Playlist',4:'Podcast',6:'Points',11:'Playlist',14:'Plans'}],['eDM','var(--blue)',{1:'Welcome · 28% opened',5:'Hi-Fi · 26% opened',7:'Survey · 27% opened',9:'Podcast · 23% opened',13:'Points · 12% opened'}]];
+const S=(w,h,body,lbl)=>`<svg class="ch" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(lbl)}">${body}</svg>`;
+const NOTE='M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z';
 const charts={
- funnel:{k:'01 · GA event tracking',t:'Share of sign-ups that finished',cap:'Each bar starts from everyone who began that sign-up path.',
-  html:()=>`<div class="grp">Phone</div>${hb('Started sign-up','100%',100,'var(--grey)')}${hb('Finished','31.7%',31.7,'var(--warm)','Phone: about 2 in 3 dropped out at the verification code')}<div class="grp">Email</div>${hb('Started sign-up','100%',100,'var(--grey)')}${hb('Finished','12.2%',12.2,'var(--warm)','Email: the verification link sent people out of the app')}`},
- survey:{k:'02 · Visitor survey',t:'What visitors believed',cap:'Survey of visitors who hadn\'t signed up; NPS on a −100 to +100 scale.',
-  html:()=>`<div class="stat3"><div class="s" data-tip="About half of surveyed visitors assumed registering meant paying"><b>~50%</b>${hb('thought signing up cost money','',50,'var(--warm)')}</div><div class="s" data-tip="Some even thought podcasts were an extra paid feature"><b>50%</b>${hb("didn't know what a podcast was",'',50,'var(--warm)')}</div><div class="s" data-tip="59% had never recommended KKBOX"><b>−48</b>${hb('visitor NPS (−100 to +100)','',26,'var(--warm)')}</div></div>`},
- stakes:{k:'03 · Listening behaviour',t:'Songs played, relative to other trial members',cap:'Average songs played by trial members, indexed to other trial members = 1×.',
-  html:()=>`<div class="cols"><div class="c" data-tip="Other trial members: baseline"><b>1×</b><i data-h="45" style="background:var(--grey)"></i></div><div class="c" data-tip="Visitors who signed up and became trial members played about twice as many songs"><b>2×</b><i data-h="90" style="background:var(--blue)"></i></div></div><div class="xl meta"><span>Other trial members</span><span>Former visitors</span></div>`},
- calendar:{k:'04 · New-member journey',t:'The first 14 days, by channel',cap:'Hover a dot for that day\'s message. eDM dots show open rates.',
-  html:()=>`<div class="dots"><span></span>${days.map(d=>`<span class="hd">${d}</span>`).join('')}${cal.map(([n,col,m])=>`<span>${esc(n)}</span>${days.map(d=>m[d]?`<span class="d" tabindex="0" data-col="${col}" data-tip="${esc('Day '+d+' · '+n+' · '+(info[m[d].split(' ')[0]]||m[d])+(m[d].includes('opened')?' · '+m[d].split('· ')[1]:''))}"></span>`:'<span class="d"></span>').join('')}`).join('')}</div><div class="lg"><span><i style="background:var(--ink)"></i>Push</span><span><i style="background:var(--warm)"></i>Leading page</span><span><i style="background:var(--blue)"></i>eDM</span></div>`},
- podcast:{k:'05 · Visitor podcast listeners',t:'Monthly listeners, March = 100',cap:'Milestones: podcasts open 22 Mar · survey 29 Apr · sign-up nudges 20 May · copy refresh 21 Jun.',
-  html:()=>{const v=[[100,'100','Mar'],[170,'+70%','Apr'],[215,'+26%','May'],[265,'+24%','Jun']];return `<div class="cols">${v.map(([h,l,m],i)=>`<div class="c" data-tip="${esc(m+': index '+h+(i?' · '+l+' on the month before':' · baseline'))}"><b>${esc(l)}</b><i data-h="${h/265*88}" style="background:${i==3?'var(--blue)':'color-mix(in srgb,var(--blue) '+(30+i*20)+'%,transparent)'}"></i></div>`).join('')}</div><div class="xl meta">${v.map(x=>`<span>${x[2]}</span>`).join('')}</div>`}},
- lossless:{k:'06 · Lossless audio',t:'Share of users who switched it on',cap:'Average daily switch-on rate, 27 Apr – 27 May vs 27 May – 27 Jun 2021.',
-  html:()=>`<div class="cols"><div class="c" data-tip="Before: 11.6% average switch-on rate"><b>11.6%</b><i data-h="${11.6/25.4*85}" style="background:var(--grey)"></i></div><div class="c" data-tip="After the new copy and reminder: 25.4%"><b>25.4%</b><i data-h="85" style="background:var(--blue)"></i></div></div><div class="xl meta"><span>Month before</span><span>Month after</span></div>`},
- phases:{k:'07 · Sign-up redesign',t:'Three releases, Sep 2021 – Feb 2022',cap:'Phase 1 results compare one month before and after launch.',
-  html:()=>`<div class="tlp"><div class="p"><span class="meta">Sep 2021<br>Phase 0</span><span><b>Visitor screens and pop-ups</b>New personalisation screen; pop-ups rewritten by trigger: "Want to hear the whole song? Just sign up."</span></div><div class="p"><span class="meta">Oct 2021<br>Phase 1</span><span><b>Fewer steps, clearer value</b>One verified phone or email is enough; auto-login back into the app.<span class="chipr"><span>Sign-ups 1.5×</span><span>App-verified 2.7×</span><span>Phone success +12%</span><span>Drop-off −30%</span></span></span></div><div class="p"><span class="meta">Feb 2022<br>Phase 2</span><span><b>Email codes and full tracking</b>One-time codes instead of links; GA on every page and button.<span class="chipr"><span>Completion ≈3×</span></span></span></div></div>`},
- email:{k:'08 · Email sign-up funnel',t:'Old flow vs new flow',cap:'GA goal-flow conversion, 7 days on each flow. Each step is the share of people who reached it.',
-  html:()=>[['Entered email',100,100],['Entered the code',36.7,52.8],['Signed up',16.7,49]].map(([n,o,v])=>`<div class="grp">${esc(n)}</div>${hb('Old flow',o+'%',o,'var(--grey)',n+': '+o+'% on the old flow')}${hb('New flow',v+'%',v,'var(--blue)',n+': '+v+'% on the new flow'+(v>o?' (+'+(v-o).toFixed(1)+' points)':''))}`).join('')}
+ funnel:{k:'01 · GA event tracking · Funnel',t:'Most people who started sign-up never finished',cap:'Each funnel starts from everyone who began that sign-up path. The orange gap is people who left.',
+  html:()=>{const W=560,H=380,x0=40,x1=410,bh=112;
+   const rows=[['Phone',31.7,'about 2 in 3 dropped at the verification code',62],['Email',12.2,'the verification link sent people out of the app',222]];
+   let b='';rows.forEach(([n,p,tip,top],i)=>{const c=top+bh/2,he=bh*p/100;
+    b+=`<text x="${x0}" y="${top-12}" style="font-weight:600">${n}</text><text class="mono" x="${x0+52}" y="${top-12}">100% started</text>`;
+    b+=`<rect x="${x0}" y="${top}" width="${x1-x0}" height="${bh}" rx="8" fill="var(--warm)" fill-opacity=".16"/>`;
+    b+=`<polygon points="${x0},${top} ${x1},${c-he/2} ${x1},${c+he/2} ${x0},${top+bh}" fill="var(--blue)" class="an a-x" style="animation-delay:${i*.25}s" data-tip="${esc(n+': '+p+'% finished; '+tip)}" tabindex="0"/>`;
+    b+=`<text x="${x1-14}" y="${top+22}" text-anchor="end" class="an a-fade" style="font-weight:600;fill:var(--warm);animation-delay:${.6+i*.25}s">${(100-p).toFixed(1)}% left</text>`;
+    b+=`<text class="big an a-fade" x="${x1+14}" y="${c+8}" style="animation-delay:${.7+i*.25}s">${p}%</text><text class="mono" x="${x1+16}" y="${c+28}">finished</text>`});
+   b+=`<g class="an a-pop" style="animation-delay:1.2s"><rect x="${x0}" y="${H-30}" width="300" height="28" rx="14" fill="var(--bu)"/><text x="${x0+150}" y="${H-11}" text-anchor="middle" style="font-weight:600;font-size:13px;fill:#2b1a14">≈ 7 in 10 left at the KK ID screen</text></g>`;
+   return S(W,H,b,'Funnel: 31.7% of phone and 12.2% of email sign-ups finished')}},
+ survey:{k:'02 · Visitor survey · Waffle + gauge',t:'What visitors believed',cap:'Survey of visitors who hadn’t signed up. Each square = 1% of respondents. NPS runs from −100 to +100.',
+  html:()=>{const W=560,H=380;let b='';
+   [['50%','thought signing up','meant paying',40,'About half of surveyed visitors assumed registering meant paying'],['50%','didn’t know what','a podcast was',210,'Some even thought podcasts were an extra paid feature']].forEach(([v,l1,l2,y,tip],k)=>{
+    b+=`<g data-tip="${esc(tip)}" tabindex="0">`;for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10;b+=`<rect x="${10+c*12}" y="${y+r*12}" width="10" height="10" rx="2" fill="${i<50?'var(--warm)':'var(--grey)'}" fill-opacity="${i<50?1:.5}" class="an a-pop" style="animation-delay:${k*.3+i*.006}s"/>`}
+    b+=`</g><text class="big" x="146" y="${y+46}" style="fill:var(--warm)">${v}</text><text x="146" y="${y+72}">${l1}</text><text x="146" y="${y+90}">${l2}</text>`});
+   const cx=440,cy=200,r=92,v=-48,th=Math.PI*(1-(v+100)/200),px=cx+r*Math.cos(th),py=cy-r*Math.sin(th);
+   b+=`<g data-tip="Visitor NPS −48 · 59% had never recommended KKBOX" tabindex="0"><path d="M${cx-r} ${cy} A${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="var(--grey)" stroke-opacity=".5" stroke-width="20"/>`;
+   b+=`<path d="M${cx-r} ${cy} A${r} ${r} 0 0 1 ${px.toFixed(1)} ${py.toFixed(1)}" pathLength="1" fill="none" stroke="var(--warm)" stroke-width="20" class="an a-draw" style="animation-delay:.4s"/>`;
+   b+=`<line x1="${cx}" y1="${cy}" x2="${(cx+(r-30)*Math.cos(th)).toFixed(1)}" y2="${(cy-(r-30)*Math.sin(th)).toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" class="an a-fade" style="animation-delay:1s"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/></g>`;
+   b+=`<text class="mono" x="${cx-r}" y="${cy+26}" text-anchor="middle">−100</text><text class="mono" x="${cx}" y="${cy-r-18}" text-anchor="middle">0</text><text class="mono" x="${cx+r}" y="${cy+26}" text-anchor="middle">+100</text>`;
+   b+=`<text class="big" x="${cx}" y="${cy+66}" text-anchor="middle" style="fill:var(--warm)">−48</text><text x="${cx}" y="${cy+90}" text-anchor="middle">visitor NPS</text><text class="mono" x="${cx}" y="${cy+108}" text-anchor="middle">59% never recommended</text>`;
+   return S(W,H,b,'Waffles: 50% thought sign-up meant paying, 50% did not know podcasts; NPS gauge at −48')}},
+ stakes:{k:'03 · Listening behaviour · Pictogram',t:'Former visitors played twice as many songs',cap:'Average songs played by trial members, indexed to other trial members = 1×. Each note = the same number of songs.',
+  html:()=>{const W=560,H=340;let b='';
+   [['Other trial members',5,'var(--grey)',70,'1×'],['Trial members who started as visitors',10,'var(--blue)',200,'2×']].forEach(([n,k,col,y,m],j)=>{
+    b+=`<text x="20" y="${y}" style="font-weight:600">${n}</text>`;
+    for(let i=0;i<k;i++)b+=`<g transform="translate(${16+i*44},${y+14}) scale(1.6)"><path d="${NOTE}" fill="${col}" class="an a-pop" style="animation-delay:${j*.4+i*.06}s"/></g>`;
+    b+=`<text class="big an a-fade" x="${j?470:250}" y="${y+50}" style="font-size:40px;fill:${j?'var(--blue)':'var(--soft)'};animation-delay:${.5+j*.6}s">${m}</text>`});
+   b+=`<g class="an a-pop" style="animation-delay:1.4s"><rect x="20" y="${H-36}" width="330" height="28" rx="14" fill="var(--bu)"/><text x="185" y="${H-17}" text-anchor="middle" style="font-weight:600;font-size:13px;fill:#2b1a14">Lost visitors = our most engaged listeners</text></g>`;
+   return S(W,H,b,'Pictogram: former visitors played 2× the songs of other trial members')}},
+ calendar:{k:'04 · New-member journey · Dot matrix',t:'The first 14 days, by channel',cap:'Hover a dot for that day\'s message. eDM dots show open rates.',
+  html:()=>`<div class="dots"><span></span>${days.map(d=>`<span class="hd">${d}</span>`).join('')}${cal.map(([n,col,m])=>`<span>${esc(n)}</span>${days.map(d=>m[d]?`<span class="d" tabindex="0" data-col="${col}" data-tip="${esc('Day '+d+' · '+n+' · '+(info[m[d].split(' ')[0]]||m[d])+(m[d].includes('opened')?' · '+m[d].split('· ')[1]:''))}"></span>`:'<span class="d"></span>').join('')}`).join('')}</div><div class="lg"><span><i style="background:var(--ink)"></i>Push</span><span><i style="background:var(--warm)"></i>Leading page</span><span><i style="background:var(--blue)"></i>eDM</span></div><div class="kk5"><span><b>3</b>channels</span><span><b>17</b>touchpoints in 14 days</span><span><b>28%</b>best eDM open rate</span></div>`},
+ podcast:{k:'05 · Visitor podcast listeners · Area chart',t:'Listeners grew every month',cap:'Monthly visitor podcast listeners, March = 100. Numbered markers: 1 podcasts open to visitors · 2 survey · 3 sign-up nudges · 4 copy refresh.',
+  html:()=>{const W=560,H=380,x0=50,x1=520,y0=320,X=i=>x0+(i+.5)/4*(x1-x0),Y=v=>y0-v/300*230;const v=[100,170,215,265],M=['Mar','Apr','May','Jun'],g=['','+70%','+26%','+24%'];
+   const line=v.map((a,i)=>(i?'L':'M')+X(i)+' '+Y(a)).join(' ');
+   let b=[100,200,300].map(t=>`<line class="ax" x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}"/><text class="mono" x="${x0-8}" y="${Y(t)+4}" text-anchor="end">${t}</text>`).join('')+`<line class="ax" x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" style="stroke:var(--ink)"/>`;
+   [[0,22],[1,29],[2,20],[3,21]].forEach(([m,d],i)=>{const x=x0+(m+d/31)/4*(x1-x0);b+=`<line x1="${x}" x2="${x}" y1="${y0}" y2="${Y(300)-6}" stroke="var(--soft)" stroke-dasharray="3 4"/><circle cx="${x}" cy="${Y(300)-16}" r="10" fill="var(--ink)"/><text x="${x}" y="${Y(300)-12}" text-anchor="middle" style="font-size:11px;font-weight:600;fill:var(--bg)">${i+1}</text>`});
+   b+=`<path d="${line} L${X(3)} ${y0} L${X(0)} ${y0} Z" fill="var(--sk)" fill-opacity=".7" class="an a-up"/><path d="${line}" pathLength="1" fill="none" stroke="var(--blue)" stroke-width="3" class="an a-draw"/>`;
+   b+=v.map((a,i)=>`<circle cx="${X(i)}" cy="${Y(a)}" r="6" fill="var(--blue)" stroke="var(--card)" stroke-width="2" class="an a-pop" style="animation-delay:${.8+i*.12}s" data-tip="${esc(M[i]+': index '+a+(i?' · '+g[i]+' on the month before':' · baseline'))}" tabindex="0"/>${g[i]?`<text x="${X(i)}" y="${Y(a)-16}" text-anchor="middle" class="an a-fade" style="font-weight:600;fill:var(--blue);animation-delay:${1+i*.12}s">${g[i]}</text>`:''}<text class="mono" x="${X(i)}" y="${y0+20}" text-anchor="middle">${M[i]}</text>`).join('');
+   b+=`<g class="an a-pop" style="animation-delay:1.4s"><rect x="${x1-186}" y="${y0-72}" width="176" height="56" rx="14" fill="var(--bu)"/><text x="${x1-172}" y="${y0-36}" style="font:600 24px 'Plus Jakarta Sans',sans-serif;fill:#2b1a14">2.65×</text><text x="${x1-92}" y="${y0-48}" style="font-size:11px;fill:#2b1a14">listeners</text><text x="${x1-92}" y="${y0-32}" style="font-size:11px;fill:#2b1a14">Mar → Jun</text></g>`;
+   return S(W,H,b,'Area chart: visitor podcast listeners index 100, 170, 215, 265 from March to June')}},
+ lossless:{k:'06 · Lossless audio · Slope chart',t:'One rewrite, 2.2× the adoption',cap:'Average daily switch-on rate, 27 Apr – 27 May vs 27 May – 27 Jun 2021. No new feature was built.',
+  html:()=>{const W=560,H=360,xa=130,xb=400,y0=300,Y=v=>y0-v/30*230;let b='';
+   b+=`<line x1="${xa}" x2="${xa}" y1="${Y(30)}" y2="${y0}" stroke="var(--line)" stroke-width="2"/><line x1="${xb}" x2="${xb}" y1="${Y(30)}" y2="${y0}" stroke="var(--line)" stroke-width="2"/>`;
+   b+=`<text class="mono" x="${xa}" y="${y0+22}" text-anchor="middle">Month before</text><text class="mono" x="${xb}" y="${y0+22}" text-anchor="middle">Month after</text>`;
+   b+=`<line x1="${xa}" y1="${Y(11.6)}" x2="${xb}" y2="${Y(25.4)}" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" pathLength="1" class="an a-draw"/>`;
+   b+=`<circle cx="${xa}" cy="${Y(11.6)}" r="10" fill="var(--grey)" data-tip="Before: 11.6% switched lossless on" tabindex="0"/><circle cx="${xb}" cy="${Y(25.4)}" r="13" fill="var(--blue)" class="an a-pop" style="animation-delay:1.1s" data-tip="After the new copy and reminder: 25.4%" tabindex="0"/>`;
+   b+=`<text class="big" x="${xa-20}" y="${Y(11.6)+10}" text-anchor="end" style="fill:var(--soft)">11.6%</text><text class="big an a-fade" x="${xb+24}" y="${Y(25.4)+10}" style="fill:var(--blue);animation-delay:1.2s">25.4%</text>`;
+   b+=`<g class="an a-pop" style="animation-delay:1.4s"><rect x="${(xa+xb)/2-62}" y="${Y(18.5)-68}" width="124" height="30" rx="15" fill="var(--warm)"/><text x="${(xa+xb)/2}" y="${Y(18.5)-48}" text-anchor="middle" style="font-weight:600;font-size:14px;fill:#fff">2.2× · +13.8 pts</text></g>`;
+   b+=`<g transform="translate(20,24)"><text class="mono" x="0" y="0" style="fill:var(--warm)">WHAT I CHANGED</text><text x="0" y="20">Pop-up rewritten around what you’ll hear</text><text x="0" y="38">+ a one-tap reminder to switch it on</text></g>`;
+   return S(W,H,b,'Slope chart: lossless switch-on rate rose from 11.6% to 25.4%')}},
+ phases:{k:'07 · Sign-up redesign · Timeline',t:'Three releases, Sep 2021 – Feb 2022',cap:'Phase 1 results compare one month before and after launch. Orange lines show my part in each release.',
+  html:()=>`<div class="tlp"><div class="p"><span class="meta">Sep 2021<br>Phase 0</span><span><b>Visitor screens and pop-ups</b>New personalisation screen; pop-ups rewritten by trigger: "Want to hear the whole song? Just sign up."<em class="me">My part · research findings, pop-up copy</em></span></div><div class="p"><span class="meta">Oct 2021<br>Phase 1</span><span><b>Fewer steps, clearer value</b>One verified phone or email is enough; auto-login back into the app.<em class="me">My part · requirements, results analysis</em><span class="kpi"><span><b>1.5×</b>sign-ups</span><span><b>2.7×</b>app-verified</span><span><b>−30%</b>drop-off</span></span></span></div><div class="p"><span class="meta">Feb 2022<br>Phase 2</span><span><b>Email codes and full tracking</b>One-time codes instead of links; GA on every page and button.<em class="me">My part · hallway testing, tracking plan</em><span class="kpi"><span><b>≈3×</b>completion</span></span></span></div></div>`},
+ email:{k:'08 · Email sign-up flow · Flow chart',t:'Old flow vs new flow',cap:'GA goal-flow conversion, 7 days on each flow. Band thickness = share of people still in the flow.',
+  html:()=>{const W=560,H=380,xs=[130,300,460],k=1.05;const fl=[['Old flow','email link',[100,36.7,16.7],'var(--grey)',112],['New flow','one-time code',[100,52.8,49],'var(--blue)',282]];
+   let b=['Entered email','Entered the code','Signed up'].map((t,i)=>`<text class="mono" x="${xs[i]}" y="22" text-anchor="middle">${t}</text>`).join('');
+   fl.forEach(([n,sub,v,col,c],j)=>{const tp=v.map(p=>c-p*k/2),bt=v.map(p=>c+p*k/2);let d=`M${xs[0]} ${tp[0]}`;for(let i=1;i<3;i++){const m=(xs[i-1]+xs[i])/2;d+=` C${m} ${tp[i-1]} ${m} ${tp[i]} ${xs[i]} ${tp[i]}`}d+=` L${xs[2]} ${bt[2]}`;for(let i=2;i>0;i--){const m=(xs[i-1]+xs[i])/2;d+=` C${m} ${bt[i]} ${m} ${bt[i-1]} ${xs[i-1]} ${bt[i-1]}`}d+='Z';
+    b+=`<path d="${d}" fill="${col}" fill-opacity="${j?1:.75}" class="an a-x" style="animation-delay:${j*.3}s" data-tip="${esc(n+': '+v.join('% → ')+'%')}" tabindex="0"/>`;
+    b+=`<text x="0" y="${c-4}" style="font-weight:600">${n}</text><text class="mono" x="0" y="${c+12}">${sub}</text>`;
+    b+=v.slice(1).map((p,i)=>`<text x="${xs[i+1]+(i==1?10:0)}" y="${i==1?c+8:tp[i+1]-8}" text-anchor="${i==1?'start':'middle'}" class="${i==1?'big ':''}an a-fade" style="${i==1?'font-size:24px;':'font-weight:600;'}fill:${j?'var(--blue)':'var(--soft)'};animation-delay:${.8+j*.3}s">${p}%</text>`).join('')});
+   b+=`<g class="an a-pop" style="animation-delay:1.4s"><rect x="${(xs[1]+xs[2])/2-96}" y="182" width="192" height="44" rx="12" fill="var(--bu)"/><text x="${(xs[1]+xs[2])/2}" y="200" text-anchor="middle" style="font-size:11px;fill:#2b1a14">passed verification</text><text x="${(xs[1]+xs[2])/2}" y="218" text-anchor="middle" style="font-weight:600;fill:#2b1a14">45.5% → 92.7%</text></g>`;
+   b+=`<g class="an a-pop" style="animation-delay:1.6s"><rect x="${xs[2]+14}" y="${282-64}" width="56" height="26" rx="13" fill="var(--warm)"/><text x="${xs[2]+42}" y="${282-46}" text-anchor="middle" style="font-weight:600;font-size:13px;fill:#fff">≈3×</text></g>`;
+   return S(W,H,b,'Flow chart: email sign-up completion 16.7% on the old flow vs 49% on the new flow')}}
 };
-const grow=root=>{const go=()=>{root.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');root.querySelectorAll('[data-h]').forEach(i=>i.style.height=i.dataset.h+'%');root.querySelectorAll('.d[data-col]').forEach((d,j)=>setTimeout(()=>{d.style.background=d.dataset.col;d.classList.add('f')},reduce?0:j*45));root.querySelectorAll('.tlp .p').forEach((p,j)=>setTimeout(()=>p.classList.add('f'),reduce?0:j*160))};reduce?go():requestAnimationFrame(()=>requestAnimationFrame(go))};
+const grow=root=>{const go=()=>{root.classList.add('go');root.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');root.querySelectorAll('[data-h]').forEach(i=>i.style.height=i.dataset.h+'%');root.querySelectorAll('.d[data-col]').forEach((d,j)=>setTimeout(()=>{d.style.background=d.dataset.col;d.classList.add('f')},reduce?0:j*45));root.querySelectorAll('.tlp .p').forEach((p,j)=>setTimeout(()=>p.classList.add('f'),reduce?0:j*160))};reduce?go():requestAnimationFrame(()=>requestAnimationFrame(go))};
 /* desktop stage */
 const cv=document.getElementById('cv'),sk=document.getElementById('sk'),stt=document.getElementById('stt'),scap=document.getElementById('scap');
 let curS=null;
