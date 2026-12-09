@@ -149,7 +149,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 </section>
 
 <style>
-.lab{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:24px}.lab .lc{grid-column:span 2}.lab .lc:nth-child(-n+2){grid-column:span 3}
+.lab{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:24px}.lab .lc{grid-column:span 3}
 .lc{position:relative;overflow:hidden;border-radius:20px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .lc>*{position:relative}
 .lc:hover{transform:translateY(-3px)}
@@ -163,10 +163,10 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .lc .m{margin-top:auto;padding-top:12px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);font-size:13px;line-height:1.5}
 .lc .m b{display:block;font:400 11px "JetBrains Mono",monospace;opacity:.7;margin-bottom:4px;font-weight:400}
 .lc a{font-weight:600;font-size:14px;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-@media(max-width:1100px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}.lab .lc,.lab .lc:nth-child(-n+2){grid-column:auto}.lab .lc:first-child{grid-column:1/-1}}@media(max-width:600px){.lab{grid-template-columns:1fr}.lab .lc:first-child{grid-column:auto}}
+@media(max-width:1100px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}.lab .lc{grid-column:auto}}@media(max-width:600px){.lab{grid-template-columns:1fr}}
 </style>
 <section class="sec wrap" id="lab">
-  <div class="sh up"><div><span class="meta">02 — Lab</span><h2 style="margin-top:10px">Things I'm building with AI</h2></div><p>One shipped, four on the way. Each ships with a demo, an evaluation and open code.</p></div>
+  <div class="sh up"><div><span class="meta">02 — Lab</span><h2 style="margin-top:10px">Things I'm building with AI</h2></div><p>One shipped, three on the way. Each ships with a demo, an evaluation and open code.</p></div>
   <div class="lab" id="labg"></div>
 </section>
 
@@ -316,10 +316,7 @@ const projs=[
   m:'ROC-AUC on a held-out set; LLM tags compared with 100 hand-labelled reviews'},
  {st:'Planned',t:'Ask your data on Snowflake',pr:'Proves: AI engineering · Snowflake Cortex',
   p:'The same data modelled in Snowflake, with a semantic model so Cortex Analyst turns plain-English business questions into SQL, served in a Streamlit app.',
-  m:'SQL execution accuracy on 40 business questions; demo video and open code'},
- {st:'Planned',t:'CRM message copilot',pr:'Proves: AI app · agents',
-  p:'A web app where you upload a customer segment and an agent drafts push and email A/B variants, checks them against tone, length and claim rules, and outputs a test plan.',
-  m:'Rule pass rate, quality score against a rubric, and cost per message'}];
+  m:'SQL execution accuracy on 40 business questions; demo video and open code'}];
 const LS=[{bg:'var(--in)',fg:'var(--cr)',sc:'var(--bu)',sh:'scallop'},{bg:'var(--bu)',fg:'var(--dk)',sc:'var(--in)',sh:'clover'},{bg:'var(--or)',fg:'var(--cr)',sc:'var(--li)',sh:'burst'},{bg:'var(--pe)',fg:'var(--ma)',sc:'var(--ma)',sh:'wavy'},{bg:'var(--li)',fg:'var(--dk)',sc:'var(--or)',sh:'star'}];
 document.getElementById('labg').innerHTML=projs.map((p,k)=>`<article class="lc up" style="background:${LS[k%5].bg};color:${LS[k%5].fg}">
   <svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:${LS[k%5].sc}"><use href="#s-${LS[k%5].sh}" width="100" height="100" class="shp"/></svg>
