@@ -124,6 +124,31 @@ p{margin:0}a{color:inherit}
 .mchart{display:none;background:var(--card);border-radius:20px;padding:18px;min-height:300px;flex-direction:column;gap:8px}
 @media(max-width:900px){.scrolly{grid-template-columns:1fr}.stage{display:none}.step{min-height:0;opacity:1;padding:36px 0;border-top:1px solid var(--line)}.mchart{display:flex}.mchart .cv{position:relative;flex:1;min-height:250px}}
 /* chart parts */
+.ch{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ch text{font:500 13px "Plus Jakarta Sans",sans-serif;fill:var(--ink)}
+.ch .mono{font:400 11px "JetBrains Mono",monospace;fill:var(--soft)}
+.ch .big{font:600 30px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;fill:var(--ink)}
+.ch .ax{stroke:var(--line);stroke-width:1}
+.ch [data-tip]{outline:none}
+.an{animation-duration:.8s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both;animation-play-state:paused;transform-box:fill-box}
+.go .an{animation-play-state:running}
+.a-up{animation-name:aUp;transform-origin:50% 100%}@keyframes aUp{from{transform:scaleY(0)}}
+.a-x{animation-name:aX;transform-origin:0 50%}.a-xr{animation-name:aX;transform-origin:100% 50%}@keyframes aX{from{transform:scaleX(0)}}
+.a-pop{animation-name:aPop;transform-origin:50% 50%}@keyframes aPop{from{transform:scale(0);opacity:0}}
+.a-fade{animation-name:aFade}@keyframes aFade{from{opacity:0;transform:translateY(6px)}}
+.a-draw{animation-name:aDraw;animation-duration:1.4s;stroke-dasharray:1}@keyframes aDraw{from{stroke-dashoffset:1}}
+.a-ring{animation-name:aRing;animation-duration:1.2s}@keyframes aRing{from{stroke-dashoffset:var(--o)}}
+@media (prefers-reduced-motion:reduce){.an{animation:none!important}}
+.tm{position:absolute;inset:0}
+.tl{position:absolute;box-sizing:border-box;border:3px solid var(--card);border-radius:12px;background:color-mix(in srgb,var(--grey) 55%,var(--card));padding:8px 10px;overflow:hidden;display:flex;flex-direction:column;gap:2px;color:var(--soft)}
+.tl b{font:600 15px "Plus Jakarta Sans",sans-serif;color:var(--ink)}.tl span{font-size:11px;line-height:1.3;white-space:pre-line}
+.tl.hi{color:#2b1a14cc}.tl.hi b{font-size:clamp(20px,2.2vw,28px);color:inherit;letter-spacing:-.03em}.tl.hi span{font-size:12px;font-weight:600}
+.tl.hi[style*="color:#fff"] b{color:#fff}
+@media(max-width:900px){.tl{padding:5px 6px;border-width:2px;border-radius:8px}.tl:not(.hi) span{display:none}.tl b{font-size:12px}.tl.hi b{font-size:18px}.tl.hi span{font-size:10px;overflow-wrap:anywhere}}
+.lc7{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px}.lw{position:relative;flex:1;min-height:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{font:500 13px "Plus Jakarta Sans",sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tabs button b{font-weight:600;color:var(--blue)}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tabs button[aria-selected=true] b{color:var(--bu)}
+
 .hb{display:grid;gap:6px;margin-bottom:18px}.hb .l{display:flex;justify-content:space-between;gap:10px;font-size:14px}.hb .l b{font-family:"JetBrains Mono",monospace;font-weight:400;white-space:nowrap}
 .tk{height:26px;border-radius:8px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}.tk i{display:block;height:100%;border-radius:8px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .grp{font:500 13px "JetBrains Mono",monospace;color:var(--soft);margin:6px 0 10px;text-transform:uppercase;letter-spacing:.06em}
@@ -210,25 +235,90 @@ const hb=(l,v,w,col,tip)=>`<div class="hb" data-tip="${esc(tip||l+': '+v)}"><div
 const days=Array.from({length:14},(_,i)=>i+1);
 const info={Playlist:'Hi-Fi mood and themed playlists',Podcast:'Free podcasts: starter pack and exclusive shows',Audio:'One-tap reminder to switch on lossless audio',Survey:'Member satisfaction survey',Points:'Complete your profile for 2 KK Points',Plans:'Paid plans and benefits',Welcome:'Welcome: genre picks, podcasts, profile reminder','Hi-Fi':'Hi-Fi class: what Hi-Fi is and how to turn it on'};
 const cal=[['Push','var(--ink)',{1:'Playlist',3:'Podcast',5:'Audio',7:'Survey',8:'Playlist',10:'Playlist',12:'Podcast'}],['Leading page','var(--warm)',{2:'Playlist',4:'Podcast',6:'Points',11:'Playlist',14:'Plans'}],['eDM','var(--blue)',{1:'Welcome · 28% opened',5:'Hi-Fi · 26% opened',7:'Survey · 27% opened',9:'Podcast · 23% opened',13:'Points · 12% opened'}]];
+const fmt=n=>n.toLocaleString('en-AU');
+const S=(w,h,body,lbl)=>`<svg class="ch" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(lbl)}">${body}</svg>`;
+const SEGC={'Budget · Older families':'var(--warm)','Mainstream · Young singles/couples':'var(--blue)','Mainstream · Retirees':'var(--li)'};
+const TM=[["Budget · Older families",8.7,0,0,24.91,34.89],["Mainstream · Young singles/couples",8.2,0,34.89,24.91,32.82],["Mainstream · Retirees",8.0,0,67.71,24.91,32.29],["Budget · Young families",7.2,24.91,0,21.17,33.94],["Budget · Older singles/couples",7.1,24.91,33.94,21.17,33.45],["Mainstream · Older singles/couples",6.9,24.91,67.39,21.17,32.61],["Premium · Older singles/couples",6.8,46.08,0,20.44,33.48],["Budget · Retirees",5.9,66.52,0,17.53,33.48],["Mainstream · Older families",5.3,84.05,0,15.95,33.48],["Premium · Retirees",5.1,46.08,33.48,21.85,23.15],["Mainstream · Young families",4.8,46.08,56.63,21.85,21.89],["Mainstream · Midage singles/couples",4.7,46.08,78.52,21.85,21.48],["Premium · Young families",4.4,67.93,33.48,16.38,26.57],["Premium · Older families",4.2,84.31,33.48,15.69,26.57],["Budget · Young singles/couples",3.2,67.93,60.05,15.47,20.46],["Premium · Midage singles/couples",3.0,67.93,80.5,15.47,19.5],["Premium · Young singles/couples",2.2,83.4,60.05,16.6,13.03],["Budget · Midage singles/couples",1.8,83.4,73.08,16.6,11.13],["Budget · New families",1.1,83.4,84.2,7.23,15.8],["Mainstream · New families",0.9,90.62,84.2,9.38,9.44],["Premium · New families",0.6,90.62,93.64,9.38,6.36]];
+const BUB=[["Budget · Older families",4611,9.08,8.7],["Mainstream · Young singles/couples",7917,4.58,8.2],["Mainstream · Retirees",6358,5.93,8.0],["Budget · Young families",3953,8.72,7.2],["Budget · Older singles/couples",4849,6.78,7.1],["Mainstream · Older singles/couples",4858,6.71,6.9],["Premium · Older singles/couples",4682,6.77,6.8],["Budget · Retirees",4385,6.14,5.9],["Mainstream · Older families",2788,9.26,5.3],["Premium · Retirees",3812,6.1,5.1],["Mainstream · Young families",2685,8.64,4.8],["Mainstream · Midage singles/couples",3298,6.43,4.7],["Premium · Young families",2398,8.72,4.4],["Premium · Older families",2231,9.07,4.2],["Budget · Young singles/couples",3647,4.25,3.2],["Premium · Midage singles/couples",2369,6.08,3.0],["Premium · Young singles/couples",2480,4.26,2.2],["Budget · Midage singles/couples",1474,6.03,1.8],["Budget · New families",1087,4.82,1.1],["Mainstream · New families",830,4.89,0.9],["Premium · New families",575,4.82,0.6]];
+const MON=['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'];
+const TRIAL={
+ '77':{c:'233',up:'+26%',tr:[297,256,225,204,245,267,204,235,278,264,299,265],co:[298,293,234,190,217,286,182,250,204,162,353,226],g:[['−6%',0],['+37%',1],['+62%',1]]},
+ '86':{c:'155',up:'+13%',tr:[892,764,915,948,918,841,841,913,1027,848,889,838],co:[897,759,984,935,872,824,848,865,780,819,895,832],g:[['+6%',1],['+32%',1],['+4%',0]]},
+ '88':{c:'237',up:'+12%',tr:[1310,1324,1423,1352,1383,1325,1266,1370,1477,1439,1308,1355],co:[1451,1370,1324,1350,1400,1267,1222,1407,1210,1206,1201,1155],g:[['−3%',0],['+22%',1],['+19%',1]]}};
+const lineChart=s=>{const d=TRIAL[s],W=560,H=360,x0=46,x1=544,y0=300,y1=70,all=d.tr.concat(d.co),mn=Math.min(...all)*.9,mx=Math.max(...all)*1.04;
+ const X=i=>x0+i*(x1-x0)/11,Y=v=>y0-(v-mn)/(mx-mn)*(y0-y1),pth=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+ let b=`<rect x="${X(6.5)}" y="${y1-14}" width="${X(9.5)-X(6.5)}" height="${y0-y1+14}" fill="var(--bu)" opacity=".75"/><text class="mono" x="${X(8)}" y="${y0-8}" text-anchor="middle">TRIAL</text>`;
+ b+=`<line class="ax" x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}"/>`+MON.map((m,i)=>`<text class="mono" x="${X(i)}" y="${y0+20}" text-anchor="middle">${m}</text>`).join('');
+ b+=`<path d="${pth(d.co)}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5" class="an a-fade"/>`;
+ b+=`<path d="${pth(d.tr)}" pathLength="1" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round" class="an a-draw"/>`;
+ b+=d.tr.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${i>6&&i<10?5:3}" fill="var(--blue)" class="an a-pop" style="animation-delay:${.6+i*.05}s" data-tip="${esc(MON[i]+': trial $'+fmt(v)+' vs control $'+fmt(d.co[i]))}" tabindex="0"/>`).join('');
+ b+=d.g.map(([t,sg],j)=>{const i=7+j,y=Math.min(Y(d.tr[i]),Y(d.co[i]))-16;return `<g class="an a-pop" style="animation-delay:${1.2+j*.15}s" data-tip="${esc(MON[i]+' 2019: '+t+' vs scaled control'+(sg?', significant':', not significant'))}"><rect x="${X(i)-24}" y="${y-13}" width="48" height="22" rx="11" fill="${sg?'var(--warm)':'var(--card)'}" stroke="${sg?'var(--warm)':'var(--soft)'}"/><text x="${X(i)}" y="${y+3}" text-anchor="middle" style="font-size:12px;font-weight:600;fill:${sg?'#fff':'var(--soft)'}">${t}</text></g>`}).join('');
+ b+=`<text class="big" x="${x0}" y="34">${d.up}</text><text class="mono" x="${x0+86}" y="22">Feb–Apr sales vs control</text><text class="mono" x="${x0+86}" y="38">orange = significant month</text>`;
+ b+=`<g transform="translate(${x1-150},16)"><line x1="0" x2="22" y1="0" y2="0" stroke="var(--blue)" stroke-width="3"/><text x="28" y="4" style="font-size:12px">Store ${s}</text><line x1="0" x2="22" y1="20" y2="20" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5"/><text x="28" y="24" style="font-size:12px">Control ${d.c}, scaled</text></g>`;
+ return S(W,H,b,'Monthly sales, store '+s+' vs scaled control store '+d.c)};
 const charts={
- clean:{k:'01 · Data cleaning',t:'Transactions kept for analysis',cap:'Jul 2018 – Jun 2019. Bars show each group as a share of all raw transactions.',
-  html:()=>`${hb('Raw transactions','264,836',100,'var(--grey)')}${hb('Salsa products removed','18,094',6.8,'var(--warm)','Salsa is a dip, not chips: 6.8% of rows')}${hb('Commercial buyer removed','2',0.5,'var(--warm)','One card bought 200 packs in each of its only two transactions')}${hb('Clean chip transactions','246,740',93.2,'var(--blue)','93.2% of rows kept')}`},
- segments:{k:'02 · Share of chip sales',t:'Top 5 of 21 customer segments',cap:'Segment = life stage × affluence (Budget, Mainstream, Premium).',
-  html:()=>[['Budget · Older families',8.7],['Mainstream · Young singles/couples',8.2],['Mainstream · Retirees',8.0],['Budget · Young families',7.2],['Budget · Older singles/couples',7.1]].map(([n,v],i)=>hb(n,v.toFixed(1)+'%',v/8.7*100,i<3?'var(--blue)':'var(--grey)',n+': '+v.toFixed(1)+'% of chip sales')).join('')},
- drivers:{k:'03 · Drivers of sales',t:'Customers vs packs per customer',cap:'Three leading segments, full year.',
-  html:()=>`<div class="grp">Number of customers</div>${hb('Mainstream young singles/couples','7,917',100,'var(--blue)')}${hb('Mainstream retirees','6,358',80.3,'var(--blue)')}${hb('Budget older families','4,611',58.2,'var(--grey)')}<div class="grp">Packs per customer</div>${hb('Budget older families','9.1',100,'var(--warm)')}${hb('Mainstream retirees','5.9',65.3,'var(--grey)')}${hb('Mainstream young singles/couples','4.6',50.4,'var(--grey)')}`},
- price:{k:'04 · Price per pack',t:'Young singles/couples, by affluence',cap:'Average price paid per pack. Welch t-test (young and midage singles/couples): p < 0.001.',
-  html:()=>`<div class="cols"><div class="c" data-tip="Budget young singles/couples: $3.69 a pack"><b>$3.69</b><i data-h="${3.69/4.07*85}" style="background:var(--grey)"></i></div><div class="c" data-tip="Mainstream young singles/couples: $4.07 a pack"><b>$4.07</b><i data-h="85" style="background:var(--warm)"></i></div><div class="c" data-tip="Premium young singles/couples: $3.69 a pack"><b>$3.69</b><i data-h="${3.69/4.07*85}" style="background:var(--grey)"></i></div></div><div class="xl meta"><span>Budget</span><span>Mainstream</span><span>Premium</span></div>`},
- affinity:{k:'05 · Affinity',t:'How much more likely than other shoppers',cap:'Affinity = segment’s share of packs ÷ everyone else’s share, minus 1.',
-  html:()=>`<div class="grp">Over-index</div>${[['Tyrrells',23],['Twisties',22],['Doritos',21],['Kettle',20],['270g packs (Twisties only)',27]].map(([n,v])=>hb(n,'+'+v+'%',v/56*100,'var(--blue)',n+': '+v+'% more likely')).join('')}<div class="grp">Under-index</div>${hb('Burger Rings','−56%',100,'var(--warm)','56% less likely')}${hb('Woolworths home brand','−51%',51/56*100,'var(--warm)','51% less likely')}`},
- control:{k:'06 · Control store match',t:'Similarity score, 0 to 1',cap:'50% trend correlation + 50% size closeness, on monthly sales and customers, Jul 2018 – Jan 2019.',
-  html:()=>`${hb('Trial 77 ↔ control 233','0.97',97,'var(--blue)')}${hb('Trial 86 ↔ control 155','0.94',94,'var(--blue)')}${hb('Trial 88 ↔ control 237','0.80',80,'var(--grey)','Close on size and customers, weaker on sales trend (correlation 0.31)')}`},
- uplift:{k:'07 · Trial result',t:'Sales vs scaled control, Feb–Apr 2019',cap:'Significant = above the control’s 95th percentile in that month (one-sided t-test).',
-  html:()=>`<div class="cols">${[['77','+26%',26,'Mar, Apr'],['86','+13%',13,'Feb, Mar'],['88','+12%',12,'Mar, Apr']].map(([s,l,v,m])=>`<div class="c" data-tip="${esc('Store '+s+': '+l+' sales uplift; significant in '+m)}"><b>${l}</b><i data-h="${v/26*85}" style="background:var(--blue)"></i></div>`).join('')}</div><div class="xl meta"><span>Store 77</span><span>Store 86</span><span>Store 88</span></div>`},
- driver:{k:'08 · Drivers of the uplift',t:'Customers vs spend per customer',cap:'Sales uplift = customer uplift × spend-per-customer uplift, Feb–Apr 2019.',
-  html:()=>[['77',23.1,2.5],['86',13.5,-0.3],['88',6.4,5.4]].map(([s,c,p])=>`<div class="grp">Store ${s}</div>${hb('More customers','+'+c+'%',c/23.1*100,'var(--blue)')}${hb('Spend per customer',(p>=0?'+':'−')+Math.abs(p)+'%',Math.max(1,Math.abs(p)/23.1*100),'var(--warm)')}`).join('')}
+ clean:{k:'01 · Data cleaning · Waterfall',t:'From raw rows to clean chip sales',cap:'Transactions, Jul 2018 – Jun 2019. Orange steps are rows removed.',
+  html:()=>{const W=560,H=380,y0=320,sc=v=>v/264836*250,bw=86,xs=[40,168,296,424];
+   const bars=[[0,264836,'var(--grey)','264,836','Raw','rows','Raw transactions: 264,836'],[246742,264836,'var(--warm)','−18,094','Salsa','removed','Salsa is a dip, not chips: 6.8% of rows'],[246740,246742,'var(--warm)','−2','Commercial','buyer','One card bought 200 packs, twice'],[0,246740,'var(--blue)','246,740','Clean','rows','93.2% of rows kept']];
+   let b=`<line class="ax" x1="20" x2="540" y1="${y0}" y2="${y0}"/>`;
+   bars.forEach(([lo,hi,c,v,l1,l2,tip],i)=>{const x=xs[i],top=y0-sc(hi),h=Math.max(3,sc(hi)-sc(lo));
+    b+=`<g data-tip="${esc(tip)}" tabindex="0"><rect x="${x}" y="${top}" width="${bw}" height="${h}" rx="6" fill="${c}" class="an a-up" style="animation-delay:${i*.18}s"/>`;
+    b+=`<text x="${x+bw/2}" y="${top-12}" text-anchor="middle" class="an a-fade" style="font-weight:600;font-size:${i==3||i==0?17:15}px;animation-delay:${.3+i*.18}s;fill:${i==1||i==2?'var(--warm)':'var(--ink)'}">${v}</text></g>`;
+    b+=`<text class="mono" x="${x+bw/2}" y="${y0+20}" text-anchor="middle">${l1}</text><text class="mono" x="${x+bw/2}" y="${y0+35}" text-anchor="middle">${l2}</text>`;
+    if(i<3){const yy=i==0?y0-sc(hi):y0-sc(lo);b+=`<line x1="${x+bw}" x2="${xs[i+1]}" y1="${yy}" y2="${yy}" stroke="var(--soft)" stroke-dasharray="3 3"/>`}});
+   b+=`<g class="an a-pop" style="animation-delay:1s"><rect x="${xs[3]-6}" y="${y0-sc(246740)+40}" width="${bw+12}" height="30" rx="15" fill="var(--bu)"/><text x="${xs[3]+bw/2}" y="${y0-sc(246740)+60}" text-anchor="middle" style="font-weight:600;font-size:14px;fill:#2b1a14">93.2% kept</text></g>`;
+   return S(W,H,b,'Waterfall: 264,836 raw rows, minus 18,094 salsa and 2 commercial rows, leaves 246,740')}},
+ segments:{k:'02 · Share of chip sales · Treemap',t:'Three of 21 segments make up 25% of sales',cap:'Tile size = share of chip sales. Segment = affluence × life stage.',
+  html:()=>`<div class="tm">${TM.map(([n,v,x,y,w,h],i)=>{const c=SEGC[n],big=w*h>500;return `<div class="tl an a-pop${c?' hi':''}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;animation-delay:${i*.03}s;${c?'background:'+c+';':''}${n.includes('Young singles')?'color:#fff;':''}" data-tip="${esc(n+': '+v+'% of chip sales')}" tabindex="0">${big?`<b>${v}%</b><span>${esc(n.replace(' · ','\n'))}</span>`:w*h>180?`<b>${v}%</b>`:''}</div>`}).join('')}</div>`},
+ drivers:{k:'03 · Drivers of sales · Bubble chart',t:'More shoppers, or bigger baskets?',cap:'Each bubble is one segment; bubble size = share of chip sales. Full year.',
+  html:()=>{const W=560,H=400,x0=58,x1=540,y0=340,y1=24,X=v=>x0+v/8500*(x1-x0),Y=v=>y0-(v-4)/6*(y0-y1);
+   let b=[4,6,8,10].map(v=>`<line class="ax" x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}"/><text class="mono" x="${x0-10}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')+[0,2000,4000,6000,8000].map(v=>`<text class="mono" x="${X(v)}" y="${y0+20}" text-anchor="middle">${v?v/1000+'k':'0'}</text>`).join('');
+   b+=`<text class="mono" x="${x1}" y="${y0+40}" text-anchor="end">Customers →</text><text class="mono" x="${x0-44}" y="${y1-8}">↑ Packs per customer</text>`;
+   b+=BUB.slice().reverse().map(([n,c,u,s],i)=>{const col=SEGC[n];return `<circle cx="${X(c)}" cy="${Y(u)}" r="${(5+Math.sqrt(s/8.7)*20).toFixed(1)}" fill="${col||'var(--grey)'}" fill-opacity="${col?1:.55}" stroke="var(--card)" stroke-width="2" class="an a-pop" style="animation-delay:${i*.04}s" data-tip="${esc(n+': '+fmt(c)+' customers, '+u+' packs each, '+s+'% of sales')}" tabindex="0"/>`}).join('');
+   b+=`<g class="an a-fade" style="animation-delay:1s"><text x="${X(4611)+30}" y="${Y(9.08)-14}" style="font-weight:600;fill:var(--warm)">Budget older families</text><text class="mono" x="${X(4611)+30}" y="${Y(9.08)+2}">9.1 packs each · bigger baskets</text>`;
+   b+=`<text x="${X(7917)-30}" y="${Y(4.58)-30}" text-anchor="end" style="font-weight:600;fill:var(--blue)">Mainstream young singles/couples</text><text class="mono" x="${X(7917)-30}" y="${Y(4.58)-14}" text-anchor="end">7,917 customers · most shoppers</text>`;
+   b+=`<text x="${X(6358)+28}" y="${Y(5.93)-30}" text-anchor="middle" style="font-weight:600;fill:#9b5fb0">Mainstream retirees</text><text class="mono" x="${X(6358)+28}" y="${Y(5.93)-48}" text-anchor="middle">6,358 customers</text></g>`;
+   return S(W,H,b,'Bubble chart of 21 segments by customers and packs per customer')}},
+ price:{k:'04 · Price per pack · Dot plot',t:'Mainstream singles/couples pay more per pack',cap:'Average price paid per pack, full year. Welch t-test, Mainstream vs the rest: p < 0.001.',
+  html:()=>{const W=560,H=340,x0=150,x1=520,X=v=>x0+(v-3.6)/0.5*(x1-x0);
+   const rows=[['Young','singles/couples',3.69,3.69,4.07,'+10%'],['Midage','singles/couples',3.75,3.78,3.99,'+6%']];
+   let b=[3.6,3.7,3.8,3.9,4.0,4.1].map(v=>`<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="60" y2="290"/><text class="mono" x="${X(v)}" y="310" text-anchor="middle">$${v.toFixed(2)}</text>`).join('');
+   rows.forEach(([a,c,bu,pr,ms,d],i)=>{const y=120+i*110;
+    b+=`<text x="0" y="${y-4}" style="font-weight:600">${a}</text><text class="mono" x="0" y="${y+13}">${c}</text>`;
+    b+=`<line x1="${X(Math.min(bu,pr))}" x2="${X(ms)}" y1="${y}" y2="${y}" stroke="var(--blue)" stroke-width="4" stroke-linecap="round" class="an a-x" style="animation-delay:${.2+i*.2}s"/>`;
+    b+=`<circle cx="${X(bu)}" cy="${y}" r="9" fill="var(--card)" stroke="var(--soft)" stroke-width="2.5" class="an a-pop" data-tip="${esc(a+' Budget: $'+bu.toFixed(2))}" tabindex="0"/><circle cx="${X(pr)}" cy="${y}" r="6" fill="var(--soft)" class="an a-pop" data-tip="${esc(a+' Premium: $'+pr.toFixed(2))}" tabindex="0"/>`;
+    b+=`<circle cx="${X(ms)}" cy="${y}" r="13" fill="var(--blue)" class="an a-pop" style="animation-delay:${.6+i*.2}s" data-tip="${esc(a+' Mainstream: $'+ms.toFixed(2))}" tabindex="0"/>`;
+    b+=`<text x="${X(ms)}" y="${y-24}" text-anchor="middle" class="an a-fade" style="font-weight:600;font-size:17px;fill:var(--blue);animation-delay:${.8+i*.2}s">$${ms.toFixed(2)}</text><text class="mono" x="${X(bu)}" y="${y+32}" text-anchor="middle">$${bu.toFixed(2)}${bu!==pr?' / $'+pr.toFixed(2):''}</text>`;
+    b+=`<g class="an a-pop" style="animation-delay:${1+i*.2}s"><rect x="${X(ms)+20}" y="${y-14}" width="44" height="26" rx="13" fill="var(--bu)"/><text x="${X(ms)+42}" y="${y+4}" text-anchor="middle" style="font-weight:600;font-size:13px;fill:#2b1a14">${d}</text></g>`});
+   b+=`<g transform="translate(150,24)"><circle cx="6" cy="0" r="6" fill="var(--card)" stroke="var(--soft)" stroke-width="2"/><text x="18" y="4" style="font-size:12px">Budget</text><circle cx="84" cy="0" r="5" fill="var(--soft)"/><text x="96" y="4" style="font-size:12px">Premium</text><circle cx="170" cy="0" r="7" fill="var(--blue)"/><text x="183" y="4" style="font-size:12px">Mainstream</text></g>`;
+   return S(W,H,b,'Dot plot: Mainstream young singles/couples pay $4.07 a pack vs $3.69 for Budget and Premium')}},
+ affinity:{k:'05 · Affinity · Diverging bars',t:'What Mainstream young singles/couples reach for',cap:'Affinity = their share of packs ÷ every other shopper’s share, minus 1.',
+  html:()=>{const W=560,H=420,c=300,k=4.4;const rows=[['g','Brands'],['Tyrrells',23],['Twisties',22],['Doritos',21],['Kettle',20],['Smiths',-23],['Woolworths',-51],['Burger Rings',-56],['g','Pack sizes'],['270g',27],['380g',26],['330g',22]];
+   let b=`<text class="mono" x="${c-10}" y="14" text-anchor="end" style="fill:var(--warm)">← less likely</text><text class="mono" x="${c+10}" y="14" style="fill:var(--blue)">more likely →</text><line x1="${c}" x2="${c}" y1="26" y2="${H-6}" stroke="var(--ink)" stroke-width="1.5"/>`;let y=34;
+   rows.forEach(([n,v],i)=>{if(n==='g'){b+=`<text class="mono" x="0" y="${y+16}" style="text-transform:uppercase">${v}</text>`;y+=26;return}
+    const w=Math.abs(v)*k,pos=v>0,x=pos?c:c-w;
+    b+=`<g data-tip="${esc(n+': '+(pos?v+'% more':Math.abs(v)+'% less')+' likely than other shoppers')}" tabindex="0"><rect x="${x}" y="${y+4}" width="${w}" height="22" rx="5" fill="${pos?'var(--blue)':'var(--warm)'}" class="an ${pos?'a-x':'a-xr'}" style="animation-delay:${i*.05}s"/>`;
+    b+=`<text x="${pos?c-10:c+10}" y="${y+20}" text-anchor="${pos?'end':'start'}">${n}</text><text x="${pos?c+w+6:x-6}" y="${y+20}" text-anchor="${pos?'start':'end'}" class="an a-fade" style="font-weight:600;animation-delay:${.4+i*.05}s;fill:${pos?'var(--blue)':'var(--warm)'}">${pos?'+':'−'}${Math.abs(v)}%</text></g>`;y+=30});
+   return S(W,H,b,'Diverging bars: Tyrrells +23%, Burger Rings −56%, 270g packs +27%')}},
+ control:{k:'06 · Control store match · Ring gauges',t:'Similarity score, 0 to 1',cap:'50% trend correlation + 50% size closeness, on monthly sales and customers, Jul 2018 – Jan 2019.',
+  html:()=>{const W=560,H=330,r=66;const g=[['77','233',.97,'var(--blue)','Strong match'],['86','155',.94,'var(--blue)','Strong match'],['88','237',.80,'var(--warm)','Weaker sales trend']];
+   return S(W,H,g.map(([t,c,v,col,note],i)=>{const cx=95+i*185,cy=130;
+    return `<g data-tip="${esc('Trial '+t+' ↔ control '+c+': '+v.toFixed(2)+(i==2?'. Close on size and customers, weaker on sales trend (r = 0.31)':''))}" tabindex="0"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--grey)" stroke-opacity=".45" stroke-width="18"/><g transform="rotate(-90 ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="${v*100} 100" class="an a-ring" style="--o:${v*100};animation-delay:${i*.2}s;transform-box:view-box"/></g>
+    <text x="${cx}" y="${cy+10}" text-anchor="middle" class="big">${v.toFixed(2)}</text><text x="${cx}" y="${cy+r+44}" text-anchor="middle" style="font-weight:600">Trial ${t} ↔ ${c}</text><text class="mono" x="${cx}" y="${cy+r+62}" text-anchor="middle" style="${i==2?'fill:var(--warm)':''}">${note}</text></g>`}).join(''),'Ring gauges: similarity 0.97, 0.94 and 0.80')}},
+ uplift:{k:'07 · Trial result · Line chart',t:'Monthly sales: trial store vs its twin',cap:'Control scaled to the trial store’s pre-trial sales. Significant = above the control’s 95th percentile (one-sided t-test).',
+  html:()=>`<div class="lc7"><div class="tabs" role="tablist">${['77','86','88'].map((s,i)=>`<button role="tab" data-st="${s}" aria-selected="${i==0}">Store ${s} <b>${TRIAL[s].up}</b></button>`).join('')}</div><div class="lw">${lineChart('77')}</div></div>`},
+ driver:{k:'08 · Drivers of the uplift · Stacked bars',t:'Where the extra sales came from',cap:'Sales uplift ≈ customer uplift + spend-per-customer uplift, Feb–Apr 2019. Labels show the total sales uplift.',
+  html:()=>{const W=560,H=330,x0=90,k=15;const d=[['77',23.1,2.5,'+26%','90% from more customers'],['86',13.5,-0.3,'+13%','All from more customers · spend −0.3%'],['88',6.4,5.4,'+12%','54% customers · 46% spend']];
+   let b=`<g transform="translate(${x0},12)"><rect width="14" height="14" rx="3" fill="var(--blue)"/><text x="20" y="12" style="font-size:12px">More customers</text><rect x="140" width="14" height="14" rx="3" fill="var(--warm)"/><text x="160" y="12" style="font-size:12px">Spend per customer</text></g>`;
+   d.forEach(([s,cu,sp,tot,note],i)=>{const y=60+i*88,wc=cu*k,ws=Math.max(0,sp)*k;
+    b+=`<text x="0" y="${y+24}" style="font-weight:600">Store ${s}</text>`;
+    b+=`<rect x="${x0}" y="${y}" width="${wc}" height="36" rx="6" fill="var(--blue)" class="an a-x" style="animation-delay:${i*.2}s" data-tip="${esc('Store '+s+': customers +'+cu+'%')}" tabindex="0"/>`;
+    if(ws)b+=`<rect x="${x0+wc+2}" y="${y}" width="${ws}" height="36" rx="6" fill="var(--warm)" class="an a-x" style="animation-delay:${.4+i*.2}s" data-tip="${esc('Store '+s+': spend per customer +'+sp+'%')}" tabindex="0"/>`;
+    b+=`<text x="${x0+wc+ws+10}" y="${y+25}" class="an a-fade" style="font-weight:600;font-size:20px;animation-delay:${.7+i*.2}s">${tot}</text>`;
+    b+=`<text class="mono" x="${x0}" y="${y+54}">${note}</text>`});
+   return S(W,H,b,'Stacked bars: uplift split into more customers and spend per customer')}}
 };
-const grow=root=>{const go=()=>{root.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');root.querySelectorAll('[data-h]').forEach(i=>i.style.height=i.dataset.h+'%');root.querySelectorAll('.d[data-col]').forEach((d,j)=>setTimeout(()=>{d.style.background=d.dataset.col;d.classList.add('f')},reduce?0:j*45));root.querySelectorAll('.tlp .p').forEach((p,j)=>setTimeout(()=>p.classList.add('f'),reduce?0:j*160))};reduce?go():requestAnimationFrame(()=>requestAnimationFrame(go))};
+const grow=root=>{const go=()=>{root.classList.add('go');root.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');root.querySelectorAll('[data-h]').forEach(i=>i.style.height=i.dataset.h+'%');root.querySelectorAll('.d[data-col]').forEach((d,j)=>setTimeout(()=>{d.style.background=d.dataset.col;d.classList.add('f')},reduce?0:j*45));root.querySelectorAll('.tlp .p').forEach((p,j)=>setTimeout(()=>p.classList.add('f'),reduce?0:j*160))};reduce?go():requestAnimationFrame(()=>requestAnimationFrame(go))};
 /* desktop stage */
 const cv=document.getElementById('cv'),sk=document.getElementById('sk'),stt=document.getElementById('stt'),scap=document.getElementById('scap');
 let curS=null;
@@ -246,6 +336,7 @@ show('clean');steps[0].classList.add('on');
 const prog=document.getElementById('prog');
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 /* tooltip */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-st]');if(!b)return;const w=b.closest('.lc7');w.querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-selected',x===b));w.querySelector('.lw').innerHTML=lineChart(b.dataset.st)});
 const tt=document.createElement('div');tt.className='tt';document.body.appendChild(tt);
 const place=(x,y)=>{const r=tt.getBoundingClientRect();let l=x+14,t=y+16;if(l+r.width>innerWidth-8)l=x-r.width-14;if(t+r.height>innerHeight-8)t=y-r.height-12;tt.style.left=l+'px';tt.style.top=t+'px'};
 document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&el.dataset.tip){tt.textContent=el.dataset.tip;tt.classList.add('on');place(e.clientX,e.clientY)}});
