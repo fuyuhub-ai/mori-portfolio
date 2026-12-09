@@ -150,21 +150,23 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 
 <style>
 .lab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
-.lc{border-radius:20px;padding:20px;background:var(--card);display:flex;flex-direction:column;gap:10px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.lc:hover{transform:translateY(-4px) rotate(-.6deg)}
-.lc{color:#2b1a14}.lc:nth-child(1){background:var(--pe)}.lc:nth-child(2){background:var(--sk)}.lc:nth-child(3){background:var(--bu)}.lc:nth-child(4){background:var(--li)}
-.lc h3{color:#2b1a14}.lc .meta{color:#2b1a14b0}.lc .ic{background:var(--cr)!important}
-.lc .top{display:flex;justify-content:space-between;align-items:center}
-.lc .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}.lc .ic svg{width:20px;height:20px}
-.st{font:400 11px "JetBrains Mono",monospace;padding:4px 10px;border-radius:999px;border:1px solid #2b1a1440;color:#2b1a14}.st.on{background:#2b1a14;color:var(--cr);border-color:#2b1a14}
-.lc p{font-size:14px;color:#2b1a14c8}
-.lc .m{margin-top:auto;padding-top:12px;border-top:1px solid #2b1a1430;font-size:13px}
-.lc .m b{display:block;font:400 11px "JetBrains Mono",monospace;color:#2b1a14a0;margin-bottom:2px}
-.lc a{font-weight:600;font-size:14px;color:#2b1a14;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:3px}.lc a:hover{text-decoration:underline}
+.lc{position:relative;overflow:hidden;border-radius:20px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.lc>*{position:relative}
+.lc:hover{transform:translateY(-3px)}
+.lc .tsh{position:absolute;right:-18px;top:-18px;width:96px;height:96px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.lc:hover .tsh{transform:rotate(60deg) scale(1.1)}
+.lc .meta{color:inherit;opacity:.75}
+.lc .stt{display:inline-flex;align-items:center;gap:8px;font:400 12px "JetBrains Mono",monospace;margin-bottom:6px}
+.lc .stt i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}.lc .stt i.on{background:currentColor}.lc .stt i.half{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.lc h3{font:600 22px/1.18 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;color:inherit;max-width:88%}
+.lc p{font-size:14px;line-height:1.55;opacity:.85}
+.lc .m{margin-top:auto;padding-top:12px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);font-size:13px;line-height:1.5}
+.lc .m b{display:block;font:400 11px "JetBrains Mono",monospace;opacity:.7;margin-bottom:4px;font-weight:400}
+.lc a{font-weight:600;font-size:14px;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 @media(max-width:1100px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.lab{grid-template-columns:1fr}}
 </style>
 <section class="sec wrap" id="lab">
-  <div class="sh up"><div><span class="meta">02 — Lab</span><h2 style="margin-top:10px">Things I'm building with AI</h2></div><p>One shipped, three in progress. Each ships with a demo, an evaluation and open code.</p></div>
+  <div class="sh up"><div><span class="meta">02 — Lab</span><h2 style="margin-top:10px">Things I'm building with AI</h2></div><p>One shipped, three on the way. Each ships with a demo, an evaluation and open code.</p></div>
   <div class="lab" id="labg"></div>
 </section>
 
@@ -318,8 +320,10 @@ const projs=[
   p:'Ask a question in plain English; it writes the SQL, runs it on a multi-table e-commerce database and explains the chart.',
   l:['Schema-aware prompting with retry on SQL errors','Read-only database access and logging','Python API, deployed demo and architecture diagram'],
   m:'SQL accuracy on a 50-question test set, plus latency and cost per query'}];
-document.getElementById('labg').innerHTML=projs.map(p=>`<article class="lc up">
-  <div class="top"><span class="ic" style="background:${p.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[p.ic]}</svg></span><span class="st${p.st==='Shipped'?' on':''}">${esc(p.st)}</span></div>
+const LS=[{bg:'var(--in)',fg:'var(--cr)',sc:'var(--bu)',sh:'scallop'},{bg:'var(--bu)',fg:'var(--dk)',sc:'var(--in)',sh:'clover'},{bg:'var(--or)',fg:'var(--cr)',sc:'var(--li)',sh:'burst'},{bg:'var(--pe)',fg:'var(--ma)',sc:'var(--ma)',sh:'wavy'}];
+document.getElementById('labg').innerHTML=projs.map((p,k)=>`<article class="lc up" style="background:${LS[k%4].bg};color:${LS[k%4].fg}">
+  <svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:${LS[k%4].sc}"><use href="#s-${LS[k%4].sh}" width="100" height="100" class="shp"/></svg>
+  <span class="stt"><i class="${p.st==='Shipped'?'on':p.st==='In progress'?'half':''}"></i>${esc(p.st)}</span>
   <span class="meta">${esc(p.pr.replace('Proves: ',''))}</span><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p>
   <div class="m"><b>${esc(p.mk||'How it will be measured')}</b>${esc(p.m)}</div>
   ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.ul)} ↗</a>`:''}</article>`).join('');
