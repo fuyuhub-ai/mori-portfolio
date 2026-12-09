@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICN New Zealand market entry case study — Mori Chang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm newspaper-graphics feature narrated in the first person.
+   IDEA: scrollytelling — the story on the left, one sticky chart on the right that changes with each chapter.
+   PICTURE: the chart stage itself, large and always in view, redrawing as the reader scrolls.
+   COLOUR and TYPE: same as the home page — off-white, ink, electric blue for "after", warm orange for the problem; Space Grotesk + Inter + JetBrains Mono.
+   LAYOUT: intro and results up top, then a two-column scrolly section, then reflections; single column with inline charts on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f4,#1c1411);--ink:light-dark(#2b1a14,#fdf3e6);--soft:light-dark(#7a6558,#c3ae9f);--line:light-dark(#e2e2df,#3a2b24);--card:light-dark(#ebebe8,#2a1f1a);--blue:light-dark(#5050c8,#8f8ff0);--warm:#f5522b;--grey:light-dark(#a9a9a3,#6e5d53);--li:#d9a7e6;--bu:#fbf3a6;--pe:#fcc6a3;--ma:#5e0a0a;--sk:#a9c8f5;--lm:#c6e05a;--cr:#fff6ea;--dk:#2b1a14}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.meta{font:400 12px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--soft)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.shp{fill:currentColor}.spin{animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-flower" viewBox="-50 -50 100 100"><circle cx="24.0" cy="0.0" r="19"/><circle cx="12.0" cy="20.8" r="19"/><circle cx="-12.0" cy="20.8" r="19"/><circle cx="-24.0" cy="0.0" r="19"/><circle cx="-12.0" cy="-20.8" r="19"/><circle cx="12.0" cy="-20.8" r="19"/><circle r="22"/></symbol>
+<symbol id="s-scallop" viewBox="-50 -50 100 100"><circle cx="36.0" cy="0.0" r="10"/><circle cx="32.4" cy="15.6" r="10"/><circle cx="22.4" cy="28.1" r="10"/><circle cx="8.0" cy="35.1" r="10"/><circle cx="-8.0" cy="35.1" r="10"/><circle cx="-22.4" cy="28.1" r="10"/><circle cx="-32.4" cy="15.6" r="10"/><circle cx="-36.0" cy="0.0" r="10"/><circle cx="-32.4" cy="-15.6" r="10"/><circle cx="-22.4" cy="-28.1" r="10"/><circle cx="-8.0" cy="-35.1" r="10"/><circle cx="8.0" cy="-35.1" r="10"/><circle cx="22.4" cy="-28.1" r="10"/><circle cx="32.4" cy="-15.6" r="10"/><circle r="37"/></symbol>
+<symbol id="s-star" viewBox="-50 -50 100 100"><path d="M0 -48 C5 -9 9 -5 48 0 C9 5 5 9 0 48 C-5 9 -9 5 -48 0 C-9 -5 -5 -9 0 -48Z"/></symbol>
+<symbol id="s-burst" viewBox="-50 -50 100 100"><polygon points="0.0,-47.0 5.1,-25.5 18.0,-43.4 14.4,-21.6 33.2,-33.2 21.6,-14.4 43.4,-18.0 25.5,-5.1 47.0,0.0 25.5,5.1 43.4,18.0 21.6,14.4 33.2,33.2 14.4,21.6 18.0,43.4 5.1,25.5 0.0,47.0 -5.1,25.5 -18.0,43.4 -14.4,21.6 -33.2,33.2 -21.6,14.4 -43.4,18.0 -25.5,5.1 -47.0,0.0 -25.5,-5.1 -43.4,-18.0 -21.6,-14.4 -33.2,-33.2 -14.4,-21.6 -18.0,-43.4 -5.1,-25.5"/></symbol>
+<symbol id="s-cross" viewBox="-50 -50 100 100"><ellipse rx="13" ry="47" transform="rotate(45)"/><ellipse rx="13" ry="47" transform="rotate(-45)"/></symbol>
+<symbol id="s-clover" viewBox="-50 -50 100 100"><circle cx="22.0" cy="0.0" r="23"/><circle cx="0.0" cy="22.0" r="23"/><circle cx="-22.0" cy="0.0" r="23"/><circle cx="-0.0" cy="-22.0" r="23"/><circle r="16"/></symbol>
+<symbol id="s-daisy" viewBox="-50 -50 100 100"><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(0.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(45.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(90.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(135.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(180.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(225.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(270.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(315.0)"/></symbol>
+<symbol id="s-wavy" viewBox="-50 -50 100 100"><polygon points="0.0,-47.0 9.3,-34.8 23.5,-40.7 25.5,-25.5 40.7,-23.5 34.8,-9.3 47.0,0.0 34.8,9.3 40.7,23.5 25.5,25.5 23.5,40.7 9.3,34.8 0.0,47.0 -9.3,34.8 -23.5,40.7 -25.5,25.5 -40.7,23.5 -34.8,9.3 -47.0,0.0 -34.8,-9.3 -40.7,-23.5 -25.5,-25.5 -23.5,-40.7 -9.3,-34.8" stroke-linejoin="round" stroke-width="8" stroke="currentColor"/></symbol>
+</defs></svg>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.bar a{text-decoration:none;font:500 16px "Plus Jakarta Sans",sans-serif;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--warm);width:0}
+</style>
+<header class="bar"><div class="wrap"><a href="index.html#work"><span aria-hidden="true">←</span> Mori Chang</a><span class="meta">Case study · ICN</span></div><div class="prog" id="prog"></div></header>
+
+<style>
+.intro{padding-top:clamp(32px,6vw,72px)}
+.intro h1{font-size:clamp(44px,7.4vw,104px);letter-spacing:-.05em;line-height:.92;max-width:13ch;margin:16px 0 28px}
+.intro h1 span{color:var(--warm);font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-.02em}.intro h1 svg{display:inline-block;width:.42em;height:.42em;color:var(--blue);vertical-align:.5em;margin-left:.08em}
+.lede{font-size:clamp(18px,1.7vw,22px);line-height:1.5;max-width:58ch;letter-spacing:-.01em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.facts div{border-top:1px solid var(--ink);padding-top:12px;font-size:15px}
+.facts b{display:block;font-weight:500;margin-top:4px}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vw,72px)}
+.res div{background:var(--card);border-radius:20px;padding:20px}
+.res b{display:block;font:500 clamp(32px,3.6vw,46px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;margin:10px 0 8px}
+.res div{position:relative;overflow:hidden}.res div>*{position:relative}.res .tsh{position:absolute!important;right:-14px;top:-14px;width:70px;height:70px}
+.res div:nth-child(1){background:var(--blue);color:#fff}.res div:nth-child(2){background:var(--warm);color:var(--cr)}.res div:nth-child(2) .meta,.res div:nth-child(2) span:last-child{color:#ffe3d6}.res div:nth-child(3){background:var(--bu);color:var(--dk)}.res div:nth-child(4){background:var(--li);color:var(--dk)}.res div:nth-child(3) span:last-child,.res div:nth-child(4) span:last-child,.res div:nth-child(3) .meta,.res div:nth-child(4) .meta{color:#2b1a14b0}.res div:first-child .meta{color:#ffffffb0}
+.res span:last-child{font-size:14px;color:var(--soft)}.res div:first-child span:last-child{color:#ffffffd0}
+@media(max-width:900px){.facts,.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);margin-top:clamp(64px,8vw,110px);padding-top:24px;border-top:1px solid var(--ink)}
+.brief p{font-size:17px;line-height:1.65;color:var(--soft);margin-top:14px}.brief p b{color:var(--ink);font-weight:600}
+.asks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;counter-reset:a}
+.asks li{counter-increment:a;display:grid;grid-template-columns:2.4em 1fr;gap:6px;align-items:start;padding:16px 18px;border-radius:16px;background:var(--card);font-size:16px;line-height:1.5}
+.asks li::before{content:counter(a);display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--warm);color:var(--cr);font:600 13px "Plus Jakarta Sans",sans-serif}
+.asks li b{display:block;font-weight:600;margin-bottom:2px}.asks li span{color:var(--soft)}
+.rpt{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,transform .2s}.rpt:hover{background:var(--warm);transform:translateY(-2px)}
+.step p.how{font:400 13px/1.6 "JetBrains Mono",monospace;color:var(--soft);padding:12px 14px;border-left:3px solid var(--warm);background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:0 10px 10px 0}
+.step p.how::before{content:"How · ";color:var(--warm)}
+.ins{margin-top:clamp(80px,10vw,140px);padding-top:24px;border-top:1px solid var(--ink)}
+.insg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.ic{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--card)}
+.ic .t{padding:24px 24px 22px;color:var(--dk);position:relative;flex:1}
+.ic:nth-child(1) .t{background:var(--li)}.ic:nth-child(2) .t{background:var(--sk)}.ic:nth-child(3) .t{background:var(--bu)}
+.ic .t .meta{color:#2b1a14b0}.ic .t h3{margin:10px 0 8px;font-size:21px}.ic .t p{font-size:15px;line-height:1.55;color:#2b1a14cc}
+.ic .f{padding:20px 24px 24px}.ic .f .meta{color:var(--warm)}
+.ic .f ul{margin:10px 0 0;padding:0 0 0 18px;display:grid;gap:8px;font-size:15px;line-height:1.5;color:var(--soft)}.ic .f li b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.brief,.insg{grid-template-columns:1fr}}
+</style>
+<section class="wrap intro">
+  <span class="meta">ICN · Innovation Central Canberra · Business analysis internship · Jun – Aug 2026</span>
+  <h1>How should ICN enter <span>New Zealand?</span><svg class="spin" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-daisy" width="100" height="100" class="shp"/></svg></h1>
+  <p class="lede">ICN connects suppliers with project opportunities across Australia and wanted to grow into New Zealand. I sized the market, defined who to target, benchmarked the competitors already there, and turned it into a value-first go-to-market strategy with a 24-month roadmap and measurable targets. Scroll through the story; the chart follows along.</p>
+  <div class="facts">
+    <div><span class="meta">Role</span><b>Business analysis intern</b></div>
+    <div><span class="meta">Methods</span><b>Market sizing, ICP segmentation, competitor benchmarking</b></div>
+    <div><span class="meta">Frameworks</span><b>B2B funnel, KPI targets, prioritisation, phased roadmap</b></div>
+    <div><span class="meta">Deliverable</span><b>33-page market entry strategy</b></div>
+  </div>
+  <div class="res">
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-flower" width="100" height="100" class="shp"/></svg><span class="meta">NZ enterprises sized</span><b>617k</b><span>economically significant, 2025</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-scallop" width="100" height="100" class="shp"/></svg><span class="meta">Employ under 20 people</span><b>97%</b><span>an SME-led market</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--warm)"><use href="#s-daisy" width="100" height="100" class="shp"/></svg><span class="meta">Competitors benchmarked</span><b>3</b><span>offer, pricing and funnel</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--ma)"><use href="#s-burst" width="100" height="100" class="shp"/></svg><span class="meta">Roadmap</span><b>24 mo</b><span>4 phases, 11 initiatives, each with KPIs</span></div>
+  </div>
+  <div class="brief">
+    <div><span class="meta">Background</span><h2 style="margin-top:10px">The client and the situation</h2>
+      <p><b>ICN</b> helps suppliers win work on Australian projects. Its Gateway platform holds <b>80,000+ businesses</b>, backed by industry specialists and supply-chain data.</p>
+      <p>ICN wanted to grow in <b>New Zealand</b>, a market that already has strong business chambers, associations and procurement platforms. The risk was arriving as just another membership or tender site.</p></div>
+    <div><span class="meta">The brief</span><h2 style="margin-top:10px">What ICN needed to know</h2>
+      <ol class="asks">
+        <li><div><b>Who should we target first?</b><span>Which NZ suppliers would get the most value from ICN, and what they need.</span></div></li>
+        <li><div><b>How do we stand out?</b><span>What competitors already offer and charge, and where ICN can be different.</span></div></li>
+        <li><div><b>How do we win suppliers, and in what order?</b><span>Acquisition channels, targets and a roadmap that limits market-entry risk.</span></div></li>
+      </ol></div>
+  </div>
+</section>
+
+<style>
+.scrolly{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);margin-top:clamp(72px,10vw,140px)}
+.step{min-height:82vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.28;transition:opacity .4s}
+.step.on{opacity:1}
+.step:first-child{min-height:60vh}
+.step h2{font-size:clamp(26px,2.8vw,36px)}
+.step p{font-size:17px;line-height:1.65;color:var(--soft)}.step p b{color:var(--ink);font-weight:600}
+.stage{position:sticky;top:84px;height:calc(100vh - 110px);max-height:640px;align-self:start;background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.stage .ct{font:500 20px "Plus Jakarta Sans",sans-serif;letter-spacing:-.015em}
+.stage .cv{flex:1;position:relative;min-height:0;transition:opacity .3s}
+.stage .cv.fade{opacity:0}
+.mchart{display:none;background:var(--card);border-radius:20px;padding:18px;min-height:300px;flex-direction:column;gap:8px}
+@media(max-width:900px){.scrolly{grid-template-columns:1fr}.stage{display:none}.step{min-height:0;opacity:1;padding:36px 0;border-top:1px solid var(--line)}.mchart{display:flex}.mchart .cv{position:relative;flex:1;min-height:250px}}
+/* chart parts */
+.ic .t{flex:none;min-height:200px}.ic .f{flex:1}@media(max-width:900px){.ic .t{min-height:0}}
+
+.ch{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ch text{font:500 13px "Plus Jakarta Sans",sans-serif;fill:var(--ink)}
+.ch .mono{font:400 11px "JetBrains Mono",monospace;fill:var(--soft)}
+.ch .big{font:600 30px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;fill:var(--ink)}
+.ch .ax{stroke:var(--line);stroke-width:1}
+.ch [data-tip]{outline:none}
+.an{animation-duration:.8s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both;animation-play-state:paused;transform-box:fill-box}
+.go .an{animation-play-state:running}
+.a-up{animation-name:aUp;transform-origin:50% 100%}@keyframes aUp{from{transform:scaleY(0)}}
+.a-x{animation-name:aX;transform-origin:0 50%}.a-xr{animation-name:aX;transform-origin:100% 50%}@keyframes aX{from{transform:scaleX(0)}}
+.a-pop{animation-name:aPop;transform-origin:50% 50%}@keyframes aPop{from{transform:scale(0);opacity:0}}
+.a-fade{animation-name:aFade}@keyframes aFade{from{opacity:0;transform:translateY(6px)}}
+.a-draw{animation-name:aDraw;animation-duration:1.4s;stroke-dasharray:1}@keyframes aDraw{from{stroke-dashoffset:1}}
+.a-ring{animation-name:aRing;animation-duration:1.2s}@keyframes aRing{from{stroke-dashoffset:var(--o)}}
+@media (prefers-reduced-motion:reduce){.an{animation:none!important}}
+.tm{position:absolute;inset:0}
+.tl{position:absolute;box-sizing:border-box;border:3px solid var(--card);border-radius:12px;background:color-mix(in srgb,var(--grey) 55%,var(--card));padding:8px 10px;overflow:hidden;display:flex;flex-direction:column;gap:2px;color:var(--soft)}
+.tl b{font:600 15px "Plus Jakarta Sans",sans-serif;color:var(--ink)}.tl span{font-size:11px;line-height:1.3;white-space:pre-line}
+.tl.hi{color:#2b1a14cc}.tl.hi b{font-size:clamp(20px,2.2vw,28px);color:inherit;letter-spacing:-.03em}.tl.hi span{font-size:12px;font-weight:600}
+.tl.hi[style*="color:#fff"] b{color:#fff}
+@media(max-width:900px){.tl{padding:5px 6px;border-width:2px;border-radius:8px}.tl:not(.hi) span{display:none}.tl b{font-size:12px}.tl.hi b{font-size:18px}.tl.hi span{font-size:10px;overflow-wrap:anywhere}}
+.lc7{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px}.lw{position:relative;flex:1;min-height:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{font:500 13px "Plus Jakarta Sans",sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tabs button b{font-weight:600;color:var(--blue)}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tabs button[aria-selected=true] b{color:var(--bu)}
+
+.hb{display:grid;gap:6px;margin-bottom:18px}.hb .l{display:flex;justify-content:space-between;gap:10px;font-size:14px}.hb .l b{font-family:"JetBrains Mono",monospace;font-weight:400;white-space:nowrap}
+.tk{height:26px;border-radius:8px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}.tk i{display:block;height:100%;border-radius:8px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.grp{font:500 13px "JetBrains Mono",monospace;color:var(--soft);margin:6px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+.cols{position:absolute;inset:0 0 26px 0;display:flex;align-items:flex-end;gap:clamp(10px,3vw,30px)}
+.cols .c{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
+.cols .c i{display:block;width:100%;max-width:90px;border-radius:12px 12px 4px 4px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.cols .c b{font:500 15px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.xl{position:absolute;left:0;right:0;bottom:0;display:flex;gap:clamp(10px,3vw,30px)}.xl span{flex:1;text-align:center}
+.stat3{display:grid;gap:22px;margin-top:6px}
+.stat3 .s{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:16px;align-items:center}
+.stat3 .s b{font:500 44px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--warm)}
+.dots{display:grid;grid-template-columns:7.5em repeat(14,minmax(0,1fr));gap:6px;align-items:center;font-size:13px}
+.dots .d{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 7%,transparent);transform:scale(.4);transition:transform .5s cubic-bezier(.3,1.6,.6,1),background .3s}
+.dots .d.f{transform:scale(1)}.dots .d.f:hover{transform:scale(1.3)}
+.dots .hd{font:400 10px "JetBrains Mono",monospace;color:var(--soft);text-align:center}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:16px}.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.tlp{display:grid;gap:14px}
+.tlp .p{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);opacity:0;transform:translateX(16px);transition:opacity .5s,transform .5s}
+.tlp .p.f{opacity:1;transform:none}
+.tlp .p b{display:block;font-weight:600;margin-bottom:2px}
+.chipr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chipr span{font:400 12px "JetBrains Mono",monospace;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tt{position:fixed;z-index:50;pointer-events:none;background:#18181b;color:#f2f2ee;font:500 13px/1.4 "Plus Jakarta Sans",sans-serif;padding:7px 11px;border-radius:10px;opacity:0;transition:opacity .15s;max-width:240px}.tt.on{opacity:1}
+</style>
+<section class="wrap scrolly" id="story">
+  <div class="steps" id="steps">
+    <div class="step" data-s="market"><span class="meta">01 — The market</span><h2>A big market made of small businesses</h2><p>New Zealand has about <b>617,000</b> economically significant enterprises, and <b>97%</b> employ fewer than 20 people. That is a large but fragmented supplier base, so the strategy had to be built for <b>SMEs</b>, not large enterprises.</p><p class="how">Desk research on official NZ business statistics, MBIE and procurement sources; translated each market fact into an implication for ICN.</p></div>
+    <div class="step" data-s="icp"><span class="meta">02 — Who to target</span><h2>Target suppliers by maturity, not size</h2><p>I defined four maturity segments. <b>Growth</b> suppliers are the best first target: established enough to benefit, still hungry to grow. <b>Expansion-ready</b> suppliers come second, as the pathway into Australia.</p><p class="how">Built the ideal customer profile from NZ business structure plus member profiles of comparable organisations in the competitor research.</p></div>
+    <div class="step" data-s="demand"><span class="meta">03 — What they need</span><h2>Suppliers want growth, not just tenders</h2><p>The evidence pointed to <b>business growth</b> as the core need. Procurement readiness, visibility, capability and market expansion are the <b>levers</b> that get suppliers there. NZ government procurement alone is worth about <b>NZ$51.5B</b> a year.</p><p class="how">Mapped each supplier need to supporting evidence (MBIE, GETS) and to an ICN capability.</p></div>
+    <div class="step" data-s="price"><span class="meta">04 — Competitors</span><h2>Three models, very different price points</h2><p>All three key competitors are <b>membership-led</b>. Auckland Business Chamber is affordable and tiered; EMA prices by payroll; Infrastructure NZ charges up to <b>NZ$12,400</b> for sector access and networking.</p><p class="how">Selected three competitors with the strongest overlap, then compared offers, pricing models and how they acquire and retain members.</p></div>
+    <div class="step" data-s="gap"><span class="meta">05 — Where ICN can win</span><h2>Differentiate, don’t replicate</h2><p>Competitors are strong in training, networking and advisory. Nobody combines <b>market intelligence, procurement capability and Australian market access</b>, which is exactly what ICN already has.</p><p class="how">Capability gap matrix built from the competitor research, then turned into a positioning statement and five value pillars.</p></div>
+    <div class="step" data-s="funnel"><span class="meta">06 — Acquisition</span><h2>Lead with value: monthly growth workshops</h2><p>Competitors win members through relationships, not ads. I recommended <b>monthly workshops</b> as the first step of the funnel, with clear targets for the first six workshops.</p><p class="how">Set conversion targets from benchmarks (e.g. 60% webinar registration-to-attendance in 2025), to be refined after the first three workshops.</p></div>
+    <div class="step" data-s="health"><span class="meta">07 — Qualification</span><h2>A free Health Check that sorts and routes leads</h2><p>A 15–20 minute <b>Business Health Check</b> scores suppliers on six dimensions, places them in a maturity segment, and turns their 2–3 weakest areas into a personalised plan and the right ICN service.</p><p class="how">Designed the scoring dimensions, workflow, routing rules and CRM follow-up. Example output shown.</p></div>
+    <div class="step" data-s="roadmap"><span class="meta">08 — Roadmap</span><h2>Validate first, invest second, scale what works</h2><p>I prioritised initiatives on impact, feasibility, cost, dependency and scalability. Quick, low-cost wins come first; academies and awards wait until demand is proven, with reviews at <b>months 3, 6, 12, 18 and 24</b>.</p><p class="how">Five-factor prioritisation, then a 4-phase, 24-month roadmap with an owner and KPI for every initiative.</p></div>
+  </div>
+  <div class="stage" aria-live="polite"><span class="meta" id="sk"></span><span class="ct" id="stt"></span><div class="cv" id="cv"></div><span class="meta" id="scap"></span></div>
+</section>
+
+<style>
+.refl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(80px,10vw,140px);padding-top:24px;border-top:1px solid var(--ink)}
+.refl ol{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:r}
+.refl li{counter-increment:r;display:grid;grid-template-columns:2.2em 1fr;font-size:16px;color:var(--soft)}
+.refl li::before{content:"0" counter(r);font:400 12px "JetBrains Mono",monospace;color:var(--warm);padding-top:4px}
+.refl li b{display:block;color:var(--ink);font-weight:600}
+.skills{display:flex;gap:6px;flex-wrap:wrap;margin-top:40px}.skills span{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--pe);color:var(--dk)}.skills span:nth-child(3n+2){background:var(--sk)}.skills span:nth-child(3n){background:var(--bu)}
+.nextp{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:clamp(80px,10vw,140px) auto 40px;padding-top:24px;border-top:1px solid var(--line)}
+.nextp a{font:600 clamp(32px,5vw,64px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;text-decoration:none}.nextp a:hover{color:var(--warm)}
+@media(max-width:800px){.refl{grid-template-columns:1fr}}
+</style>
+<section class="wrap">
+  <div class="ins">
+    <span class="meta">Insight → recommendation</span><h2 style="margin-top:10px">Three key insights, and what ICN should do</h2>
+    <div class="insg">
+      <div class="ic"><div class="t"><span class="meta">Insight 01 · Positioning</span><h3>Suppliers buy growth, not tenders</h3><p>NZ already has procurement platforms and associations. Leading with tenders would make ICN one more option.</p></div>
+        <div class="f"><span class="meta">Recommendation</span><ul><li>Position ICN as a <b>supplier business growth partner</b>.</li><li>Five pillars: <b>Grow, Connect, Be Visible, Be Informed, Expand</b>.</li></ul></div></div>
+      <div class="ic"><div class="t"><span class="meta">Insight 02 · Targeting</span><h3>Not every SME is ready</h3><p>In a market where <b>97%</b> of firms are small, value depends on maturity, not headcount.</p></div>
+        <div class="f"><span class="meta">Recommendation</span><ul><li>Prioritise <b>Growth</b> and <b>Expansion-ready</b> suppliers.</li><li>Use the free <b>Health Check</b> to classify and route every lead.</li></ul></div></div>
+      <div class="ic"><div class="t"><span class="meta">Insight 03 · Go-to-market</span><h3>Trust comes before conversion</h3><p>Competitors win through events, education and networks, then retain with ongoing member value.</p></div>
+        <div class="f"><span class="meta">Recommendation</span><ul><li>Start with <b>workshops, Health Check, an NZ website and partner referrals</b>.</li><li>Phase 1 targets: <b>500+</b> suppliers listed, <b>200+</b> leads, <b>100+</b> Health Checks, <b>5</b> partners.</li></ul></div></div>
+    </div>
+  </div>
+</section>
+<section class="wrap">
+  <div class="refl">
+    <div><span class="meta">Reflection</span><h2 style="margin-top:10px">What I’m proud of</h2>
+      <ol><li><span><b>Reframing the value proposition.</b>Moving from “procurement platform” to “growth partner” changed every recommendation after it.</span></li>
+      <li><span><b>Every idea has a number.</b>Each initiative has a target, an owner and a review point, so the plan can be tested, not just admired.</span></li>
+      <li><span><b>Evidence over opinion.</b>Targets lean on NZ government data and industry benchmarks, and are labelled as Phase 1 assumptions.</span></li>
+      <li><span><b>Sequencing for risk.</b>The roadmap spends little until demand is proven.</span></li></ol></div>
+    <div><span class="meta">Next time</span><h2 style="margin-top:10px">What I’d add</h2>
+      <ol><li><span><b>Supplier interviews.</b>Test the maturity segments and needs with NZ SMEs directly.</span></li>
+      <li><span><b>Pricing for ICN NZ.</b>Model a tiered offer against the competitor price map.</span></li>
+      <li><span><b>A financial case.</b>Cost per lead and payback for each Phase 1 channel.</span></li>
+      <li><span><b>A working Health Check.</b>Prototype the scoring and dashboard.</span></li></ol></div>
+  </div>
+  <div class="skills"><span>Market sizing</span><span>Ideal customer profile</span><span>Competitor benchmarking</span><span>Pricing analysis</span><span>Value proposition design</span><span>B2B funnel design</span><span>KPI setting</span><span>Prioritisation</span><span>Go-to-market roadmap</span><span>Risk planning</span></div>
+  <div class="nextp"><div><span class="meta">Back to</span><br><a href="index.html#work">All work →</a></div><span class="meta">Business analysis internship with ICN through Innovation Central Canberra, 2026. Figures from the final report; competitor capability ratings are my reading of the research; Health Check scores are an illustrative example.</span></div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hb=(l,v,w,col,tip)=>`<div class="hb" data-tip="${esc(tip||l+': '+v)}"><div class="l"><span>${esc(l)}</span><b>${esc(v)}</b></div><div class="tk"><i data-w="${w}" style="background:${col}"></i></div></div>`;
+const days=Array.from({length:14},(_,i)=>i+1);
+const info={Playlist:'Hi-Fi mood and themed playlists',Podcast:'Free podcasts: starter pack and exclusive shows',Audio:'One-tap reminder to switch on lossless audio',Survey:'Member satisfaction survey',Points:'Complete your profile for 2 KK Points',Plans:'Paid plans and benefits',Welcome:'Welcome: genre picks, podcasts, profile reminder','Hi-Fi':'Hi-Fi class: what Hi-Fi is and how to turn it on'};
+const cal=[['Push','var(--ink)',{1:'Playlist',3:'Podcast',5:'Audio',7:'Survey',8:'Playlist',10:'Playlist',12:'Podcast'}],['Leading page','var(--warm)',{2:'Playlist',4:'Podcast',6:'Points',11:'Playlist',14:'Plans'}],['eDM','var(--blue)',{1:'Welcome · 28% opened',5:'Hi-Fi · 26% opened',7:'Survey · 27% opened',9:'Podcast · 23% opened',13:'Points · 12% opened'}]];
+const fmt=n=>n.toLocaleString('en-AU');
+const S=(w,h,body,lbl)=>`<svg class="ch" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(lbl)}">${body}</svg>`;
+const charts={
+ market:{k:'01 · NZ business structure · Waffle',t:'Who New Zealand’s businesses are',cap:'Economically significant enterprises, 2025. Each square = 1% of enterprises.',
+  html:()=>{let b='';for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10;b+=`<rect x="${20+c*26}" y="${30+r*26}" width="22" height="22" rx="5" fill="${i<97?'var(--blue)':'var(--warm)'}" class="an a-pop" style="animation-delay:${i*.008}s"/>`}
+   b+=`<g data-tip="About 97% of enterprises employ fewer than 20 people" tabindex="0"><text class="big" x="310" y="92" style="font-size:56px;fill:var(--blue)">97%</text><text x="312" y="120">employ fewer than</text><text x="312" y="139">20 people</text></g>`;
+   b+=`<g transform="translate(312,180)"><rect width="14" height="14" rx="3" fill="var(--blue)"/><text x="22" y="12">Under 20 staff</text><rect y="26" width="14" height="14" rx="3" fill="var(--warm)"/><text x="22" y="38">20 or more</text></g>`;
+   b+=`<g class="an a-pop" style="animation-delay:1s"><rect x="310" y="236" width="220" height="56" rx="14" fill="var(--bu)"/><text x="324" y="270" style="font:600 24px 'Plus Jakarta Sans',sans-serif;fill:#2b1a14">≈617,000</text><text x="452" y="262" style="font-size:11px;fill:#2b1a14">enterprises</text><text x="452" y="277" style="font-size:11px;fill:#2b1a14">in 2025</text></g>`;
+   return S(560,320,b,'Waffle: 97% of 617,000 NZ enterprises employ fewer than 20 people')}},
+ icp:{k:'02 · Target supplier segments · Ladder',t:'Four maturity segments, two priorities',cap:'Segments from NZ business structure and comparable organisations’ member profiles.',
+  html:()=>{const d=[['Early stage','Education, capability','Low','var(--grey)',''],['Developing','Health Check, workshops','Medium','var(--grey)',''],['Growth','Intelligence, connections','High','var(--blue)','Primary target'],['Expansion ready','Australian, market access','High','var(--li)','Secondary']];let b='';const y0=300;
+   d.forEach(([n,o,p,c,tag],i)=>{const x=20+i*134,h=72+i*52,y=y0-h;b+=`<g data-tip="${esc(n+': '+o+' · priority '+p)}" tabindex="0"><rect x="${x}" y="${y}" width="118" height="${h}" rx="10" fill="${c}" fill-opacity="${i<2?.55:1}" class="an a-up" style="animation-delay:${i*.15}s"/>`;
+    b+=`<text x="${x+12}" y="${y+26}" style="font-weight:600;fill:${i==2?'#fff':'var(--ink)'}">${n}</text><text x="${x+12}" y="${y+44}" style="font-size:11px;fill:${i==2?'#ffffffcc':'var(--soft)'}">${o.split(', ')[0]}</text>${o.includes(', ')?`<text x="${x+12}" y="${y+58}" style="font-size:11px;fill:${i==2?'#ffffffcc':'var(--soft)'}">${o.split(', ')[1]}</text>`:''}`;
+    b+=`<text class="mono" x="${x+59}" y="${y0+20}" text-anchor="middle" style="${p=='High'?'fill:var(--warm);font-weight:600':''}">${p} priority</text></g>`;
+    if(tag)b+=`<g class="an a-pop" style="animation-delay:${.8+i*.15}s"><rect x="${x}" y="${y-36}" width="118" height="26" rx="13" fill="${i==2?'var(--warm)':'var(--ink)'}"/><text x="${x+59}" y="${y-18}" text-anchor="middle" style="font-weight:600;font-size:12px;fill:#fff">${tag}</text></g>`});
+   b+=`<text class="mono" x="20" y="${y0+44}">More mature →</text>`;
+   return S(560,350,b,'Ladder: Early stage and Developing are low and medium priority; Growth is the primary target; Expansion ready is secondary')}},
+ demand:{k:'03 · Supplier needs · Hub and spoke',t:'Growth at the centre, four levers around it',cap:'Needs and evidence from MBIE, NZ government procurement and GETS data.',
+  html:()=>{const cx=280,cy=180;const n=[['Visibility & connections','profiles, buyers, networks',110,70],['Procurement readiness','NZ$51.5B a year · 7,232 bidders',450,70],['Business capability','workshops, mentoring',110,300],['Market expansion','longer-term: Australia',450,300]];let b='';
+   n.forEach(([t,s,x,y],i)=>{b+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 5" class="an a-fade" style="animation-delay:${.3+i*.1}s"/>`});
+   b+=`<circle cx="${cx}" cy="${cy}" r="70" fill="var(--blue)" class="an a-pop"/><text x="${cx}" y="${cy-4}" text-anchor="middle" style="font-weight:600;font-size:17px;fill:#fff">Business</text><text x="${cx}" y="${cy+16}" text-anchor="middle" style="font-weight:600;font-size:17px;fill:#fff">growth</text><text x="${cx}" y="${cy+36}" text-anchor="middle" style="font-size:11px;fill:#ffffffcc">core value</text>`;
+   n.forEach(([t,s,x,y],i)=>{b+=`<g class="an a-pop" style="animation-delay:${.5+i*.12}s" data-tip="${esc(t+': '+s)}" tabindex="0"><rect x="${x-98}" y="${y-30}" width="196" height="60" rx="14" fill="${i==1?'var(--bu)':'var(--bg)'}" stroke="var(--line)"/><text x="${x}" y="${y-5}" text-anchor="middle" style="font-weight:600;font-size:13px">${t}</text><text x="${x}" y="${y+14}" text-anchor="middle" style="font-size:11px;fill:var(--soft)">${s}</text></g>`});
+   return S(560,370,b,'Hub and spoke: business growth supported by visibility, procurement readiness, capability and market expansion')}},
+ price:{k:'04 · Competitor pricing · Range chart',t:'Annual membership price range, NZ$',cap:'Published membership pricing. Each bar spans the cheapest to the most expensive option.',
+  html:()=>{const x0=40,x1=520,X=v=>x0+v/13000*(x1-x0);const d=[['Auckland Business Chamber',180,720,'4 tiers','var(--li)'],['EMA',2413,4590,'by payroll: 20 → 100 staff','var(--blue)'],['Infrastructure NZ',4500,12400,'by size: ≤19 → 50+ staff','var(--warm)']];
+   let b=[0,4000,8000,12000].map(v=>`<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="40" y2="300"/><text class="mono" x="${X(v)}" y="320" text-anchor="middle">${v?'$'+v/1000+'k':'$0'}</text>`).join('');
+   d.forEach(([n,lo,hi,note,c],i)=>{const y=80+i*84;b+=`<g data-tip="${esc(n+': NZ$'+fmt(lo)+' – NZ$'+fmt(hi)+' a year ('+note+')')}" tabindex="0"><text x="${x0}" y="${y-24}" style="font-weight:600">${n}</text><text class="mono" x="${x0}" y="${y-8}">${note}</text>`;
+    b+=`<line x1="${X(lo)}" x2="${X(hi)}" y1="${y+14}" y2="${y+14}" stroke="${c}" stroke-width="12" stroke-linecap="round" class="an a-x" style="animation-delay:${i*.2}s"/><circle cx="${X(lo)}" cy="${y+14}" r="7" fill="var(--card)" stroke="${c}" stroke-width="3"/><circle cx="${X(hi)}" cy="${y+14}" r="7" fill="var(--card)" stroke="${c}" stroke-width="3"/>`;
+    b+=`<text x="${X(hi)+(i==2?-12:14)}" y="${y+(i==2?-8:19)}" text-anchor="${i==2?'end':'start'}" class="an a-fade" style="font-weight:600;animation-delay:${.6+i*.2}s">$${fmt(lo)} – $${fmt(hi)}</text></g>`});
+   return S(560,340,b,'Range chart: Auckland Business Chamber NZ$180–720, EMA NZ$2,413–4,590, Infrastructure NZ NZ$4,500–12,400')}},
+ gap:{k:'05 · Capability gaps · Heatmap',t:'Who offers what',cap:'My reading of the competitor research. Full = core strength, half = partial, empty = not a focus.',
+  html:()=>{const cols=['Training & advisory','Networking & events','Supplier visibility','Market intelligence','Procurement capability','Australian access'];const rows=[['EMA',[2,2,0,0,0,0]],['Auckland Chamber',[2,2,1,0,0,0]],['Infrastructure NZ',[0,2,2,1,0,0]],['ICN',[1,2,2,2,2,2]]];
+   const x0=128,cw=70,y0=110,rh=52;const CL=[['Training','advisory'],['Network','events'],['Supplier','profiles'],['Market','intel'],['Procure-','ment'],['Australia','access']];let b='';
+   cols.forEach((c,j)=>{const x=x0+j*cw+cw/2;const w=CL[j];b+=`<text class="mono" x="${x}" y="${y0-38}" text-anchor="middle">${w[0]}</text><text class="mono" x="${x}" y="${y0-24}" text-anchor="middle">${w[1]}</text>`;if(j>=3)b+=`<rect x="${x0+j*cw+2}" y="${y0-12}" width="${cw-4}" height="${rows.length*rh+16}" rx="10" fill="var(--bu)" fill-opacity=".45"/>`});
+   b+=`<text x="${x0+4.5*cw}" y="${y0-58}" text-anchor="middle" style="font-weight:600;font-size:12px;fill:var(--warm)">ICN’s gap to fill</text>`;
+   rows.forEach(([n,v],i)=>{const y=y0+i*rh+20,me=n=='ICN';b+=`<text x="0" y="${y+5}" style="font-weight:${me?700:500};${me?'fill:var(--blue)':''}">${n}</text>`;
+    v.forEach((s,j)=>{const x=x0+j*cw+cw/2,c=me?'var(--blue)':'var(--soft)';b+=`<g class="an a-pop" style="animation-delay:${i*.12+j*.04}s" data-tip="${esc(n+' · '+cols[j]+': '+['not a focus','partial','core strength'][s])}" tabindex="0"><circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${c}" stroke-width="2"/>${s==2?`<circle cx="${x}" cy="${y}" r="13" fill="${c}"/>`:s==1?`<path d="M${x} ${y-13} A13 13 0 0 0 ${x} ${y+13} Z" fill="${c}"/>`:''}</g>`})});
+   b+=`<line x1="0" x2="${x0+6*cw}" y1="${y0+3*rh-6}" y2="${y0+3*rh-6}" stroke="var(--ink)" stroke-dasharray="3 4"/>`;
+   return S(560,340,b,'Heatmap: competitors are strong in training and networking; only ICN covers market intelligence, procurement capability and Australian access')}},
+ funnel:{k:'06 · Workshop funnel · Funnel chart',t:'Six workshops, first six months: targets',cap:'Phase 1 targets, to be refined after the first three workshops with real NZ data.',
+  html:()=>{const d=[['Registrations','180+',180],['Attendees','90–110',100],['Qualified leads','20–30',25],['Health Checks','15–20',18]];const cx=300,W=380;let b='';
+   d.forEach(([n,v,val],i)=>{const w=Math.max(120,W*val/180),y=30+i*72,nw=i<3?Math.max(120,W*d[i+1][2]/180):w*.9;
+    b+=`<g data-tip="${esc(n+': '+v)}" tabindex="0"><path d="M${cx-w/2} ${y} L${cx+w/2} ${y} L${cx+nw/2} ${y+60} L${cx-nw/2} ${y+60} Z" fill="var(--blue)" fill-opacity="${1-i*.18}" class="an a-up" style="animation-delay:${i*.15}s"/>`;
+    b+=`<text x="${cx}" y="${y+37}" text-anchor="middle" style="font:600 20px 'Plus Jakarta Sans',sans-serif;fill:#fff">${v}</text><text x="${cx-w/2-12}" y="${y+35}" text-anchor="end">${n}</text></g>`});
+   b+=`<g class="an a-pop" style="animation-delay:1s"><rect x="${cx+120}" y="110" width="140" height="62" rx="14" fill="var(--bu)"/><text x="${cx+132}" y="136" style="font-size:11px;fill:#2b1a14">attendance target</text><text x="${cx+132}" y="160" style="font:600 20px 'Plus Jakarta Sans',sans-serif;fill:#2b1a14">50–60%</text></g>`;
+   b+=`<text class="mono" x="${cx}" y="330" text-anchor="middle">Workshop → registration → Health Check → plan → ICN service</text>`;
+   return S(560,345,b,'Funnel: 180+ registrations, 90–110 attendees, 20–30 qualified leads, 15–20 Health Checks')}},
+ health:{k:'07 · Business Health Check · Radar',t:'Example supplier score across six dimensions',cap:'Illustrative output from the Health Check design. The weakest areas become the supplier’s growth plan.',
+  html:()=>{const ax=[['Growth',72],['Visibility',48],['Capability',65],['Procurement',42],['Connections',55],['Expansion',30]];const cx=175,cy=180,R=95;const P=(i,v)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+R*v/100*Math.cos(a),cy+R*v/100*Math.sin(a)]};let b='';
+   [25,50,75,100].forEach(l=>b+=`<polygon points="${ax.map((_,i)=>P(i,l).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`);
+   ax.forEach(([n],i)=>{const [x,y]=P(i,100),[lx,ly]=P(i,120);b+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/><text class="mono" x="${lx}" y="${ly+4}" text-anchor="${Math.abs(lx-cx)<5?'middle':lx>cx?'start':'end'}">${n}</text>`});
+   b+=`<polygon points="${ax.map(([,v],i)=>P(i,v).join(',')).join(' ')}" fill="var(--blue)" fill-opacity=".3" stroke="var(--blue)" stroke-width="2.5" class="an a-pop"/>`;
+   ax.forEach(([n,v],i)=>{const [x,y]=P(i,v),low=v<50;b+=`<circle cx="${x}" cy="${y}" r="${low?7:5}" fill="${low?'var(--warm)':'var(--blue)'}" class="an a-pop" style="animation-delay:${.5+i*.06}s" data-tip="${esc(n+': '+v+'%')}" tabindex="0"/>`});
+   const g=[['Expansion 30%','Australian market intelligence'],['Procurement 42%','Procurement training, mentoring'],['Visibility 48%','Workshop, profile optimisation']];
+   b+=`<text class="mono" x="352" y="70" style="fill:var(--warm)">TOP GAPS → GROWTH PLAN</text>`;
+   g.forEach(([a,r],i)=>{const y=100+i*70;b+=`<g class="an a-fade" style="animation-delay:${.9+i*.12}s"><rect x="352" y="${y-18}" width="200" height="56" rx="12" fill="var(--bg)" stroke="var(--line)"/><text x="366" y="${y+2}" style="font-weight:600;fill:var(--warm)">${a}</text><text x="366" y="${y+22}" style="font-size:12px">→ ${r}</text></g>`});
+   b+=`<text class="mono" x="352" y="320">Then: consultation → service → CRM</text>`;
+   return S(560,345,b,'Radar: example Health Check scores; weakest are Expansion 30%, Procurement 42%, Visibility 48%')}},
+ roadmap:{k:'08 · 24-month roadmap · Gantt',t:'What launches when',cap:'Bars show when each initiative runs. Diamonds mark performance reviews.',
+  html:()=>{const x0=170,x1=548,X=m=>x0+m/24*(x1-x0);const P=[['Foundation',0,6],['Activation',6,12],['Growth',12,18],['Scale',18,24]];
+   const R=[['NZ website',0,2,0],['Supplier database & CRM',0,2,0],['Growth workshops',2,24,0],['Health Check',2,24,0],['Partner referrals',0,24,0],['Content & reports',3,24,0],['Mentoring program',6,24,1],['Industry bootcamp',6,24,1],['Research partnership',6,24,1],['Growth Academy',12,24,2],['Cross-industry pilot',12,18,2],['Australia–NZ connections',18,24,3],['Supplier awards',18,24,3]];
+   const col=['var(--blue)','var(--sk)','var(--li)','var(--warm)'];let b='';
+   P.forEach(([n,a,z],i)=>{b+=`<rect x="${X(a)}" y="26" width="${X(z)-X(a)-2}" height="${R.length*24+14}" fill="${col[i]}" fill-opacity=".1"/><text x="${(X(a)+X(z))/2}" y="18" text-anchor="middle" style="font-weight:600;font-size:12px">${n}</text>`});
+   R.forEach(([n,a,z,p],i)=>{const y=34+i*24;b+=`<text x="${x0-10}" y="${y+12}" text-anchor="end" style="font-size:12px">${n}</text><rect x="${X(a)}" y="${y+2}" width="${X(z)-X(a)}" height="14" rx="7" fill="${col[p]}" class="an a-x" style="animation-delay:${i*.05}s" data-tip="${esc(n+': month '+a+'–'+z)}" tabindex="0"/>`});
+   const yb=34+R.length*24+10;[3,6,12,18,24].forEach(m=>b+=`<path d="M${X(m)} ${yb-6} l6 6 -6 6 -6 -6z" fill="var(--ink)"/><text class="mono" x="${X(m)}" y="${yb+24}" text-anchor="middle">M${m}</text>`);
+   return S(560,400,b,'Gantt chart of the 24-month roadmap across four phases')}}
+};
+const grow=root=>{const go=()=>{root.classList.add('go');root.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');root.querySelectorAll('[data-h]').forEach(i=>i.style.height=i.dataset.h+'%');root.querySelectorAll('.d[data-col]').forEach((d,j)=>setTimeout(()=>{d.style.background=d.dataset.col;d.classList.add('f')},reduce?0:j*45));root.querySelectorAll('.tlp .p').forEach((p,j)=>setTimeout(()=>p.classList.add('f'),reduce?0:j*160))};reduce?go():requestAnimationFrame(()=>requestAnimationFrame(go))};
+/* desktop stage */
+const cv=document.getElementById('cv'),sk=document.getElementById('sk'),stt=document.getElementById('stt'),scap=document.getElementById('scap');
+let curS=null;
+const show=s=>{if(s===curS)return;curS=s;const c=charts[s];cv.classList.add('fade');setTimeout(()=>{sk.textContent=c.k;stt.textContent=c.t;scap.textContent=c.cap;cv.innerHTML=c.html();cv.classList.remove('fade');grow(cv)},reduce?0:220)};
+const steps=[...document.querySelectorAll('.step')];
+/* mobile inline charts */
+steps.forEach(st=>{const c=charts[st.dataset.s];const m=document.createElement('div');m.className='mchart';m.innerHTML=`<span class="meta">${esc(c.k)}</span><span style="font:500 18px 'Plus Jakarta Sans',sans-serif">${esc(c.t)}</span><div class="cv">${c.html()}</div><span class="meta">${esc(c.cap)}</span>`;st.appendChild(m)});
+const mq=matchMedia('(max-width:900px)');
+if('IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const st=en.target;if(mq.matches){const m=st.querySelector('.mchart');if(!m.dataset.g){m.dataset.g=1;grow(m)}}else{steps.forEach(x=>x.classList.toggle('on',x===st));show(st.dataset.s)}}),{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(s=>io.observe(s));
+}else{steps.forEach(s=>s.classList.add('on'));document.querySelectorAll('.mchart').forEach(grow)}
+show('market');steps[0].classList.add('on');
+/* reading progress */
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+/* tooltip */
+const tt=document.createElement('div');tt.className='tt';document.body.appendChild(tt);
+const place=(x,y)=>{const r=tt.getBoundingClientRect();let l=x+14,t=y+16;if(l+r.width>innerWidth-8)l=x-r.width-14;if(t+r.height>innerHeight-8)t=y-r.height-12;tt.style.left=l+'px';tt.style.top=t+'px'};
+document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&el.dataset.tip){tt.textContent=el.dataset.tip;tt.classList.add('on');place(e.clientX,e.clientY)}});
+document.addEventListener('pointermove',e=>{if(tt.classList.contains('on'))place(e.clientX,e.clientY)});
+document.addEventListener('pointerout',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&!el.contains(e.relatedTarget))tt.classList.remove('on')});
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();tt.textContent=el.dataset.tip;tt.classList.add('on');place(r.left,r.bottom)}});
+document.addEventListener('focusout',()=>tt.classList.remove('on'));
+}
+</script>
+<style>
+@media (hover:hover) and (pointer:fine){
+html,body{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M4 3 L4 23 L9.4 18.2 L12.9 26 L16.6 24.4 L13.2 16.8 L20.6 16.8 Z' fill='%23f5522b' stroke='%232b1a14' stroke-width='1.6' stroke-linejoin='round'/><circle cx='8' cy='13' r='1.8' fill='%23fbf3a6'/></svg>") 4 3,auto}
+a,button,summary,label,select,[role=tab],[data-tip],.wr>a,.wr>button,.lc,.bx{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M4 3 L4 23 L9.4 18.2 L12.9 26 L16.6 24.4 L13.2 16.8 L20.6 16.8 Z' fill='%235050c8' stroke='%232b1a14' stroke-width='1.6' stroke-linejoin='round'/><path d='M22 2.5 C22.4 5 23 5.6 25.5 6 C23 6.4 22.4 7 22 9.5 C21.6 7 21 6.4 18.5 6 C21 5.6 21.6 5 22 2.5Z' fill='%23f5522b' stroke='%232b1a14' stroke-width='0.9' stroke-linejoin='round'/><circle cx='8' cy='13' r='1.8' fill='%23fbf3a6'/></svg>") 4 3,pointer!important}
+input,textarea{cursor:text!important}
+}
+.burst{position:fixed;z-index:60;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;animation:bst .65s cubic-bezier(.2,.8,.2,1) forwards}
+.burst.s{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}.burst.c{border-radius:50%;width:8px;height:8px}
+@keyframes bst{from{transform:translate(0,0) scale(.4) rotate(0)}60%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.2) rotate(180deg);opacity:0}}
+</style>
+<script>
+{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(!rm&&fine){const cols=['#f5522b','#5050c8','#d9a7e6','#fbf3a6','#c6e05a','#f784b0'];
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;for(let i=0;i<7;i++){const b=document.createElement('span');const a=Math.PI*2*i/7+Math.random()*.5,d=26+Math.random()*22;b.className='burst '+(i%2?'s':'c');b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';b.style.background=cols[(i+Math.floor(Math.random()*6))%6];b.style.setProperty('--x',Math.cos(a)*d+'px');b.style.setProperty('--y',Math.sin(a)*d+'px');document.body.appendChild(b);setTimeout(()=>b.remove(),700)}});}
+}
+</script>
+</body>
+</html>
