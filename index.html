@@ -141,7 +141,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media (hover:none){.pv{display:none}}
 </style>
 <section class="sec wrap" id="work">
-  <div class="sh up"><div><span class="meta">01 — Selected work</span><h2 style="margin-top:10px">Work that moved the numbers</h2></div><p>Rows with an arrow open a full data story; the others expand in place.</p></div>
+  <div class="sh up"><div><span class="meta">01 — Work</span><h2 style="margin-top:10px">Selected projects</h2></div><p>Real business problems, how I analysed them, and what changed. Click <b>→</b> for the full case study, or <b>+</b> for a quick summary.</p></div>
   <ul class="wl" id="wl"></ul>
 </section>
 
@@ -270,15 +270,15 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* work list */
 const work=[
- {t:'Turning visitors into listeners',co:'KKBOX',k:'CRM · Growth · Product',y:'2021–22',v:'+148%',col:'#a9c8f5',sh:'flower',sc:'#5050c8',bars:[30,52,66,100],url:'kkbox.html',pk:'Visitor music MAU, Q1 → Q2',vl:'Visitor music MAU ↑'},
  {t:'Who buys chips, and did the new layout work?',co:'Quantium (Forage)',k:'Retail analytics · Python',y:'2026',v:'+26%',col:'#d9a7e6',sh:'star',sc:'#5050c8',bars:[60,80,100],url:'quantium.html',pk:'Trial store sales uplift',vl:'Trial store sales ↑'},
- {t:'Automating a consulting studio',co:'Induo Studio',k:'Founder · Automation',y:'2023–25',v:'−45%',col:'#fcc6a3',sh:'burst',sc:'#f5522b',bars:[100,82,66,55],pk:'Manual admin effort',vl:'Manual admin time ↓',
-  p:'A growing studio serving 700+ clients ran on manual admin and scattered customer data.',a:'Analysed CRM and operational data to find workflow bottlenecks, then built n8n and Make automations and a KPI dashboard framework for engagement, conversion and operations.'},
- {t:'Reading Brisbane’s Airbnb market with R',co:'University of Canberra',k:'Business analysis · R',y:'2026',v:'31%',col:'#fbf3a6',sh:'daisy',sc:'#9aab0f',bars:[40,72,55,88,63],url:'airbnb.html',pk:'Listings in 3 inner suburbs',vl:'Listings in 3 inner suburbs'},
+ {t:'Making Cisco Vidcast, Canvas and Echo360 work together',co:'Cisco · Innovation Central Canberra',k:'Systems analysis · EdTech',y:'2026',v:'3 × 5',col:'#a9c8f5',sh:'scallop',sc:'#5050c8',bars:[60,60,85,85],pk:'Platforms × evaluation criteria',vl:'Platforms × evaluation criteria',
+  p:'Could Cisco Vidcast fit into a teaching stack already built on Canvas and Echo360, and where would the three platforms overlap, connect or clash?',a:'Built system inventories, interoperability matrices and workflow models, then evaluated the three platforms on five criteria: functionality, accessibility, security, analytics and integration.'},
  {t:'Finding growth signals in membership data',co:'ICN · Innovation Central Canberra',k:'Business analysis · Market research',y:'2026',v:'BA',col:'#d9a7e6',sh:'clover',sc:'#5e0a0a',bars:[45,60,72,90],pk:'Membership, market and competitor analysis',vl:'Membership, market & competitor analysis',
   p:'ICN needed evidence on how members use its platform, where engagement was growing or slipping, and how it compared with its market and competitors.',a:'Analysed membership data for behaviour patterns, engagement trends and opportunities; ran quantitative and qualitative market, industry and competitor analysis; turned the findings into reports, visualisations and stakeholder presentations.'},
- {t:'Making Cisco Vidcast, Canvas and Echo360 work together',co:'Cisco · Innovation Central Canberra',k:'Systems analysis · EdTech',y:'2026',v:'3 × 5',col:'#a9c8f5',sh:'scallop',sc:'#5050c8',bars:[60,60,85,85],pk:'Platforms × evaluation criteria',vl:'Platforms × evaluation criteria',
-  p:'Could Cisco Vidcast fit into a teaching stack already built on Canvas and Echo360, and where would the three platforms overlap, connect or clash?',a:'Built system inventories, interoperability matrices and workflow models, then evaluated the three platforms on five criteria: functionality, accessibility, security, analytics and integration.'}];
+ {t:'Turning visitors into listeners',co:'KKBOX',k:'CRM · Growth · Product',y:'2021–22',v:'+148%',col:'#a9c8f5',sh:'flower',sc:'#5050c8',bars:[30,52,66,100],url:'kkbox.html',pk:'Visitor music MAU, Q1 → Q2',vl:'Visitor music MAU ↑'},
+ {t:'Automating a consulting studio',co:'Induo Studio',k:'Founder · Automation',y:'2023–25',v:'−45%',col:'#fcc6a3',sh:'burst',sc:'#f5522b',bars:[100,82,66,55],pk:'Manual admin effort',vl:'Manual admin time ↓',
+  p:'A growing studio serving 700+ clients ran on manual admin and scattered customer data.',a:'Analysed CRM and operational data to find workflow bottlenecks, then built n8n and Make automations and a KPI dashboard framework for engagement, conversion and operations.'},
+ {t:'Reading Brisbane’s Airbnb market with R',co:'University of Canberra',k:'Business analysis · R',y:'2026',v:'31%',col:'#fbf3a6',sh:'daisy',sc:'#9aab0f',bars:[40,72,55,88,63],url:'airbnb.html',pk:'Listings in 3 inner suburbs',vl:'Listings in 3 inner suburbs'}];
 const wl=document.getElementById('wl');
 wl.innerHTML=work.map((w,i)=>{
   const head=`<span class="meta">0${i+1}</span><span class="tc"><span class="t">${esc(w.t)}</span><span class="co">${esc(w.co)}</span></span><span class="k">${esc(w.k)}</span><span class="v">${esc(w.v)}<small>${esc(w.vl)}</small></span><span class="meta y">${esc(w.y)}</span><span class="ar" aria-hidden="true">${w.url?'→':'+'}</span>`;
