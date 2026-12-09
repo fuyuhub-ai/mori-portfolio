@@ -61,6 +61,24 @@ p{margin:0}a{color:inherit}
 .res div:nth-child(1){background:var(--blue);color:#fff}.res div:nth-child(2){background:var(--warm);color:var(--cr)}.res div:nth-child(2) .meta,.res div:nth-child(2) span:last-child{color:#ffe3d6}.res div:nth-child(3){background:var(--bu);color:var(--dk)}.res div:nth-child(4){background:var(--li);color:var(--dk)}.res div:nth-child(3) span:last-child,.res div:nth-child(4) span:last-child,.res div:nth-child(3) .meta,.res div:nth-child(4) .meta{color:#2b1a14b0}.res div:first-child .meta{color:#ffffffb0}
 .res span:last-child{font-size:14px;color:var(--soft)}.res div:first-child span:last-child{color:#ffffffd0}
 @media(max-width:900px){.facts,.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);margin-top:clamp(64px,8vw,110px);padding-top:24px;border-top:1px solid var(--ink)}
+.brief p{font-size:17px;line-height:1.65;color:var(--soft);margin-top:14px}.brief p b{color:var(--ink);font-weight:600}
+.asks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;counter-reset:a}
+.asks li{counter-increment:a;display:grid;grid-template-columns:2.4em 1fr;gap:6px;align-items:start;padding:16px 18px;border-radius:16px;background:var(--card);font-size:16px;line-height:1.5}
+.asks li::before{content:counter(a);display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--warm);color:var(--cr);font:600 13px "Plus Jakarta Sans",sans-serif}
+.asks li b{display:block;font-weight:600;margin-bottom:2px}.asks li span{color:var(--soft)}
+.rpt{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,transform .2s}.rpt:hover{background:var(--warm);transform:translateY(-2px)}
+.how{font:400 13px/1.6 "JetBrains Mono",monospace;color:var(--soft);padding:12px 14px;border-left:3px solid var(--warm);background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:0 10px 10px 0}
+.how::before{content:"How · ";color:var(--warm)}
+.ins{margin-top:clamp(80px,10vw,140px);padding-top:24px;border-top:1px solid var(--ink)}
+.insg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.ic{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--card)}
+.ic .t{padding:24px 24px 22px;color:var(--dk);position:relative;flex:1}
+.ic:nth-child(1) .t{background:var(--li)}.ic:nth-child(2) .t{background:var(--sk)}.ic:nth-child(3) .t{background:var(--bu)}
+.ic .t .meta{color:#2b1a14b0}.ic .t h3{margin:10px 0 8px;font-size:21px}.ic .t p{font-size:15px;line-height:1.55;color:#2b1a14cc}
+.ic .f{padding:20px 24px 24px}.ic .f .meta{color:var(--warm)}
+.ic .f ul{margin:10px 0 0;padding:0 0 0 18px;display:grid;gap:8px;font-size:15px;line-height:1.5;color:var(--soft)}.ic .f li b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.brief,.insg{grid-template-columns:1fr}}
 </style>
 <section class="wrap intro">
   <span class="meta">Quantium · Retail analytics job simulation (Forage) · Dec 2026</span>
@@ -77,6 +95,18 @@ p{margin:0}a{color:inherit}
     <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-scallop" width="100" height="100" class="shp"/></svg><span class="meta">Best store sales uplift</span><b>+26%</b><span>store 77 vs its control</span></div>
     <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--warm)"><use href="#s-daisy" width="100" height="100" class="shp"/></svg><span class="meta">Sales from 3 segments</span><b>25%</b><span>of 21 customer segments</span></div>
     <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--ma)"><use href="#s-burst" width="100" height="100" class="shp"/></svg><span class="meta">Target segment Tyrrells affinity</span><b>+23%</b><span>vs all other shoppers</span></div>
+  </div>
+  <div class="brief">
+    <div><span class="meta">Background</span><h2 style="margin-top:10px">The client and the situation</h2>
+      <p><b>Quantium</b> is the analytics partner of a large supermarket chain. Its client, <b>Julia, the chips Category Manager</b>, was preparing a category review and the plan for the next half year.</p>
+      <p>Two things were on the table: a year of loyalty-card transactions (Jul 2018 – Jun 2019, with each shopper’s <b>life stage</b> and <b>affluence</b>), and a <b>new chip layout</b> trialled in stores 77, 86 and 88 from February to April 2019.</p>
+      <a class="rpt" href="https://drive.google.com/file/d/1EHXU3A2yjKyzRdRz8ClXGbYacENQ0HWB/view?usp=sharing" target="_blank" rel="noopener">Read the final client report <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <div><span class="meta">The brief</span><h2 style="margin-top:10px">What Julia needed to know</h2>
+      <ol class="asks">
+        <li><div><b>Who buys chips, and why?</b><span>Which customer segments drive sales, and whether it’s down to more shoppers, more packs or higher prices.</span></div></li>
+        <li><div><b>Who should we target, and with what?</b><span>The brands and pack sizes the most valuable segment prefers, so she can range and place them.</span></div></li>
+        <li><div><b>Should the new layout roll out?</b><span>Whether the trial stores beat comparable stores, by how much, and what drove the change.</span></div></li>
+      </ol></div>
   </div>
 </section>
 
@@ -119,14 +149,14 @@ p{margin:0}a{color:inherit}
 </style>
 <section class="wrap scrolly" id="story">
   <div class="steps" id="steps">
-    <div class="step" data-s="clean"><span class="meta">01 — Data quality</span><h2>First, make the data trustworthy</h2><p>A year of 264,836 transactions held <b>18,094 salsa rows</b>, which aren’t chips, and one loyalty card that bought <b>200 packs</b> twice: a commercial buyer, not a shopper. Removing both left 246,740 clean chip transactions. The only missing day was <b>Christmas</b>, when stores were closed.</p></div>
-    <div class="step" data-s="segments"><span class="meta">02 — Who drives sales</span><h2>Three segments bring in a quarter of sales</h2><p>Splitting shoppers by life stage and affluence gives 21 segments. <b>Budget older families</b>, <b>Mainstream young singles/couples</b> and <b>Mainstream retirees</b> lead, with about 25% of chip sales between them.</p></div>
-    <div class="step" data-s="drivers"><span class="meta">03 — Why they lead</span><h2>More shoppers, or bigger baskets</h2><p>They win in different ways. Mainstream young singles/couples and retirees simply have <b>the most customers</b>. Budget older families have fewer, but each buys about <b>9 packs a year</b>, double the young singles’ rate.</p></div>
-    <div class="step" data-s="price"><span class="meta">04 — Affluence</span><h2>Mainstream singles pay more per pack</h2><p>Mainstream young singles/couples pay <b>$4.07</b> a pack, against $3.69 for their Budget and Premium peers. A t-test confirmed the gap is real (p &lt; 0.001), a sign of <b>impulse buying</b>.</p></div>
-    <div class="step" data-s="affinity"><span class="meta">05 — The target segment</span><h2>What young mainstream shoppers reach for</h2><p>Compared with everyone else, they are <b>23% more likely</b> to buy Tyrrells, over 20% more for Twisties, Doritos and Kettle, and <b>27% more likely</b> to pick a 270g share pack. Burger Rings? 56% less likely.</p></div>
-    <div class="step" data-s="control"><span class="meta">06 — Fair comparison</span><h2>Matching each trial store to a twin</h2><p>To judge the new layout, each trial store needed a control store that behaved the same before the trial. I wrote functions scoring every store on <b>trend</b> (correlation) and <b>size</b> (magnitude distance) for sales and customers, and picked the best match.</p></div>
-    <div class="step" data-s="uplift"><span class="meta">07 — The result</span><h2>All three trial stores beat their twins</h2><p>Over February–April 2019, trial stores sold <b>12–26% more</b> than their scaled control stores. The uplift was statistically significant in March and April for stores 77 and 88; store 86 was weaker.</p></div>
-    <div class="step" data-s="driver"><span class="meta">08 — Why it worked</span><h2>The layout brought in more shoppers</h2><p>Splitting sales into customers × spend per customer showed the gain came mainly from <b>more customers</b>. Store 88 also saw shoppers buy more often; store 86 gained customers but not spend, so I flagged it for the client to check.</p></div>
+    <div class="step" data-s="clean"><span class="meta">01 — Data quality</span><h2>First, make the data trustworthy</h2><p>A year of 264,836 transactions held <b>18,094 salsa rows</b>, which aren’t chips, and one loyalty card that bought <b>200 packs</b> twice: a commercial buyer, not a shopper. Removing both left 246,740 clean chip transactions. The only missing day was <b>Christmas</b>, when stores were closed.</p><p class="how">Checked types and dates; found the missing day; text-mined product names to drop salsa and extract brand and pack size; flagged quantity outliers.</p></div>
+    <div class="step" data-s="segments"><span class="meta">02 — Who drives sales</span><h2>Three segments bring in a quarter of sales</h2><p>Splitting shoppers by life stage and affluence gives 21 segments. <b>Budget older families</b>, <b>Mainstream young singles/couples</b> and <b>Mainstream retirees</b> lead, with about 25% of chip sales between them.</p><p class="how">Joined transactions to customer data, then summed sales by life stage × affluence (7 × 3 = 21 segments).</p></div>
+    <div class="step" data-s="drivers"><span class="meta">03 — Why they lead</span><h2>More shoppers, or bigger baskets</h2><p>They win in different ways. Mainstream young singles/couples and retirees simply have <b>the most customers</b>. Budget older families have fewer, but each buys about <b>9 packs a year</b>, double the young singles’ rate.</p><p class="how">Split each segment’s sales into customers × packs per customer × price per pack to see which lever explains the lead.</p></div>
+    <div class="step" data-s="price"><span class="meta">04 — Affluence</span><h2>Mainstream singles pay more per pack</h2><p>Mainstream young singles/couples pay <b>$4.07</b> a pack, against $3.69 for their Budget and Premium peers. A t-test confirmed the gap is real (p &lt; 0.001), a sign of <b>impulse buying</b>.</p><p class="how">Price per pack = sales ÷ packs. Welch t-test: Mainstream vs Budget + Premium, young and midage singles/couples.</p></div>
+    <div class="step" data-s="affinity"><span class="meta">05 — The target segment</span><h2>What young mainstream shoppers reach for</h2><p>Compared with everyone else, they are <b>23% more likely</b> to buy Tyrrells, over 20% more for Twisties, Doritos and Kettle, and <b>27% more likely</b> to pick a 270g share pack. Burger Rings? 56% less likely.</p><p class="how">Affinity = the segment’s share of packs for a brand or size ÷ every other shopper’s share. Above 1 means over-indexed.</p></div>
+    <div class="step" data-s="control"><span class="meta">06 — Fair comparison</span><h2>Matching each trial store to a twin</h2><p>To judge the new layout, each trial store needed a control store that behaved the same before the trial. I wrote functions scoring every store on <b>trend</b> (correlation) and <b>size</b> (magnitude distance) for sales and customers, and picked the best match.</p><p class="how">Kept stores trading all 12 months. On 7 pre-trial months: score = 0.5 × correlation + 0.5 × size closeness, averaged over sales and customers.</p></div>
+    <div class="step" data-s="uplift"><span class="meta">07 — The result</span><h2>All three trial stores beat their twins</h2><p>Over February–April 2019, trial stores sold <b>12–26% more</b> than their scaled control stores. The uplift was statistically significant in March and April for stores 77 and 88; store 86 was weaker.</p><p class="how">Scaled each control to its trial store’s pre-trial level, then tested monthly gaps with a one-sided t-test (df = 6, 95th percentile).</p></div>
+    <div class="step" data-s="driver"><span class="meta">08 — Why it worked</span><h2>The layout brought in more shoppers</h2><p>Splitting sales into customers × spend per customer showed the gain came mainly from <b>more customers</b>. Store 88 also saw shoppers buy more often; store 86 gained customers but not spend, so I flagged it for the client to check.</p><p class="how">Ran the same test on customers and on transactions per customer, to see which part of sales moved.</p></div>
   </div>
   <div class="stage" aria-live="polite"><span class="meta" id="sk"></span><span class="ct" id="stt"></span><div class="cv" id="cv"></div><span class="meta" id="scap"></span></div>
 </section>
@@ -142,6 +172,20 @@ p{margin:0}a{color:inherit}
 .nextp a{font:600 clamp(32px,5vw,64px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;text-decoration:none}.nextp a:hover{color:var(--warm)}
 @media(max-width:800px){.refl{grid-template-columns:1fr}}
 </style>
+<section class="wrap">
+  <div class="ins">
+    <span class="meta">So what</span><h2 style="margin-top:10px">Three key insights, and what to do next</h2>
+    <div class="insg">
+      <div class="ic"><div class="t"><span class="meta">Insight 01</span><h3>Top segments win in different ways</h3><p>Three segments bring in 25% of chip sales. Mainstream young singles/couples and retirees have the <b>most shoppers</b>; Budget older families buy the <b>most packs</b>, about 9 a year each.</p></div>
+        <div class="f"><span class="meta">Follow-up strategy</span><ul><li><b>Reach</b> for the big groups: more visible chips where singles and retirees shop.</li><li><b>Basket size</b> for families: value multi-packs and bundle deals.</li></ul></div></div>
+      <div class="ic"><div class="t"><span class="meta">Insight 02</span><h3>Young mainstream shoppers buy on impulse</h3><p>They pay <b>$4.07</b> a pack against $3.69 for peers, are <b>23% more likely</b> to buy Tyrrells, and favour 270–380g share packs.</p></div>
+        <div class="f"><span class="meta">Follow-up strategy</span><ul><li>Put <b>Tyrrells, Twisties, Doritos and Kettle</b> share packs in impulse spots: end caps and near checkouts.</li><li>Find the stores this segment uses most, and measure each placement against a control.</li></ul></div></div>
+      <div class="ic"><div class="t"><span class="meta">Insight 03</span><h3>The new layout works by bringing in shoppers</h3><p>All three trial stores beat their controls by <b>12–26%</b>, mainly through <b>more customers</b>. Store 86 gained shoppers but not spend per shopper.</p></div>
+        <div class="f"><span class="meta">Follow-up strategy</span><ul><li><b>Roll out in waves</b>, keeping a matched control store for each wave.</li><li><b>Check store 86 first</b>: confirm whether price deals or a different set-up ran during the trial.</li></ul></div></div>
+    </div>
+    <a class="rpt" href="https://drive.google.com/file/d/1EHXU3A2yjKyzRdRz8ClXGbYacENQ0HWB/view?usp=sharing" target="_blank" rel="noopener">Read the final client report <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
 <section class="wrap">
   <div class="refl">
     <div><span class="meta">Reflection</span><h2 style="margin-top:10px">What I’m proud of</h2>
