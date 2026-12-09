@@ -149,7 +149,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 </section>
 
 <style>
-.lab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.lab{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:24px}.lab .lc{grid-column:span 2}.lab .lc:nth-child(-n+2){grid-column:span 3}
 .lc{position:relative;overflow:hidden;border-radius:20px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .lc>*{position:relative}
 .lc:hover{transform:translateY(-3px)}
@@ -163,10 +163,10 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .lc .m{margin-top:auto;padding-top:12px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 25%,transparent);font-size:13px;line-height:1.5}
 .lc .m b{display:block;font:400 11px "JetBrains Mono",monospace;opacity:.7;margin-bottom:4px;font-weight:400}
 .lc a{font-weight:600;font-size:14px;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-@media(max-width:1100px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.lab{grid-template-columns:1fr}}
+@media(max-width:1100px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}.lab .lc,.lab .lc:nth-child(-n+2){grid-column:auto}.lab .lc:first-child{grid-column:1/-1}}@media(max-width:600px){.lab{grid-template-columns:1fr}.lab .lc:first-child{grid-column:auto}}
 </style>
 <section class="sec wrap" id="lab">
-  <div class="sh up"><div><span class="meta">02 — Lab</span><h2 style="margin-top:10px">Things I'm building with AI</h2></div><p>One shipped, three on the way. Each ships with a demo, an evaluation and open code.</p></div>
+  <div class="sh up"><div><span class="meta">02 — Lab</span><h2 style="margin-top:10px">Things I'm building with AI</h2></div><p>One shipped, four on the way. Each ships with a demo, an evaluation and open code.</p></div>
   <div class="lab" id="labg"></div>
 </section>
 
@@ -308,22 +308,22 @@ const projs=[
   l:['Landing page in Traditional Chinese and English (?lang=en)','Live Life Path Number calculator with worked steps','Structured prompts that check their inputs before answering','Free prompt as lead magnet, paid full version with 6 advanced prompts'],
   mk:'Built with',m:'AI-assisted design and code, HTML/CSS/JS, GitHub Pages, ChatGPT prompt design',
   url:'https://fuyuhub-ai.github.io/wealth/?lang=en',ul:'Visit the live product'},
- {ic:'chart',col:'var(--lilac)',st:'In progress',on:true,t:'Customer churn: segment, predict, act',pr:'Proves: data analysis',
-  p:'An end-to-end retention study on a public retail dataset, the kind of work I did at KKBOX and AsiaYo.',
-  l:['RFM segmentation and cohort retention','Churn prediction model (logistic regression, XGBoost)','Interactive dashboard, plus LLM-written action briefs per segment'],
-  m:'Model quality on a held-out test set (ROC-AUC, precision at top 10%)'},
- {ic:'chat',col:'var(--coral)',st:'Planned',t:'Airbnb review analyser',pr:'Proves: applied AI',
-  p:'An LLM that tags thousands of Brisbane Airbnb reviews by topic and sentiment, extending my master\'s project.',
-  l:['Topic and sentiment tagging with an LLM','Links review themes to price and rating','Weekly automated run and digest with n8n'],
-  m:'Agreement with 100 hand-labelled reviews, compared with a classic baseline'},
- {ic:'db',col:'var(--sky)',st:'Planned',t:'Ask-your-data: text-to-SQL assistant',pr:'Proves: AI engineering',
-  p:'Ask a question in plain English; it writes the SQL, runs it on a multi-table e-commerce database and explains the chart.',
-  l:['Schema-aware prompting with retry on SQL errors','Read-only database access and logging','Python API, deployed demo and architecture diagram'],
-  m:'SQL accuracy on a 50-question test set, plus latency and cost per query'}];
-const LS=[{bg:'var(--in)',fg:'var(--cr)',sc:'var(--bu)',sh:'scallop'},{bg:'var(--bu)',fg:'var(--dk)',sc:'var(--in)',sh:'clover'},{bg:'var(--or)',fg:'var(--cr)',sc:'var(--li)',sh:'burst'},{bg:'var(--pe)',fg:'var(--ma)',sc:'var(--ma)',sh:'wavy'}];
-document.getElementById('labg').innerHTML=projs.map((p,k)=>`<article class="lc up" style="background:${LS[k%4].bg};color:${LS[k%4].fg}">
-  <svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:${LS[k%4].sc}"><use href="#s-${LS[k%4].sh}" width="100" height="100" class="shp"/></svg>
-  <span class="stt"><i class="${p.st==='Shipped'?'on':p.st==='In progress'?'half':''}"></i>${esc(p.st)}</span>
+ {st:'Next up',t:'Ask my resume, with sources',pr:'Proves: AI engineering · RAG',
+  p:'Upgrading the chat on this site into a retrieval system that answers only from my resume and case studies, and shows where each answer came from.',
+  m:'Answer and citation accuracy on a 40-question test set, plus refusal rate on off-topic questions'},
+ {st:'Planned',t:'Who comes back? Repeat purchase on Kaggle',pr:'Proves: machine learning + LLM',
+  p:'A public Kaggle notebook on the Olist e-commerce data: predict which customers buy again, and use an LLM to tag review text by topic and sentiment.',
+  m:'ROC-AUC on a held-out set; LLM tags compared with 100 hand-labelled reviews'},
+ {st:'Planned',t:'Ask your data on Snowflake',pr:'Proves: AI engineering · Snowflake Cortex',
+  p:'The same data modelled in Snowflake, with a semantic model so Cortex Analyst turns plain-English business questions into SQL, served in a Streamlit app.',
+  m:'SQL execution accuracy on 40 business questions; demo video and open code'},
+ {st:'Planned',t:'CRM message copilot',pr:'Proves: AI app · agents',
+  p:'A web app where you upload a customer segment and an agent drafts push and email A/B variants, checks them against tone, length and claim rules, and outputs a test plan.',
+  m:'Rule pass rate, quality score against a rubric, and cost per message'}];
+const LS=[{bg:'var(--in)',fg:'var(--cr)',sc:'var(--bu)',sh:'scallop'},{bg:'var(--bu)',fg:'var(--dk)',sc:'var(--in)',sh:'clover'},{bg:'var(--or)',fg:'var(--cr)',sc:'var(--li)',sh:'burst'},{bg:'var(--pe)',fg:'var(--ma)',sc:'var(--ma)',sh:'wavy'},{bg:'var(--li)',fg:'var(--dk)',sc:'var(--or)',sh:'star'}];
+document.getElementById('labg').innerHTML=projs.map((p,k)=>`<article class="lc up" style="background:${LS[k%5].bg};color:${LS[k%5].fg}">
+  <svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:${LS[k%5].sc}"><use href="#s-${LS[k%5].sh}" width="100" height="100" class="shp"/></svg>
+  <span class="stt"><i class="${p.st==='Shipped'?'on':p.st==='In progress'||p.st==='Next up'?'half':''}"></i>${esc(p.st)}</span>
   <span class="meta">${esc(p.pr.replace('Proves: ',''))}</span><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p>
   <div class="m"><b>${esc(p.mk||'How it will be measured')}</b>${esc(p.m)}</div>
   ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.ul)} ↗</a>`:''}</article>`).join('');
