@@ -141,7 +141,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media (hover:none){.pv{display:none}}
 </style>
 <section class="sec wrap" id="work">
-  <div class="sh up"><div><span class="meta">01 — Selected work</span><h2 style="margin-top:10px">Work that moved the numbers</h2></div><p>KKBOX opens a full data story; the others expand in place.</p></div>
+  <div class="sh up"><div><span class="meta">01 — Selected work</span><h2 style="margin-top:10px">Work that moved the numbers</h2></div><p>Rows with an arrow open a full data story; the others expand in place.</p></div>
   <ul class="wl" id="wl"></ul>
 </section>
 
@@ -274,8 +274,7 @@ const work=[
  {t:'Who buys chips, and did the new layout work?',co:'Quantium (Forage)',k:'Retail analytics · Python',y:'2026',v:'+26%',col:'#d9a7e6',sh:'star',sc:'#5050c8',bars:[60,80,100],url:'quantium.html',pk:'Trial store sales uplift',vl:'Trial store sales ↑'},
  {t:'Automating a consulting studio',co:'Induo Studio',k:'Founder · Automation',y:'2023–25',v:'−45%',col:'#fcc6a3',sh:'burst',sc:'#f5522b',bars:[100,82,66,55],pk:'Manual admin effort',vl:'Manual admin time ↓',
   p:'A growing studio serving 700+ clients ran on manual admin and scattered customer data.',a:'Analysed CRM and operational data to find workflow bottlenecks, then built n8n and Make automations and a KPI dashboard framework for engagement, conversion and operations.'},
- {t:'Brisbane Airbnb pricing patterns',co:'University of Canberra',k:'Analysis · R · Python',y:'2025',v:'EDA',col:'#fbf3a6',sh:'daisy',sc:'#9aab0f',bars:[40,72,55,88,63],pk:'End-to-end analysis',vl:'Exploratory data analysis',
-  p:'What drives Airbnb prices across Brisbane, and how do property features and location interact?',a:'Cleaned and transformed a real-world listings dataset in R/Python, ran exploratory and statistical analysis on pricing, property and location, and presented the findings in visualisations and a technical report.'},
+ {t:'Where Brisbane’s Airbnb listings cluster',co:'University of Canberra',k:'Exploratory analysis · R',y:'2026',v:'31%',col:'#fbf3a6',sh:'daisy',sc:'#9aab0f',bars:[40,72,55,88,63],url:'airbnb.html',pk:'Listings in 3 inner suburbs',vl:'Listings in 3 inner suburbs'},
  {t:'Membership insight and EdTech fit',co:'Innovation Central Canberra',k:'Consulting · Systems',y:'2026',v:'2 projects',col:'#d9a7e6',sh:'clover',sc:'#5e0a0a',bars:[60,60,85,85],pk:'Consulting internships',vl:'Consulting internships',
   p:'An innovation hub needed evidence on member behaviour, and a clear view of how Cisco Vidcast, Canvas and Echo360 fit together.',a:'Analysed membership and market data for strategic recommendations; built system inventories, interoperability matrices and workflow models, and scored platforms on functionality, accessibility, security, analytics and integration.'}];
 const wl=document.getElementById('wl');
@@ -316,7 +315,7 @@ document.getElementById('labg').innerHTML=projs.map(p=>`<article class="lc up">
 
 /* toolkit chips */
 const kit=[
- ['Analysis','var(--lilac)',[['Python','Airbnb EDA, data cleaning'],['R','Statistical analysis'],['SQL','Customer and CRM data'],['A/B testing','Campaigns at KKBOX']]],
+ ['Analysis','var(--lilac)',[['Python','Quantium retail analytics'],['R','Airbnb EDA, statistical analysis'],['SQL','Customer and CRM data'],['A/B testing','Campaigns at KKBOX']]],
  ['Visualisation','var(--coral)',[['Tableau','Dashboards and KPI reporting'],['Excel','Reporting and modelling'],['Data storytelling','Reports and stakeholder decks']]],
  ['Automation & AI','var(--lime)',[['n8n','Workflow automation'],['Make','CRM and web integrations'],['Generative AI tools','Research and analysis workflows']]],
  ['Certificates','#c58bd0',[['AWS Certified AI Practitioner',''],['Google Project Management',''],['DataCamp Intro to SQL','']]]];
@@ -342,7 +341,7 @@ if(!reduce&&'IntersectionObserver'in window){const io2=new IntersectionObserver(
 
 /* Ask my resume */
 const RESUME=`Mori Chang — Data analytics professional, 5+ years in business operations, CRM marketing and IT consulting. Tools: R, Python, SQL, Tableau, Excel, n8n, Make. Improved onboarding completion by 39% and reduced manual operational effort by 45%.
-EDUCATION: Master of Information Technology & Systems, University of Canberra, 2025–2027, GPA 6.5/7.0, Academic Scholarship for Academic Excellence. Academic project: Brisbane Airbnb data analysis & visualisation — cleaned/transformed real-world data in R/Python, EDA and statistical analysis of pricing, property characteristics and location, visualisations, technical report. Bachelor of Arts in Political Science, National Taiwan University, graduated 2020.
+EDUCATION: Master of Information Technology & Systems, University of Canberra, 2025–2027, GPA 6.5/7.0, Academic Scholarship for Academic Excellence. Academic project (2026): exploratory data analysis of 5,663 Brisbane Airbnb listings in R. Found the price column 100% missing and reframed the study around distribution, activity and availability. Findings: 31% of listings in 3 inner suburbs (Brisbane City, South Brisbane, Fortitude Valley); 76% entire homes, but 59% private rooms in Sunnybank; about 73% of listings have under 50 reviews; private rooms have the highest median availability (244 days) but fewest median reviews (11). Grouped, multidimensional and spatial visualisation; technical report. Bachelor of Arts in Political Science, National Taiwan University, graduated 2020.
 EXPERIENCE: Founder (part-time), Fuyu Hub (fuyuplace.org), online education, Jun 2025–present: launched a 60-day online course teaching people to build a solo business with AI tools, 56 students enrolled since launch; designed the acquisition-to-enrolment funnel (free trial class, LINE onboarding, paid program, community support); automated marketing and admin workflows with AI tools; ran student feedback and homework reviews.
 Cisco Vidcast Project Intern, Innovation Central Canberra, Sep–Nov 2026: interoperability of Cisco Vidcast, Canvas, Echo360; system inventories, interoperability matrices, workflow models; evaluated platforms on functionality, accessibility, security, analytics, integration.
 ICN Business Analysis Intern, Innovation Central Canberra, Jun–Aug 2026: analysed platform membership data for behaviour patterns and engagement trends; quantitative and qualitative market, industry and competitor analysis for a consulting project; reports, visualisations, stakeholder presentations; worked with multidisciplinary teams and external stakeholders.

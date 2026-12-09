@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brisbane Airbnb exploratory analysis case study — Mori Chang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm newspaper-graphics feature narrated in the first person.
+   IDEA: scrollytelling — the story on the left, one sticky chart on the right that changes with each chapter.
+   PICTURE: the chart stage itself, large and always in view, redrawing as the reader scrolls.
+   COLOUR and TYPE: same as the home page — off-white, ink, electric blue for "after", warm orange for the problem; Space Grotesk + Inter + JetBrains Mono.
+   LAYOUT: intro and results up top, then a two-column scrolly section, then reflections; single column with inline charts on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f4,#1c1411);--ink:light-dark(#2b1a14,#fdf3e6);--soft:light-dark(#7a6558,#c3ae9f);--line:light-dark(#e2e2df,#3a2b24);--card:light-dark(#ebebe8,#2a1f1a);--blue:light-dark(#5050c8,#8f8ff0);--warm:#f5522b;--grey:light-dark(#a9a9a3,#6e5d53);--li:#d9a7e6;--bu:#fbf3a6;--pe:#fcc6a3;--ma:#5e0a0a;--sk:#a9c8f5;--lm:#c6e05a;--cr:#fff6ea;--dk:#2b1a14}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.meta{font:400 12px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--soft)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.shp{fill:currentColor}.spin{animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-flower" viewBox="-50 -50 100 100"><circle cx="24.0" cy="0.0" r="19"/><circle cx="12.0" cy="20.8" r="19"/><circle cx="-12.0" cy="20.8" r="19"/><circle cx="-24.0" cy="0.0" r="19"/><circle cx="-12.0" cy="-20.8" r="19"/><circle cx="12.0" cy="-20.8" r="19"/><circle r="22"/></symbol>
+<symbol id="s-scallop" viewBox="-50 -50 100 100"><circle cx="36.0" cy="0.0" r="10"/><circle cx="32.4" cy="15.6" r="10"/><circle cx="22.4" cy="28.1" r="10"/><circle cx="8.0" cy="35.1" r="10"/><circle cx="-8.0" cy="35.1" r="10"/><circle cx="-22.4" cy="28.1" r="10"/><circle cx="-32.4" cy="15.6" r="10"/><circle cx="-36.0" cy="0.0" r="10"/><circle cx="-32.4" cy="-15.6" r="10"/><circle cx="-22.4" cy="-28.1" r="10"/><circle cx="-8.0" cy="-35.1" r="10"/><circle cx="8.0" cy="-35.1" r="10"/><circle cx="22.4" cy="-28.1" r="10"/><circle cx="32.4" cy="-15.6" r="10"/><circle r="37"/></symbol>
+<symbol id="s-star" viewBox="-50 -50 100 100"><path d="M0 -48 C5 -9 9 -5 48 0 C9 5 5 9 0 48 C-5 9 -9 5 -48 0 C-9 -5 -5 -9 0 -48Z"/></symbol>
+<symbol id="s-burst" viewBox="-50 -50 100 100"><polygon points="0.0,-47.0 5.1,-25.5 18.0,-43.4 14.4,-21.6 33.2,-33.2 21.6,-14.4 43.4,-18.0 25.5,-5.1 47.0,0.0 25.5,5.1 43.4,18.0 21.6,14.4 33.2,33.2 14.4,21.6 18.0,43.4 5.1,25.5 0.0,47.0 -5.1,25.5 -18.0,43.4 -14.4,21.6 -33.2,33.2 -21.6,14.4 -43.4,18.0 -25.5,5.1 -47.0,0.0 -25.5,-5.1 -43.4,-18.0 -21.6,-14.4 -33.2,-33.2 -14.4,-21.6 -18.0,-43.4 -5.1,-25.5"/></symbol>
+<symbol id="s-cross" viewBox="-50 -50 100 100"><ellipse rx="13" ry="47" transform="rotate(45)"/><ellipse rx="13" ry="47" transform="rotate(-45)"/></symbol>
+<symbol id="s-clover" viewBox="-50 -50 100 100"><circle cx="22.0" cy="0.0" r="23"/><circle cx="0.0" cy="22.0" r="23"/><circle cx="-22.0" cy="0.0" r="23"/><circle cx="-0.0" cy="-22.0" r="23"/><circle r="16"/></symbol>
+<symbol id="s-daisy" viewBox="-50 -50 100 100"><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(0.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(45.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(90.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(135.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(180.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(225.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(270.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(315.0)"/></symbol>
+<symbol id="s-wavy" viewBox="-50 -50 100 100"><polygon points="0.0,-47.0 9.3,-34.8 23.5,-40.7 25.5,-25.5 40.7,-23.5 34.8,-9.3 47.0,0.0 34.8,9.3 40.7,23.5 25.5,25.5 23.5,40.7 9.3,34.8 0.0,47.0 -9.3,34.8 -23.5,40.7 -25.5,25.5 -40.7,23.5 -34.8,9.3 -47.0,0.0 -34.8,-9.3 -40.7,-23.5 -25.5,-25.5 -23.5,-40.7 -9.3,-34.8" stroke-linejoin="round" stroke-width="8" stroke="currentColor"/></symbol>
+</defs></svg>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.bar a{text-decoration:none;font:500 16px "Plus Jakarta Sans",sans-serif;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--warm);width:0}
+</style>
+<header class="bar"><div class="wrap"><a href="index.html#work"><span aria-hidden="true">←</span> Mori Chang</a><span class="meta">Case study · Quantium</span></div><div class="prog" id="prog"></div></header>
+
+<style>
+.intro{padding-top:clamp(32px,6vw,72px)}
+.intro h1{font-size:clamp(44px,7.4vw,104px);letter-spacing:-.05em;line-height:.92;max-width:13ch;margin:16px 0 28px}
+.intro h1 span{color:var(--warm);font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-.02em}.intro h1 svg{display:inline-block;width:.42em;height:.42em;color:var(--blue);vertical-align:.5em;margin-left:.08em}
+.lede{font-size:clamp(18px,1.7vw,22px);line-height:1.5;max-width:58ch;letter-spacing:-.01em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.facts div{border-top:1px solid var(--ink);padding-top:12px;font-size:15px}
+.facts b{display:block;font-weight:500;margin-top:4px}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vw,72px)}
+.res div{background:var(--card);border-radius:20px;padding:20px}
+.res b{display:block;font:500 clamp(32px,3.6vw,46px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;margin:10px 0 8px}
+.res div{position:relative;overflow:hidden}.res div>*{position:relative}.res .tsh{position:absolute!important;right:-14px;top:-14px;width:70px;height:70px}
+.res div:nth-child(1){background:var(--blue);color:#fff}.res div:nth-child(2){background:var(--warm);color:var(--cr)}.res div:nth-child(2) .meta,.res div:nth-child(2) span:last-child{color:#ffe3d6}.res div:nth-child(3){background:var(--bu);color:var(--dk)}.res div:nth-child(4){background:var(--li);color:var(--dk)}.res div:nth-child(3) span:last-child,.res div:nth-child(4) span:last-child,.res div:nth-child(3) .meta,.res div:nth-child(4) .meta{color:#2b1a14b0}.res div:first-child .meta{color:#ffffffb0}
+.res span:last-child{font-size:14px;color:var(--soft)}.res div:first-child span:last-child{color:#ffffffd0}
+@media(max-width:900px){.facts,.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);margin-top:clamp(64px,8vw,110px);padding-top:24px;border-top:1px solid var(--ink)}
+.brief p{font-size:17px;line-height:1.65;color:var(--soft);margin-top:14px}.brief p b{color:var(--ink);font-weight:600}
+.asks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;counter-reset:a}
+.asks li{counter-increment:a;display:grid;grid-template-columns:2.4em 1fr;gap:6px;align-items:start;padding:16px 18px;border-radius:16px;background:var(--card);font-size:16px;line-height:1.5}
+.asks li::before{content:counter(a);display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--warm);color:var(--cr);font:600 13px "Plus Jakarta Sans",sans-serif}
+.asks li b{display:block;font-weight:600;margin-bottom:2px}.asks li span{color:var(--soft)}
+.rpt{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,transform .2s}.rpt:hover{background:var(--warm);transform:translateY(-2px)}
+.step p.how{font:400 13px/1.6 "JetBrains Mono",monospace;color:var(--soft);padding:12px 14px;border-left:3px solid var(--warm);background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:0 10px 10px 0}
+.step p.how::before{content:"How · ";color:var(--warm)}
+.ins{margin-top:clamp(80px,10vw,140px);padding-top:24px;border-top:1px solid var(--ink)}
+.insg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.ic{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--card)}
+.ic .t{padding:24px 24px 22px;color:var(--dk);position:relative;flex:1}
+.ic:nth-child(1) .t{background:var(--li)}.ic:nth-child(2) .t{background:var(--sk)}.ic:nth-child(3) .t{background:var(--bu)}
+.ic .t .meta{color:#2b1a14b0}.ic .t h3{margin:10px 0 8px;font-size:21px}.ic .t p{font-size:15px;line-height:1.55;color:#2b1a14cc}
+.ic .f{padding:20px 24px 24px}.ic .f .meta{color:var(--warm)}
+.ic .f ul{margin:10px 0 0;padding:0 0 0 18px;display:grid;gap:8px;font-size:15px;line-height:1.5;color:var(--soft)}.ic .f li b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.brief,.insg{grid-template-columns:1fr}}
+</style>
+<section class="wrap intro">
+  <span class="meta">University of Canberra · Exploratory data analysis coursework · 2026</span>
+  <h1>Where Brisbane’s Airbnb listings cluster, and how they <span>behave</span><svg class="spin" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-daisy" width="100" height="100" class="shp"/></svg></h1>
+  <p class="lede">The brief was price prediction, but the price column turned out to be completely empty. I reframed the project around where listings are, what is on offer, and how active and available they are, then used grouped and multidimensional views to show how location, room type, reviews and availability interact. Scroll through the story; the chart follows along.</p>
+  <div class="facts">
+    <div><span class="meta">Role</span><b>Analyst (individual coursework)</b></div>
+    <div><span class="meta">Tools</span><b>R, R Markdown</b></div>
+    <div><span class="meta">Methods</span><b>Univariate, grouped and spatial EDA, log scaling</b></div>
+    <div><span class="meta">Deliverable</span><b>Case study report, 9 figures</b></div>
+  </div>
+  <div class="res">
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-flower" width="100" height="100" class="shp"/></svg><span class="meta">Listings analysed</span><b>5,663</b><span>19 variables, Inside Airbnb</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-scallop" width="100" height="100" class="shp"/></svg><span class="meta">Listings in 3 inner suburbs</span><b>31%</b><span>of 5,663 across Brisbane</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--warm)"><use href="#s-daisy" width="100" height="100" class="shp"/></svg><span class="meta">Entire homes or apartments</span><b>76%</b><span>of all listings</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--ma)"><use href="#s-burst" width="100" height="100" class="shp"/></svg><span class="meta">Listings under 50 reviews</span><b>≈73%</b><span>a long, thin tail of stars</span></div>
+  </div>
+  <div class="brief">
+    <div><span class="meta">Background</span><h2 style="margin-top:10px">The data and the situation</h2>
+      <p>Airbnb has reshaped short-stay accommodation, and in Brisbane listings are spread very unevenly. I analysed the <b>Inside Airbnb</b> Brisbane snapshot: <b>5,663 listings</b> with neighbourhood, room type, reviews, availability, minimum nights, coordinates and host listing counts.</p>
+      <p>The plan was to model price. During preprocessing I found the <b>price column was 100% missing</b>, so a price model would have had no target. I changed the question rather than invent one.</p></div>
+    <div><span class="meta">The questions</span><h2 style="margin-top:10px">What I set out to answer</h2>
+      <ol class="asks">
+        <li><div><b>Where are the listings?</b><span>Which neighbourhoods hold the most, and how they spread across the city.</span></div></li>
+        <li><div><b>What is on offer, and where?</b><span>How room types differ overall and by neighbourhood.</span></div></li>
+        <li><div><b>How active and available are they?</b><span>Reviews and availability by room type, and whether being open more brings more guests.</span></div></li>
+      </ol></div>
+  </div>
+</section>
+
+<style>
+.scrolly{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);margin-top:clamp(72px,10vw,140px)}
+.step{min-height:82vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.28;transition:opacity .4s}
+.step.on{opacity:1}
+.step:first-child{min-height:60vh}
+.step h2{font-size:clamp(26px,2.8vw,36px)}
+.step p{font-size:17px;line-height:1.65;color:var(--soft)}.step p b{color:var(--ink);font-weight:600}
+.stage{position:sticky;top:84px;height:calc(100vh - 110px);max-height:640px;align-self:start;background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.stage .ct{font:500 20px "Plus Jakarta Sans",sans-serif;letter-spacing:-.015em}
+.stage .cv{flex:1;position:relative;min-height:0;transition:opacity .3s}
+.stage .cv.fade{opacity:0}
+.mchart{display:none;background:var(--card);border-radius:20px;padding:18px;min-height:300px;flex-direction:column;gap:8px}
+@media(max-width:900px){.scrolly{grid-template-columns:1fr}.stage{display:none}.step{min-height:0;opacity:1;padding:36px 0;border-top:1px solid var(--line)}.mchart{display:flex}.mchart .cv{position:relative;flex:1;min-height:250px}}
+/* chart parts */
+.pv{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:10px}
+.pvc{border-radius:18px;padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
+.pvc b{font:600 17px/1.3 "Plus Jakarta Sans",sans-serif}.pvc b.x{text-decoration:line-through;text-decoration-color:var(--warm);text-decoration-thickness:3px;color:var(--soft);font-size:22px}
+.pvc .pvn{font:400 13px "JetBrains Mono",monospace;color:var(--soft)}.pvc .pvn em{font-style:normal;color:var(--warm);font-size:26px;font-weight:600}
+.pvc.ok{background:var(--blue);color:#fff;border-color:var(--blue)}.pvc.ok .meta{color:#ffffffb0}
+.pva{align-self:center;font:600 28px "Plus Jakarta Sans",sans-serif;color:var(--warm)}
+.kk5{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.kk5 span{background:var(--bg);border-radius:14px;padding:12px;font-size:12px;color:var(--soft);display:flex;flex-direction:column}.kk5 b{font:600 26px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.mapimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:14px;mix-blend-mode:multiply}
+.mapk{position:absolute;left:6%;top:6%;background:var(--warm);color:#fff;font:600 12px "Plus Jakarta Sans",sans-serif;padding:6px 12px;border-radius:999px}
+@media(max-width:900px){.pv{grid-template-columns:1fr}.pva{transform:rotate(90deg);justify-self:center}}
+
+.ch{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ch text{font:500 13px "Plus Jakarta Sans",sans-serif;fill:var(--ink)}
+.ch .mono{font:400 11px "JetBrains Mono",monospace;fill:var(--soft)}
+.ch .big{font:600 30px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;fill:var(--ink)}
+.ch .ax{stroke:var(--line);stroke-width:1}
+.ch [data-tip]{outline:none}
+.an{animation-duration:.8s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both;animation-play-state:paused;transform-box:fill-box}
+.go .an{animation-play-state:running}
+.a-up{animation-name:aUp;transform-origin:50% 100%}@keyframes aUp{from{transform:scaleY(0)}}
+.a-x{animation-name:aX;transform-origin:0 50%}.a-xr{animation-name:aX;transform-origin:100% 50%}@keyframes aX{from{transform:scaleX(0)}}
+.a-pop{animation-name:aPop;transform-origin:50% 50%}@keyframes aPop{from{transform:scale(0);opacity:0}}
+.a-fade{animation-name:aFade}@keyframes aFade{from{opacity:0;transform:translateY(6px)}}
+.a-draw{animation-name:aDraw;animation-duration:1.4s;stroke-dasharray:1}@keyframes aDraw{from{stroke-dashoffset:1}}
+.a-ring{animation-name:aRing;animation-duration:1.2s}@keyframes aRing{from{stroke-dashoffset:var(--o)}}
+@media (prefers-reduced-motion:reduce){.an{animation:none!important}}
+.tm{position:absolute;inset:0}
+.tl{position:absolute;box-sizing:border-box;border:3px solid var(--card);border-radius:12px;background:color-mix(in srgb,var(--grey) 55%,var(--card));padding:8px 10px;overflow:hidden;display:flex;flex-direction:column;gap:2px;color:var(--soft)}
+.tl b{font:600 15px "Plus Jakarta Sans",sans-serif;color:var(--ink)}.tl span{font-size:11px;line-height:1.3;white-space:pre-line}
+.tl.hi{color:#2b1a14cc}.tl.hi b{font-size:clamp(20px,2.2vw,28px);color:inherit;letter-spacing:-.03em}.tl.hi span{font-size:12px;font-weight:600}
+.tl.hi[style*="color:#fff"] b{color:#fff}
+@media(max-width:900px){.tl{padding:5px 6px;border-width:2px;border-radius:8px}.tl:not(.hi) span{display:none}.tl b{font-size:12px}.tl.hi b{font-size:18px}.tl.hi span{font-size:10px;overflow-wrap:anywhere}}
+.lc7{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px}.lw{position:relative;flex:1;min-height:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{font:500 13px "Plus Jakarta Sans",sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tabs button b{font-weight:600;color:var(--blue)}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tabs button[aria-selected=true] b{color:var(--bu)}
+
+.hb{display:grid;gap:6px;margin-bottom:18px}.hb .l{display:flex;justify-content:space-between;gap:10px;font-size:14px}.hb .l b{font-family:"JetBrains Mono",monospace;font-weight:400;white-space:nowrap}
+.tk{height:26px;border-radius:8px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}.tk i{display:block;height:100%;border-radius:8px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.grp{font:500 13px "JetBrains Mono",monospace;color:var(--soft);margin:6px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+.cols{position:absolute;inset:0 0 26px 0;display:flex;align-items:flex-end;gap:clamp(10px,3vw,30px)}
+.cols .c{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
+.cols .c i{display:block;width:100%;max-width:90px;border-radius:12px 12px 4px 4px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.cols .c b{font:500 15px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.xl{position:absolute;left:0;right:0;bottom:0;display:flex;gap:clamp(10px,3vw,30px)}.xl span{flex:1;text-align:center}
+.stat3{display:grid;gap:22px;margin-top:6px}
+.stat3 .s{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:16px;align-items:center}
+.stat3 .s b{font:500 44px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--warm)}
+.dots{display:grid;grid-template-columns:7.5em repeat(14,minmax(0,1fr));gap:6px;align-items:center;font-size:13px}
+.dots .d{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 7%,transparent);transform:scale(.4);transition:transform .5s cubic-bezier(.3,1.6,.6,1),background .3s}
+.dots .d.f{transform:scale(1)}.dots .d.f:hover{transform:scale(1.3)}
+.dots .hd{font:400 10px "JetBrains Mono",monospace;color:var(--soft);text-align:center}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:16px}.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.tlp{display:grid;gap:14px}
+.tlp .p{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);opacity:0;transform:translateX(16px);transition:opacity .5s,transform .5s}
+.tlp .p.f{opacity:1;transform:none}
+.tlp .p b{display:block;font-weight:600;margin-bottom:2px}
+.chipr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chipr span{font:400 12px "JetBrains Mono",monospace;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tt{position:fixed;z-index:50;pointer-events:none;background:#18181b;color:#f2f2ee;font:500 13px/1.4 "Plus Jakarta Sans",sans-serif;padding:7px 11px;border-radius:10px;opacity:0;transition:opacity .15s;max-width:240px}.tt.on{opacity:1}
+</style>
+<section class="wrap scrolly" id="story">
+  <div class="steps" id="steps">
+    <div class="step" data-s="pivot"><span class="meta">01 — The pivot</span><h2>The question changed on day one</h2><p>The target variable, <b>price, was empty in every row</b>. Instead of imputing a target, I reframed the work around <b>distribution, activity and availability</b>, and kept 9 variables that could answer those questions.</p><p class="how">Inspected dimensions, types and missing values; dropped low-value fields; examined gaps in reviews_per_month and last_review; split train and test sets for later modelling.</p></div>
+    <div class="step" data-s="where"><span class="meta">02 — Where</span><h2>Three suburbs hold almost a third of listings</h2><p><b>Brisbane City</b> leads by a wide margin with about 840 listings, then <b>South Brisbane</b> and <b>Fortitude Valley</b>. Together they hold <b>31%</b> of all 5,663 listings, close to business districts, nightlife and transport.</p><p class="how">Counted listings by neighbourhood and ranked the top 10.</p></div>
+    <div class="step" data-s="what"><span class="meta">03 — What</span><h2>Brisbane is an entire-home market</h2><p><b>76%</b> of listings are entire homes or apartments and <b>23%</b> are private rooms. Hotel rooms and shared rooms together are <b>under 1%</b>. Guests here mostly book a whole place.</p><p class="how">Frequency table of room_type, checked for imbalance before any grouped comparison.</p></div>
+    <div class="step" data-s="mix"><span class="meta">04 — Where × what</span><h2>But the mix changes by suburb</h2><p>Crossing the two variables shows what neither shows alone. In <b>Sunnybank</b>, private rooms are <b>59%</b> of listings, and <b>Spring Hill</b> and <b>West End</b> are around 30%. <b>South Brisbane</b> is almost all entire homes.</p><p class="how">Grouped neighbourhood × room type for the top 10 neighbourhoods; shares calculated per suburb.</p></div>
+    <div class="step" data-s="reviews"><span class="meta">05 — Activity</span><h2>Most listings barely get reviewed</h2><p>Reviews are <b>heavily right-skewed</b>: about <b>3 in 4</b> listings have fewer than 50, while a small group collects hundreds. Engagement is concentrated in a few listings.</p><p class="how">Histogram of number_of_reviews; flagged extreme values and used a log scale in later multidimensional plots.</p></div>
+    <div class="step" data-s="avail"><span class="meta">06 — Availability</span><h2>One in three is open almost all year</h2><p>About <b>a third</b> of listings are available <b>300+ days</b> a year, which looks like full-time, commercial hosting. Smaller peaks near <b>3 and 6 months</b> suggest part-time or seasonal hosts.</p><p class="how">Histogram of availability_365 in 10-day bins, read alongside room type and reviews.</p></div>
+    <div class="step" data-s="box"><span class="meta">07 — Room types behave differently</span><h2>Open more days doesn’t mean more guests</h2><p>Private rooms have the <b>highest median availability (244 days)</b> but the <b>fewest median reviews (11)</b>. Entire homes: 183 days and 21 reviews. A log-scale scatter of reviews against availability showed <b>no strong linear link</b>.</p><p class="how">Box plot of availability by room type, a summary table of means and medians, and a log-scale scatter coloured by room type.</p></div>
+    <div class="step" data-s="map"><span class="meta">08 — Location</span><h2>Listings cluster around the inner city</h2><p>Plotting every listing by latitude and longitude shows a dense core around central Brisbane with private rooms mixed through it, thinning out towards the suburbs, plus a few far-flung outliers.</p><p class="how">Spatial scatter of latitude × longitude, coloured by room type, in base R.</p></div>
+  </div>
+  <div class="stage" aria-live="polite"><span class="meta" id="sk"></span><span class="ct" id="stt"></span><div class="cv" id="cv"></div><span class="meta" id="scap"></span></div>
+</section>
+
+<style>
+.refl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(80px,10vw,140px);padding-top:24px;border-top:1px solid var(--ink)}
+.refl ol{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:r}
+.refl li{counter-increment:r;display:grid;grid-template-columns:2.2em 1fr;font-size:16px;color:var(--soft)}
+.refl li::before{content:"0" counter(r);font:400 12px "JetBrains Mono",monospace;color:var(--warm);padding-top:4px}
+.refl li b{display:block;color:var(--ink);font-weight:600}
+.skills{display:flex;gap:6px;flex-wrap:wrap;margin-top:40px}.skills span{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--pe);color:var(--dk)}.skills span:nth-child(3n+2){background:var(--sk)}.skills span:nth-child(3n){background:var(--bu)}
+.nextp{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:clamp(80px,10vw,140px) auto 40px;padding-top:24px;border-top:1px solid var(--line)}
+.nextp a{font:600 clamp(32px,5vw,64px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;text-decoration:none}.nextp a:hover{color:var(--warm)}
+@media(max-width:800px){.refl{grid-template-columns:1fr}}
+</style>
+<section class="wrap">
+  <div class="ins">
+    <span class="meta">So what</span><h2 style="margin-top:10px">Three key insights, and what to do next</h2>
+    <div class="insg">
+      <div class="ic"><div class="t"><span class="meta">Insight 01</span><h3>Supply is concentrated in the inner city</h3><p><b>31%</b> of listings sit in just three suburbs: Brisbane City, South Brisbane and Fortitude Valley.</p></div>
+        <div class="f"><span class="meta">Follow-up</span><ul><li>For hosts there, competition is dense: <b>differentiate</b> on quality and reviews, not just location.</li><li>Engineer a <b>distance-to-CBD</b> feature for any future model.</li></ul></div></div>
+      <div class="ic"><div class="t"><span class="meta">Insight 02</span><h3>One city, different markets by suburb</h3><p><b>76%</b> entire homes overall, yet private rooms make up <b>59%</b> of Sunnybank listings.</p></div>
+        <div class="f"><span class="meta">Follow-up</span><ul><li>Analyse and target suburbs <b>separately</b>, not with one city-wide average.</li><li>Model the <b>room type × neighbourhood</b> interaction, not each variable alone.</li></ul></div></div>
+      <div class="ic"><div class="t"><span class="meta">Insight 03</span><h3>Availability isn’t demand</h3><p>Private rooms are open the most (median <b>244 days</b>) but reviewed the least (median <b>11</b>); ≈73% of listings have under 50 reviews.</p></div>
+        <div class="f"><span class="meta">Follow-up</span><ul><li>Measure demand with <b>activity</b> (reviews, bookings), not open days.</li><li>Next: <b>classify activity levels</b> and add price from a complete snapshot.</li></ul></div></div>
+    </div>
+  </div>
+</section>
+<section class="wrap">
+  <div class="refl">
+    <div><span class="meta">Reflection</span><h2 style="margin-top:10px">What I’m proud of</h2>
+      <ol><li><span><b>Checking the target first.</b>Finding the empty price column early meant reframing the project, not building a model on nothing.</span></li>
+      <li><span><b>Going beyond one variable.</b>Crossing suburb and room type revealed the Sunnybank pattern that simple counts hid.</span></li>
+      <li><span><b>Handling skew honestly.</b>Log-scaling reviews kept a few star listings from drowning out everyone else.</span></li>
+      <li><span><b>Letting EDA drive the next step.</b>Each finding points to a feature or model for later work.</span></li></ol></div>
+    <div><span class="meta">Next time</span><h2 style="margin-top:10px">What I’d add</h2>
+      <ol><li><span><b>Price data.</b>Join a complete snapshot to model price with RMSE, MAE and R².</span></li>
+      <li><span><b>Location features.</b>Distance to the CBD, transport and attractions.</span></li>
+      <li><span><b>Clustering and time.</b>Group listings by behaviour, and track seasonal demand.</span></li>
+      <li><span><b>Review text.</b>Sentiment analysis to explain guest satisfaction.</span></li></ol></div>
+  </div>
+  <div class="skills"><span>Data quality checks</span><span>Problem reframing</span><span>Univariate EDA</span><span>Grouped analysis</span><span>Multidimensional visualisation</span><span>Log transformation</span><span>Spatial analysis</span><span>R Markdown</span><span>Technical writing</span></div>
+  <div class="nextp"><div><span class="meta">Back to</span><br><a href="index.html#work">All work →</a></div><span class="meta">University of Canberra coursework, 2026. Data: Inside Airbnb, Brisbane listings. Neighbourhood and room-type counts are read from my report’s R figures (±1%).</span></div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hb=(l,v,w,col,tip)=>`<div class="hb" data-tip="${esc(tip||l+': '+v)}"><div class="l"><span>${esc(l)}</span><b>${esc(v)}</b></div><div class="tk"><i data-w="${w}" style="background:${col}"></i></div></div>`;
+const days=Array.from({length:14},(_,i)=>i+1);
+const info={Playlist:'Hi-Fi mood and themed playlists',Podcast:'Free podcasts: starter pack and exclusive shows',Audio:'One-tap reminder to switch on lossless audio',Survey:'Member satisfaction survey',Points:'Complete your profile for 2 KK Points',Plans:'Paid plans and benefits',Welcome:'Welcome: genre picks, podcasts, profile reminder','Hi-Fi':'Hi-Fi class: what Hi-Fi is and how to turn it on'};
+const cal=[['Push','var(--ink)',{1:'Playlist',3:'Podcast',5:'Audio',7:'Survey',8:'Playlist',10:'Playlist',12:'Podcast'}],['Leading page','var(--warm)',{2:'Playlist',4:'Podcast',6:'Points',11:'Playlist',14:'Plans'}],['eDM','var(--blue)',{1:'Welcome · 28% opened',5:'Hi-Fi · 26% opened',7:'Survey · 27% opened',9:'Podcast · 23% opened',13:'Points · 12% opened'}]];
+const fmt=n=>n.toLocaleString('en-AU');
+const S=(w,h,body,lbl)=>`<svg class="ch" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(lbl)}">${body}</svg>`;
+const NB=[['Brisbane City',842,766],['South Brisbane',492,480],['Fortitude Valley',427,390],['Newstead – Bowen Hills',217,190],['Spring Hill',193,126],['New Farm',142,125],['Rocklea – Acacia Ridge',134,124],['West End',133,94],['Kangaroo Point',123,101],['Sunnybank',98,40]];
+const AV=[183,177,106,110,128,125,170,241,256,88,90,101,98,139,146,162,223,175,58,68,59,64,98,80,123,120,131,79,77,99,126,154,251,308,333,344,337];
+const charts={
+ pivot:{k:'01 · Data audit · Scorecard',t:'From a dead end to three questions',cap:'Inside Airbnb, Brisbane listings.csv. Price was missing in 100% of rows.',
+  html:()=>`<div class="pv"><div class="pvc an a-pop"><span class="meta">Planned</span><b class="x">Predict price</b><span class="pvn">price · <em>0%</em> usable</span></div><div class="pva an a-fade" style="animation-delay:.3s">→</div><div class="pvc ok an a-pop" style="animation-delay:.45s"><span class="meta">Reframed</span><b>Where are listings?</b><b>What is on offer?</b><b>How active and available?</b></div></div><div class="kk5"><span class="an a-pop" style="animation-delay:.7s"><b>5,663</b>listings</span><span class="an a-pop" style="animation-delay:.8s"><b>19</b>variables</span><span class="an a-pop" style="animation-delay:.9s"><b>9</b>kept for analysis</span></div>`},
+ where:{k:'02 · Listings by neighbourhood · Lollipop',t:'Top 10 neighbourhoods by listings',cap:'Number of listings. Top 3 neighbourhoods hold 1,761 of 5,663 listings (31%).',
+  html:()=>{const W=560,H=400,x0=172,x1=500,X=v=>x0+v/900*(x1-x0);let b='';
+   NB.forEach(([n,v],i)=>{const y=36+i*35,top=i<3;b+=`<g data-tip="${esc(n+': ≈'+fmt(v)+' listings')}" tabindex="0"><text x="${x0-12}" y="${y+5}" text-anchor="end" style="${top?'font-weight:600':''}">${n}</text><line x1="${x0}" x2="${X(v)}" y1="${y}" y2="${y}" stroke="${top?'var(--blue)':'var(--grey)'}" stroke-width="3" class="an a-x" style="animation-delay:${i*.05}s"/><circle cx="${X(v)}" cy="${y}" r="${top?9:6}" fill="${top?'var(--blue)':'var(--grey)'}" class="an a-pop" style="animation-delay:${.4+i*.05}s"/><text x="${X(v)+14}" y="${y+5}" class="mono" style="${top?'fill:var(--ink);font-size:12px':''}">${fmt(v)}</text></g>`});
+   b+=`<g class="an a-pop" style="animation-delay:1s"><path d="M${X(500)+50} 28 h10 v84 h-10" fill="none" stroke="var(--warm)" stroke-width="2"/><rect x="${X(500)+68}" y="56" width="66" height="28" rx="14" fill="var(--warm)"/><text x="${X(500)+101}" y="75" text-anchor="middle" style="font-weight:600;fill:#fff">31%</text></g>`;
+   return S(W,H,b,'Lollipop chart: Brisbane City 842, South Brisbane 492, Fortitude Valley 427 listings')}},
+ what:{k:'03 · Room types · Donut',t:'What kind of place guests book',cap:'Share of 5,663 listings by room type.',
+  html:()=>{const W=560,H=360,cx=170,cy=180,r=110;const seg=[['Entire home/apt',4317,'var(--blue)'],['Private room',1305,'var(--warm)'],['Hotel + shared room',41,'var(--soft)']];let o=0,b='';
+   seg.forEach(([n,v,c],i)=>{const p=v/5663*100;b+=`<g transform="rotate(-90 ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="44" pathLength="100" stroke-dasharray="${Math.max(p-.4,.4)} 100" stroke-dashoffset="${-o}" class="an a-fade" style="animation-delay:${i*.25}s" data-tip="${esc(n+': ≈'+fmt(v)+' listings ('+p.toFixed(1)+'%)')}" tabindex="0"/></g>`;o+=p});
+   b+=`<text class="big" x="${cx}" y="${cy+6}" text-anchor="middle" style="font-size:40px">76%</text><text class="mono" x="${cx}" y="${cy+28}" text-anchor="middle">entire homes</text>`;
+   seg.forEach(([n,v,c],i)=>{const y=110+i*66;b+=`<g class="an a-fade" style="animation-delay:${.6+i*.15}s"><rect x="340" y="${y-14}" width="14" height="14" rx="3" fill="${c}"/><text x="364" y="${y-2}" style="font-weight:600">${n}</text><text x="364" y="${y+22}" style="font:600 22px 'Plus Jakarta Sans',sans-serif;fill:${c}">${(v/5663*100).toFixed(v<100?1:0)}%</text><text class="mono" x="${v<100?438:430}" y="${y+20}">≈${fmt(v)}</text></g>`});
+   return S(W,H,b,'Donut: 76% entire homes, 23% private rooms, under 1% hotel and shared rooms')}},
+ mix:{k:'04 · Room type by neighbourhood · 100% stacked bars',t:'Share of private rooms, top 10 neighbourhoods',cap:'Each bar = 100% of that suburb’s listings. Orange includes the few hotel and shared rooms.',
+  html:()=>{const W=560,H=400,x0=172,x1=470;const d=NB.map(([n,t,e])=>[n,t,(t-e)/t*100]).sort((a,b)=>b[2]-a[2]);let b='';
+   d.forEach(([n,t,p],i)=>{const y=26+i*35,w=x1-x0,pw=w*p/100,hi=p>25;b+=`<g data-tip="${esc(n+': '+p.toFixed(0)+'% private rooms, '+(100-p).toFixed(0)+'% entire homes')}" tabindex="0"><text x="${x0-12}" y="${y+15}" text-anchor="end" style="${hi?'font-weight:600':''}">${n}</text><rect x="${x0}" y="${y}" width="${w}" height="22" rx="5" fill="var(--blue)" fill-opacity="${hi?1:.55}"/><rect x="${x0}" y="${y}" width="${pw}" height="22" rx="5" fill="var(--warm)" class="an a-x" style="animation-delay:${i*.06}s"/><text x="${x1+10}" y="${y+16}" style="font-weight:600;fill:${hi?'var(--warm)':'var(--soft)'}">${p.toFixed(0)}%</text></g>`});
+   b+=`<g transform="translate(${x0},${H-14})"><rect width="12" height="12" rx="3" fill="var(--warm)"/><text x="18" y="11" style="font-size:12px">Private room</text><rect x="120" width="12" height="12" rx="3" fill="var(--blue)"/><text x="138" y="11" style="font-size:12px">Entire home/apt</text></g>`;
+   return S(W,H,b,'100% stacked bars: Sunnybank 59% private rooms, South Brisbane 2%')}},
+ reviews:{k:'05 · Review activity · Waffle',t:'How many reviews a listing gets',cap:'Each square ≈ 1% of listings. Bins read from my histogram of number_of_reviews.',
+  html:()=>{const W=560,H=360;let b='';const g=[[73,'var(--blue)','Under 50 reviews'],[13,'var(--sk)','50–99 reviews'],[14,'var(--grey)','100 or more']];let k=0;
+   g.forEach(([n,c],j)=>{for(let i=0;i<n;i++,k++){const r=Math.floor(k/10),cc=k%10;b+=`<rect x="${20+cc*24}" y="${30+r*24}" width="20" height="20" rx="4" fill="${c}" class="an a-pop" style="animation-delay:${k*.008}s"/>`}});
+   b+=`<text class="big" x="290" y="96" style="font-size:52px;fill:var(--blue)">≈73%</text><text x="292" y="124">of listings have</text><text x="292" y="143">fewer than 50 reviews</text>`;
+   g.forEach(([n,c,l],i)=>{b+=`<g transform="translate(292,${190+i*30})"><rect width="14" height="14" rx="3" fill="${c}"/><text x="22" y="12">${l} · ${n}%</text></g>`});
+   b+=`<text class="mono" x="292" y="300">Median reviews: entire homes 21,</text><text class="mono" x="292" y="316">private rooms 11</text>`;
+   return S(W,H,b,'Waffle: about 73% of listings have fewer than 50 reviews')}},
+ avail:{k:'06 · Availability · Histogram',t:'Days a year each listing is available',cap:'Listings per 10-day bin of availability_365, read from my histogram.',
+  html:()=>{const W=560,H=360,x0=40,x1=548,y0=300,bw=(x1-x0)/37,Y=v=>v/360*230;let b=`<line class="ax" x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" style="stroke:var(--ink)"/>`;
+   AV.forEach((v,i)=>{const hi=i>=30;b+=`<rect x="${(x0+i*bw+1).toFixed(1)}" y="${y0-Y(v)}" width="${(bw-2).toFixed(1)}" height="${Y(v)}" rx="2" fill="${hi?'var(--blue)':'var(--grey)'}" class="an a-up" style="animation-delay:${i*.02}s" data-tip="${esc(i*10+'–'+(i*10+9)+' days: ≈'+v+' listings')}"/>`});
+   [0,90,180,270,365].forEach(d=>b+=`<text class="mono" x="${x0+d/10*bw}" y="${y0+18}" text-anchor="middle">${d}</text>`);
+   b+=`<text class="mono" x="${x1}" y="${y0+36}" text-anchor="end">days available →</text>`;
+   b+=`<g class="an a-pop" style="animation-delay:1s"><rect x="${x0+30*bw-70}" y="20" width="160" height="52" rx="14" fill="var(--blue)"/><text x="${x0+30*bw-56}" y="52" style="font:600 24px 'Plus Jakarta Sans',sans-serif;fill:#fff">≈33%</text><text x="${x0+30*bw+16}" y="43" style="font-size:11px;fill:#fff">open 300+</text><text x="${x0+30*bw+16}" y="58" style="font-size:11px;fill:#fff">days a year</text></g>`;
+   b+=`<text class="mono an a-fade" x="${x0+8.5*bw}" y="${y0-Y(256)-10}" text-anchor="middle" style="animation-delay:1.1s">~3 months</text><text class="mono an a-fade" x="${x0+16.5*bw}" y="${y0-Y(223)-10}" text-anchor="middle" style="animation-delay:1.2s">~6 months</text>`;
+   return S(W,H,b,'Histogram: about a third of listings are available 300 or more days')}},
+ box:{k:'07 · By room type · Box plot',t:'Availability (box) and median reviews',cap:'Box = middle 50% of listings, line = median, whiskers = range. Medians from my summary table.',
+  html:()=>{const W=560,H=360,x0=130,x1=440,X=v=>x0+v/365*(x1-x0);const d=[['Entire home/apt',[0,91,183,322,365],21,'var(--blue)'],['Private room',[0,80,244,348,365],11,'var(--warm)'],['Hotel room',[0,0,85,235,248],38,'var(--soft)'],['Shared room',[15,45,186.5,357,360],3,'var(--soft)']];
+   let b=`<text class="mono" x="${(x0+x1)/2}" y="22" text-anchor="middle">Days available in a year</text><text class="mono" x="500" y="22" text-anchor="middle">Median reviews</text>`;
+   [0,100,200,300,365].forEach(v=>b+=`<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="34" y2="300"/><text class="mono" x="${X(v)}" y="318" text-anchor="middle">${v}</text>`);
+   d.forEach(([n,[mn,q1,md,q3,mx],rv,c],i)=>{const y=70+i*66,few=i>1;
+    b+=`<g data-tip="${esc(n+': median '+md+' days available, median '+rv+' reviews'+(few?' (few listings)':''))}" tabindex="0" opacity="${few?.6:1}"><text x="0" y="${y+5}" style="${few?'':'font-weight:600'}">${n}</text>${few?`<text class="mono" x="0" y="${y+21}">few listings</text>`:''}`;
+    b+=`<line x1="${X(mn)}" x2="${X(mx)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2"/><rect x="${X(q1)}" y="${y-16}" width="${X(q3)-X(q1)}" height="32" rx="6" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2" class="an a-x" style="animation-delay:${i*.12}s"/><line x1="${X(md)}" x2="${X(md)}" y1="${y-18}" y2="${y+18}" stroke="var(--ink)" stroke-width="3"/><text x="${X(md)}" y="${y-24}" text-anchor="middle" style="font-weight:600;font-size:12px">${md}</text>`;
+    b+=`<circle cx="500" cy="${y}" r="17" fill="${c}" fill-opacity=".85" class="an a-pop" style="animation-delay:${.6+i*.1}s"/><text x="500" y="${y+5}" text-anchor="middle" style="font-weight:600;font-size:12px;fill:#fff">${rv}</text></g>`});
+   b+=`<g class="an a-pop" style="animation-delay:1.1s"><rect x="${x0}" y="332" width="310" height="26" rx="13" fill="var(--bu)"/><text x="${x0+155}" y="350" text-anchor="middle" style="font-weight:600;font-size:12px;fill:#2b1a14">Private rooms: open most, reviewed least</text></g>`;
+   return S(W,H,b,'Box plot: private rooms median 244 days available and 11 reviews; entire homes 183 days and 21 reviews')}},
+ map:{k:'08 · Location · Spatial scatter',t:'Every listing, by latitude and longitude',cap:'My R figure: blue = entire home/apt, orange = private room. Hotel and shared rooms are too few to see.',
+  html:()=>`<img class="mapimg an a-fade" src="airbnb-map.png" alt="Scatter map of Brisbane Airbnb listings by longitude and latitude, dense around central Brisbane and thinning towards the suburbs."><span class="mapk an a-pop" style="animation-delay:.6s">Dense inner-city core, thinning to the suburbs</span>`}
+};
+const grow=root=>{const go=()=>{root.classList.add('go');root.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');root.querySelectorAll('[data-h]').forEach(i=>i.style.height=i.dataset.h+'%');root.querySelectorAll('.d[data-col]').forEach((d,j)=>setTimeout(()=>{d.style.background=d.dataset.col;d.classList.add('f')},reduce?0:j*45));root.querySelectorAll('.tlp .p').forEach((p,j)=>setTimeout(()=>p.classList.add('f'),reduce?0:j*160))};reduce?go():requestAnimationFrame(()=>requestAnimationFrame(go))};
+/* desktop stage */
+const cv=document.getElementById('cv'),sk=document.getElementById('sk'),stt=document.getElementById('stt'),scap=document.getElementById('scap');
+let curS=null;
+const show=s=>{if(s===curS)return;curS=s;const c=charts[s];cv.classList.add('fade');setTimeout(()=>{sk.textContent=c.k;stt.textContent=c.t;scap.textContent=c.cap;cv.innerHTML=c.html();cv.classList.remove('fade');grow(cv)},reduce?0:220)};
+const steps=[...document.querySelectorAll('.step')];
+/* mobile inline charts */
+steps.forEach(st=>{const c=charts[st.dataset.s];const m=document.createElement('div');m.className='mchart';m.innerHTML=`<span class="meta">${esc(c.k)}</span><span style="font:500 18px 'Plus Jakarta Sans',sans-serif">${esc(c.t)}</span><div class="cv">${c.html()}</div><span class="meta">${esc(c.cap)}</span>`;st.appendChild(m)});
+const mq=matchMedia('(max-width:900px)');
+if('IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const st=en.target;if(mq.matches){const m=st.querySelector('.mchart');if(!m.dataset.g){m.dataset.g=1;grow(m)}}else{steps.forEach(x=>x.classList.toggle('on',x===st));show(st.dataset.s)}}),{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(s=>io.observe(s));
+}else{steps.forEach(s=>s.classList.add('on'));document.querySelectorAll('.mchart').forEach(grow)}
+show('pivot');steps[0].classList.add('on');
+/* reading progress */
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+/* tooltip */
+const tt=document.createElement('div');tt.className='tt';document.body.appendChild(tt);
+const place=(x,y)=>{const r=tt.getBoundingClientRect();let l=x+14,t=y+16;if(l+r.width>innerWidth-8)l=x-r.width-14;if(t+r.height>innerHeight-8)t=y-r.height-12;tt.style.left=l+'px';tt.style.top=t+'px'};
+document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&el.dataset.tip){tt.textContent=el.dataset.tip;tt.classList.add('on');place(e.clientX,e.clientY)}});
+document.addEventListener('pointermove',e=>{if(tt.classList.contains('on'))place(e.clientX,e.clientY)});
+document.addEventListener('pointerout',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&!el.contains(e.relatedTarget))tt.classList.remove('on')});
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();tt.textContent=el.dataset.tip;tt.classList.add('on');place(r.left,r.bottom)}});
+document.addEventListener('focusout',()=>tt.classList.remove('on'));
+}
+</script>
+<style>
+@media (hover:hover) and (pointer:fine){
+html,body{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M4 3 L4 23 L9.4 18.2 L12.9 26 L16.6 24.4 L13.2 16.8 L20.6 16.8 Z' fill='%23f5522b' stroke='%232b1a14' stroke-width='1.6' stroke-linejoin='round'/><circle cx='8' cy='13' r='1.8' fill='%23fbf3a6'/></svg>") 4 3,auto}
+a,button,summary,label,select,[role=tab],[data-tip],.wr>a,.wr>button,.lc,.bx{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M4 3 L4 23 L9.4 18.2 L12.9 26 L16.6 24.4 L13.2 16.8 L20.6 16.8 Z' fill='%235050c8' stroke='%232b1a14' stroke-width='1.6' stroke-linejoin='round'/><path d='M22 2.5 C22.4 5 23 5.6 25.5 6 C23 6.4 22.4 7 22 9.5 C21.6 7 21 6.4 18.5 6 C21 5.6 21.6 5 22 2.5Z' fill='%23f5522b' stroke='%232b1a14' stroke-width='0.9' stroke-linejoin='round'/><circle cx='8' cy='13' r='1.8' fill='%23fbf3a6'/></svg>") 4 3,pointer!important}
+input,textarea{cursor:text!important}
+}
+.burst{position:fixed;z-index:60;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;animation:bst .65s cubic-bezier(.2,.8,.2,1) forwards}
+.burst.s{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}.burst.c{border-radius:50%;width:8px;height:8px}
+@keyframes bst{from{transform:translate(0,0) scale(.4) rotate(0)}60%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.2) rotate(180deg);opacity:0}}
+</style>
+<script>
+{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(!rm&&fine){const cols=['#f5522b','#5050c8','#d9a7e6','#fbf3a6','#c6e05a','#f784b0'];
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;for(let i=0;i<7;i++){const b=document.createElement('span');const a=Math.PI*2*i/7+Math.random()*.5,d=26+Math.random()*22;b.className='burst '+(i%2?'s':'c');b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';b.style.background=cols[(i+Math.floor(Math.random()*6))%6];b.style.setProperty('--x',Math.cos(a)*d+'px');b.style.setProperty('--y',Math.sin(a)*d+'px');document.body.appendChild(b);setTimeout(()=>b.remove(),700)}});}
+}
+</script>
+</body>
+</html>
