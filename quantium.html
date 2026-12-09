@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantium retail analytics case study — Mori Chang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm newspaper-graphics feature narrated in the first person.
+   IDEA: scrollytelling — the story on the left, one sticky chart on the right that changes with each chapter.
+   PICTURE: the chart stage itself, large and always in view, redrawing as the reader scrolls.
+   COLOUR and TYPE: same as the home page — off-white, ink, electric blue for "after", warm orange for the problem; Space Grotesk + Inter + JetBrains Mono.
+   LAYOUT: intro and results up top, then a two-column scrolly section, then reflections; single column with inline charts on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f4,#1c1411);--ink:light-dark(#2b1a14,#fdf3e6);--soft:light-dark(#7a6558,#c3ae9f);--line:light-dark(#e2e2df,#3a2b24);--card:light-dark(#ebebe8,#2a1f1a);--blue:light-dark(#5050c8,#8f8ff0);--warm:#f5522b;--grey:light-dark(#d9d9d5,#4a3a32);--li:#d9a7e6;--bu:#fbf3a6;--pe:#fcc6a3;--ma:#5e0a0a;--sk:#a9c8f5;--lm:#c6e05a;--cr:#fff6ea;--dk:#2b1a14}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.meta{font:400 12px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--soft)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.shp{fill:currentColor}.spin{animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-flower" viewBox="-50 -50 100 100"><circle cx="24.0" cy="0.0" r="19"/><circle cx="12.0" cy="20.8" r="19"/><circle cx="-12.0" cy="20.8" r="19"/><circle cx="-24.0" cy="0.0" r="19"/><circle cx="-12.0" cy="-20.8" r="19"/><circle cx="12.0" cy="-20.8" r="19"/><circle r="22"/></symbol>
+<symbol id="s-scallop" viewBox="-50 -50 100 100"><circle cx="36.0" cy="0.0" r="10"/><circle cx="32.4" cy="15.6" r="10"/><circle cx="22.4" cy="28.1" r="10"/><circle cx="8.0" cy="35.1" r="10"/><circle cx="-8.0" cy="35.1" r="10"/><circle cx="-22.4" cy="28.1" r="10"/><circle cx="-32.4" cy="15.6" r="10"/><circle cx="-36.0" cy="0.0" r="10"/><circle cx="-32.4" cy="-15.6" r="10"/><circle cx="-22.4" cy="-28.1" r="10"/><circle cx="-8.0" cy="-35.1" r="10"/><circle cx="8.0" cy="-35.1" r="10"/><circle cx="22.4" cy="-28.1" r="10"/><circle cx="32.4" cy="-15.6" r="10"/><circle r="37"/></symbol>
+<symbol id="s-star" viewBox="-50 -50 100 100"><path d="M0 -48 C5 -9 9 -5 48 0 C9 5 5 9 0 48 C-5 9 -9 5 -48 0 C-9 -5 -5 -9 0 -48Z"/></symbol>
+<symbol id="s-burst" viewBox="-50 -50 100 100"><polygon points="0.0,-47.0 5.1,-25.5 18.0,-43.4 14.4,-21.6 33.2,-33.2 21.6,-14.4 43.4,-18.0 25.5,-5.1 47.0,0.0 25.5,5.1 43.4,18.0 21.6,14.4 33.2,33.2 14.4,21.6 18.0,43.4 5.1,25.5 0.0,47.0 -5.1,25.5 -18.0,43.4 -14.4,21.6 -33.2,33.2 -21.6,14.4 -43.4,18.0 -25.5,5.1 -47.0,0.0 -25.5,-5.1 -43.4,-18.0 -21.6,-14.4 -33.2,-33.2 -14.4,-21.6 -18.0,-43.4 -5.1,-25.5"/></symbol>
+<symbol id="s-cross" viewBox="-50 -50 100 100"><ellipse rx="13" ry="47" transform="rotate(45)"/><ellipse rx="13" ry="47" transform="rotate(-45)"/></symbol>
+<symbol id="s-clover" viewBox="-50 -50 100 100"><circle cx="22.0" cy="0.0" r="23"/><circle cx="0.0" cy="22.0" r="23"/><circle cx="-22.0" cy="0.0" r="23"/><circle cx="-0.0" cy="-22.0" r="23"/><circle r="16"/></symbol>
+<symbol id="s-daisy" viewBox="-50 -50 100 100"><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(0.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(45.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(90.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(135.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(180.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(225.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(270.0)"/><ellipse cx="0" cy="-25" rx="9" ry="23" transform="rotate(315.0)"/></symbol>
+<symbol id="s-wavy" viewBox="-50 -50 100 100"><polygon points="0.0,-47.0 9.3,-34.8 23.5,-40.7 25.5,-25.5 40.7,-23.5 34.8,-9.3 47.0,0.0 34.8,9.3 40.7,23.5 25.5,25.5 23.5,40.7 9.3,34.8 0.0,47.0 -9.3,34.8 -23.5,40.7 -25.5,25.5 -40.7,23.5 -34.8,9.3 -47.0,0.0 -34.8,-9.3 -40.7,-23.5 -25.5,-25.5 -23.5,-40.7 -9.3,-34.8" stroke-linejoin="round" stroke-width="8" stroke="currentColor"/></symbol>
+</defs></svg>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.bar a{text-decoration:none;font:500 16px "Plus Jakarta Sans",sans-serif;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--warm);width:0}
+</style>
+<header class="bar"><div class="wrap"><a href="index.html#work"><span aria-hidden="true">←</span> Mori Chang</a><span class="meta">Case study · Quantium</span></div><div class="prog" id="prog"></div></header>
+
+<style>
+.intro{padding-top:clamp(32px,6vw,72px)}
+.intro h1{font-size:clamp(44px,7.4vw,104px);letter-spacing:-.05em;line-height:.92;max-width:13ch;margin:16px 0 28px}
+.intro h1 span{color:var(--warm);font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-.02em}.intro h1 svg{display:inline-block;width:.42em;height:.42em;color:var(--blue);vertical-align:.5em;margin-left:.08em}
+.lede{font-size:clamp(18px,1.7vw,22px);line-height:1.5;max-width:58ch;letter-spacing:-.01em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.facts div{border-top:1px solid var(--ink);padding-top:12px;font-size:15px}
+.facts b{display:block;font-weight:500;margin-top:4px}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vw,72px)}
+.res div{background:var(--card);border-radius:20px;padding:20px}
+.res b{display:block;font:500 clamp(32px,3.6vw,46px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;margin:10px 0 8px}
+.res div{position:relative;overflow:hidden}.res div>*{position:relative}.res .tsh{position:absolute!important;right:-14px;top:-14px;width:70px;height:70px}
+.res div:nth-child(1){background:var(--blue);color:#fff}.res div:nth-child(2){background:var(--warm);color:var(--cr)}.res div:nth-child(2) .meta,.res div:nth-child(2) span:last-child{color:#ffe3d6}.res div:nth-child(3){background:var(--bu);color:var(--dk)}.res div:nth-child(4){background:var(--li);color:var(--dk)}.res div:nth-child(3) span:last-child,.res div:nth-child(4) span:last-child,.res div:nth-child(3) .meta,.res div:nth-child(4) .meta{color:#2b1a14b0}.res div:first-child .meta{color:#ffffffb0}
+.res span:last-child{font-size:14px;color:var(--soft)}.res div:first-child span:last-child{color:#ffffffd0}
+@media(max-width:900px){.facts,.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="wrap intro">
+  <span class="meta">Quantium · Retail analytics job simulation (Forage) · Dec 2026</span>
+  <h1>Who buys chips, and did the new layout <span>work?</span><svg class="spin" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star" width="100" height="100" class="shp"/></svg></h1>
+  <p class="lede">A supermarket chips category manager wanted to know who buys chips, what drives their spend, and whether a new store layout should roll out. I cleaned a year of transactions, profiled 21 customer segments, matched trial stores to control stores, tested the uplift, and wrote the client report. Scroll through the story; the chart follows along.</p>
+  <div class="facts">
+    <div><span class="meta">Role</span><b>Retail analyst (simulation)</b></div>
+    <div><span class="meta">Tools</span><b>Python: pandas, SciPy, Matplotlib</b></div>
+    <div><span class="meta">Methods</span><b>Segmentation, affinity, control matching, t-tests</b></div>
+    <div><span class="meta">Deliverable</span><b>Client report, Pyramid Principle</b></div>
+  </div>
+  <div class="res">
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-flower" width="100" height="100" class="shp"/></svg><span class="meta">Trial stores beating control</span><b>3 of 3</b><span>Feb–Apr 2019 trial</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-scallop" width="100" height="100" class="shp"/></svg><span class="meta">Best store sales uplift</span><b>+26%</b><span>store 77 vs its control</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--warm)"><use href="#s-daisy" width="100" height="100" class="shp"/></svg><span class="meta">Sales from 3 segments</span><b>25%</b><span>of 21 customer segments</span></div>
+    <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--ma)"><use href="#s-burst" width="100" height="100" class="shp"/></svg><span class="meta">Target segment Tyrrells affinity</span><b>+23%</b><span>vs all other shoppers</span></div>
+  </div>
+</section>
+
+<style>
+.scrolly{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);margin-top:clamp(72px,10vw,140px)}
+.step{min-height:82vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.28;transition:opacity .4s}
+.step.on{opacity:1}
+.step:first-child{min-height:60vh}
+.step h2{font-size:clamp(26px,2.8vw,36px)}
+.step p{font-size:17px;line-height:1.65;color:var(--soft)}.step p b{color:var(--ink);font-weight:600}
+.stage{position:sticky;top:84px;height:calc(100vh - 110px);max-height:640px;align-self:start;background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.stage .ct{font:500 20px "Plus Jakarta Sans",sans-serif;letter-spacing:-.015em}
+.stage .cv{flex:1;position:relative;min-height:0;transition:opacity .3s}
+.stage .cv.fade{opacity:0}
+.mchart{display:none;background:var(--card);border-radius:20px;padding:18px;min-height:300px;flex-direction:column;gap:8px}
+@media(max-width:900px){.scrolly{grid-template-columns:1fr}.stage{display:none}.step{min-height:0;opacity:1;padding:36px 0;border-top:1px solid var(--line)}.mchart{display:flex}.mchart .cv{position:relative;flex:1;min-height:250px}}
+/* chart parts */
+.hb{display:grid;gap:6px;margin-bottom:18px}.hb .l{display:flex;justify-content:space-between;gap:10px;font-size:14px}.hb .l b{font-family:"JetBrains Mono",monospace;font-weight:400;white-space:nowrap}
+.tk{height:26px;border-radius:8px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}.tk i{display:block;height:100%;border-radius:8px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.grp{font:500 13px "JetBrains Mono",monospace;color:var(--soft);margin:6px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+.cols{position:absolute;inset:0 0 26px 0;display:flex;align-items:flex-end;gap:clamp(10px,3vw,30px)}
+.cols .c{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
+.cols .c i{display:block;width:100%;max-width:90px;border-radius:12px 12px 4px 4px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.cols .c b{font:500 15px "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.xl{position:absolute;left:0;right:0;bottom:0;display:flex;gap:clamp(10px,3vw,30px)}.xl span{flex:1;text-align:center}
+.stat3{display:grid;gap:22px;margin-top:6px}
+.stat3 .s{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:16px;align-items:center}
+.stat3 .s b{font:500 44px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--warm)}
+.dots{display:grid;grid-template-columns:7.5em repeat(14,minmax(0,1fr));gap:6px;align-items:center;font-size:13px}
+.dots .d{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 7%,transparent);transform:scale(.4);transition:transform .5s cubic-bezier(.3,1.6,.6,1),background .3s}
+.dots .d.f{transform:scale(1)}.dots .d.f:hover{transform:scale(1.3)}
+.dots .hd{font:400 10px "JetBrains Mono",monospace;color:var(--soft);text-align:center}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:16px}.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.tlp{display:grid;gap:14px}
+.tlp .p{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);opacity:0;transform:translateX(16px);transition:opacity .5s,transform .5s}
+.tlp .p.f{opacity:1;transform:none}
+.tlp .p b{display:block;font-weight:600;margin-bottom:2px}
+.chipr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chipr span{font:400 12px "JetBrains Mono",monospace;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tt{position:fixed;z-index:50;pointer-events:none;background:#18181b;color:#f2f2ee;font:500 13px/1.4 "Plus Jakarta Sans",sans-serif;padding:7px 11px;border-radius:10px;opacity:0;transition:opacity .15s;max-width:240px}.tt.on{opacity:1}
+</style>
+<section class="wrap scrolly" id="story">
+  <div class="steps" id="steps">
+    <div class="step" data-s="clean"><span class="meta">01 — Data quality</span><h2>First, make the data trustworthy</h2><p>A year of 264,836 transactions held <b>18,094 salsa rows</b>, which aren’t chips, and one loyalty card that bought <b>200 packs</b> twice: a commercial buyer, not a shopper. Removing both left 246,740 clean chip transactions. The only missing day was <b>Christmas</b>, when stores were closed.</p></div>
+    <div class="step" data-s="segments"><span class="meta">02 — Who drives sales</span><h2>Three segments bring in a quarter of sales</h2><p>Splitting shoppers by life stage and affluence gives 21 segments. <b>Budget older families</b>, <b>Mainstream young singles/couples</b> and <b>Mainstream retirees</b> lead, with about 25% of chip sales between them.</p></div>
+    <div class="step" data-s="drivers"><span class="meta">03 — Why they lead</span><h2>More shoppers, or bigger baskets</h2><p>They win in different ways. Mainstream young singles/couples and retirees simply have <b>the most customers</b>. Budget older families have fewer, but each buys about <b>9 packs a year</b>, double the young singles’ rate.</p></div>
+    <div class="step" data-s="price"><span class="meta">04 — Affluence</span><h2>Mainstream singles pay more per pack</h2><p>Mainstream young singles/couples pay <b>$4.07</b> a pack, against $3.69 for their Budget and Premium peers. A t-test confirmed the gap is real (p &lt; 0.001), a sign of <b>impulse buying</b>.</p></div>
+    <div class="step" data-s="affinity"><span class="meta">05 — The target segment</span><h2>What young mainstream shoppers reach for</h2><p>Compared with everyone else, they are <b>23% more likely</b> to buy Tyrrells, over 20% more for Twisties, Doritos and Kettle, and <b>27% more likely</b> to pick a 270g share pack. Burger Rings? 56% less likely.</p></div>
+    <div class="step" data-s="control"><span class="meta">06 — Fair comparison</span><h2>Matching each trial store to a twin</h2><p>To judge the new layout, each trial store needed a control store that behaved the same before the trial. I wrote functions scoring every store on <b>trend</b> (correlation) and <b>size</b> (magnitude distance) for sales and customers, and picked the best match.</p></div>
+    <div class="step" data-s="uplift"><span class="meta">07 — The result</span><h2>All three trial stores beat their twins</h2><p>Over February–April 2019, trial stores sold <b>12–26% more</b> than their scaled control stores. The uplift was statistically significant in March and April for stores 77 and 88; store 86 was weaker.</p></div>
+    <div class="step" data-s="driver"><span class="meta">08 — Why it worked</span><h2>The layout brought in more shoppers</h2><p>Splitting sales into customers × spend per customer showed the gain came mainly from <b>more customers</b>. Store 88 also saw shoppers buy more often; store 86 gained customers but not spend, so I flagged it for the client to check.</p></div>
+  </div>
+  <div class="stage" aria-live="polite"><span class="meta" id="sk"></span><span class="ct" id="stt"></span><div class="cv" id="cv"></div><span class="meta" id="scap"></span></div>
+</section>
+
+<style>
+.refl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(80px,10vw,140px);padding-top:24px;border-top:1px solid var(--ink)}
+.refl ol{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:r}
+.refl li{counter-increment:r;display:grid;grid-template-columns:2.2em 1fr;font-size:16px;color:var(--soft)}
+.refl li::before{content:"0" counter(r);font:400 12px "JetBrains Mono",monospace;color:var(--warm);padding-top:4px}
+.refl li b{display:block;color:var(--ink);font-weight:600}
+.skills{display:flex;gap:6px;flex-wrap:wrap;margin-top:40px}.skills span{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--pe);color:var(--dk)}.skills span:nth-child(3n+2){background:var(--sk)}.skills span:nth-child(3n){background:var(--bu)}
+.nextp{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:clamp(80px,10vw,140px) auto 40px;padding-top:24px;border-top:1px solid var(--line)}
+.nextp a{font:600 clamp(32px,5vw,64px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;text-decoration:none}.nextp a:hover{color:var(--warm)}
+@media(max-width:800px){.refl{grid-template-columns:1fr}}
+</style>
+<section class="wrap">
+  <div class="refl">
+    <div><span class="meta">Reflection</span><h2 style="margin-top:10px">What I’m proud of</h2>
+      <ol><li><span><b>Checking the example answer.</b>It skipped the salsa clean-up, plotted an unscaled control store and used the wrong degrees of freedom. I fixed all three and explained the impact.</span></li>
+      <li><span><b>Answering “why”, not just “whether”.</b>Splitting sales into customers × spend per customer showed the layout brought in new shoppers.</span></li>
+      <li><span><b>Following the data.</b>The target segment prefers 270–380g share packs, so I recommended those rather than small packs.</span></li>
+      <li><span><b>Writing for the client.</b>The report leads with the answer, uses one colour per series throughout, and keeps jargon out.</span></li></ol></div>
+    <div><span class="meta">Next time</span><h2 style="margin-top:10px">What I’d add</h2>
+      <ol><li><span><b>Seasonality.</b>Sales jump before Christmas, a prime window for promotional displays.</span></li>
+      <li><span><b>Families as a growth lever.</b>They buy the most packs per shopper; value multi-packs could grow them further.</span></li>
+      <li><span><b>A tougher control for store 88.</b>Re-run with the runner-up control store to test how robust its result is.</span></li></ol></div>
+  </div>
+  <div class="skills"><span>Data cleaning</span><span>Feature engineering</span><span>Customer segmentation</span><span>Affinity analysis</span><span>Control store matching</span><span>Hypothesis testing</span><span>Data visualisation</span><span>Pyramid Principle</span><span>Python</span></div>
+  <div class="nextp"><div><span class="meta">Back to</span><br><a href="index.html#work">All work →</a></div><span class="meta">Forage job simulation by Quantium, completed 9 Dec 2026. Public simulation data; analysis, code and report are my own.</span></div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hb=(l,v,w,col,tip)=>`<div class="hb" data-tip="${esc(tip||l+': '+v)}"><div class="l"><span>${esc(l)}</span><b>${esc(v)}</b></div><div class="tk"><i data-w="${w}" style="background:${col}"></i></div></div>`;
+const days=Array.from({length:14},(_,i)=>i+1);
+const info={Playlist:'Hi-Fi mood and themed playlists',Podcast:'Free podcasts: starter pack and exclusive shows',Audio:'One-tap reminder to switch on lossless audio',Survey:'Member satisfaction survey',Points:'Complete your profile for 2 KK Points',Plans:'Paid plans and benefits',Welcome:'Welcome: genre picks, podcasts, profile reminder','Hi-Fi':'Hi-Fi class: what Hi-Fi is and how to turn it on'};
+const cal=[['Push','var(--ink)',{1:'Playlist',3:'Podcast',5:'Audio',7:'Survey',8:'Playlist',10:'Playlist',12:'Podcast'}],['Leading page','var(--warm)',{2:'Playlist',4:'Podcast',6:'Points',11:'Playlist',14:'Plans'}],['eDM','var(--blue)',{1:'Welcome · 28% opened',5:'Hi-Fi · 26% opened',7:'Survey · 27% opened',9:'Podcast · 23% opened',13:'Points · 12% opened'}]];
+const charts={
+ clean:{k:'01 · Data cleaning',t:'Transactions kept for analysis',cap:'Jul 2018 – Jun 2019. Bars show each group as a share of all raw transactions.',
+  html:()=>`${hb('Raw transactions','264,836',100,'var(--grey)')}${hb('Salsa products removed','18,094',6.8,'var(--warm)','Salsa is a dip, not chips: 6.8% of rows')}${hb('Commercial buyer removed','2',0.5,'var(--warm)','One card bought 200 packs in each of its only two transactions')}${hb('Clean chip transactions','246,740',93.2,'var(--blue)','93.2% of rows kept')}`},
+ segments:{k:'02 · Share of chip sales',t:'Top 5 of 21 customer segments',cap:'Segment = life stage × affluence (Budget, Mainstream, Premium).',
+  html:()=>[['Budget · Older families',8.7],['Mainstream · Young singles/couples',8.2],['Mainstream · Retirees',8.0],['Budget · Young families',7.2],['Budget · Older singles/couples',7.1]].map(([n,v],i)=>hb(n,v.toFixed(1)+'%',v/8.7*100,i<3?'var(--blue)':'var(--grey)',n+': '+v.toFixed(1)+'% of chip sales')).join('')},
+ drivers:{k:'03 · Drivers of sales',t:'Customers vs packs per customer',cap:'Three leading segments, full year.',
+  html:()=>`<div class="grp">Number of customers</div>${hb('Mainstream young singles/couples','7,917',100,'var(--blue)')}${hb('Mainstream retirees','6,358',80.3,'var(--blue)')}${hb('Budget older families','4,611',58.2,'var(--grey)')}<div class="grp">Packs per customer</div>${hb('Budget older families','9.1',100,'var(--warm)')}${hb('Mainstream retirees','5.9',65.3,'var(--grey)')}${hb('Mainstream young singles/couples','4.6',50.4,'var(--grey)')}`},
+ price:{k:'04 · Price per pack',t:'Young singles/couples, by affluence',cap:'Average price paid per pack. Welch t-test (young and midage singles/couples): p < 0.001.',
+  html:()=>`<div class="cols"><div class="c" data-tip="Budget young singles/couples: $3.69 a pack"><b>$3.69</b><i data-h="${3.69/4.07*85}" style="background:var(--grey)"></i></div><div class="c" data-tip="Mainstream young singles/couples: $4.07 a pack"><b>$4.07</b><i data-h="85" style="background:var(--warm)"></i></div><div class="c" data-tip="Premium young singles/couples: $3.69 a pack"><b>$3.69</b><i data-h="${3.69/4.07*85}" style="background:var(--grey)"></i></div></div><div class="xl meta"><span>Budget</span><span>Mainstream</span><span>Premium</span></div>`},
+ affinity:{k:'05 · Affinity',t:'How much more likely than other shoppers',cap:'Affinity = segment’s share of packs ÷ everyone else’s share, minus 1.',
+  html:()=>`<div class="grp">Over-index</div>${[['Tyrrells',23],['Twisties',22],['Doritos',21],['Kettle',20],['270g packs (Twisties only)',27]].map(([n,v])=>hb(n,'+'+v+'%',v/56*100,'var(--blue)',n+': '+v+'% more likely')).join('')}<div class="grp">Under-index</div>${hb('Burger Rings','−56%',100,'var(--warm)','56% less likely')}${hb('Woolworths home brand','−51%',51/56*100,'var(--warm)','51% less likely')}`},
+ control:{k:'06 · Control store match',t:'Similarity score, 0 to 1',cap:'50% trend correlation + 50% size closeness, on monthly sales and customers, Jul 2018 – Jan 2019.',
+  html:()=>`${hb('Trial 77 ↔ control 233','0.97',97,'var(--blue)')}${hb('Trial 86 ↔ control 155','0.94',94,'var(--blue)')}${hb('Trial 88 ↔ control 237','0.80',80,'var(--grey)','Close on size and customers, weaker on sales trend (correlation 0.31)')}`},
+ uplift:{k:'07 · Trial result',t:'Sales vs scaled control, Feb–Apr 2019',cap:'Significant = above the control’s 95th percentile in that month (one-sided t-test).',
+  html:()=>`<div class="cols">${[['77','+26%',26,'Mar, Apr'],['86','+13%',13,'Feb, Mar'],['88','+12%',12,'Mar, Apr']].map(([s,l,v,m])=>`<div class="c" data-tip="${esc('Store '+s+': '+l+' sales uplift; significant in '+m)}"><b>${l}</b><i data-h="${v/26*85}" style="background:var(--blue)"></i></div>`).join('')}</div><div class="xl meta"><span>Store 77</span><span>Store 86</span><span>Store 88</span></div>`},
+ driver:{k:'08 · Drivers of the uplift',t:'Customers vs spend per customer',cap:'Sales uplift = customer uplift × spend-per-customer uplift, Feb–Apr 2019.',
+  html:()=>[['77',23.1,2.5],['86',13.5,-0.3],['88',6.4,5.4]].map(([s,c,p])=>`<div class="grp">Store ${s}</div>${hb('More customers','+'+c+'%',c/23.1*100,'var(--blue)')}${hb('Spend per customer',(p>=0?'+':'−')+Math.abs(p)+'%',Math.max(1,Math.abs(p)/23.1*100),'var(--warm)')}`).join('')}
+};
+const grow=root=>{const go=()=>{root.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');root.querySelectorAll('[data-h]').forEach(i=>i.style.height=i.dataset.h+'%');root.querySelectorAll('.d[data-col]').forEach((d,j)=>setTimeout(()=>{d.style.background=d.dataset.col;d.classList.add('f')},reduce?0:j*45));root.querySelectorAll('.tlp .p').forEach((p,j)=>setTimeout(()=>p.classList.add('f'),reduce?0:j*160))};reduce?go():requestAnimationFrame(()=>requestAnimationFrame(go))};
+/* desktop stage */
+const cv=document.getElementById('cv'),sk=document.getElementById('sk'),stt=document.getElementById('stt'),scap=document.getElementById('scap');
+let curS=null;
+const show=s=>{if(s===curS)return;curS=s;const c=charts[s];cv.classList.add('fade');setTimeout(()=>{sk.textContent=c.k;stt.textContent=c.t;scap.textContent=c.cap;cv.innerHTML=c.html();cv.classList.remove('fade');grow(cv)},reduce?0:220)};
+const steps=[...document.querySelectorAll('.step')];
+/* mobile inline charts */
+steps.forEach(st=>{const c=charts[st.dataset.s];const m=document.createElement('div');m.className='mchart';m.innerHTML=`<span class="meta">${esc(c.k)}</span><span style="font:500 18px 'Plus Jakarta Sans',sans-serif">${esc(c.t)}</span><div class="cv">${c.html()}</div><span class="meta">${esc(c.cap)}</span>`;st.appendChild(m)});
+const mq=matchMedia('(max-width:900px)');
+if('IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const st=en.target;if(mq.matches){const m=st.querySelector('.mchart');if(!m.dataset.g){m.dataset.g=1;grow(m)}}else{steps.forEach(x=>x.classList.toggle('on',x===st));show(st.dataset.s)}}),{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(s=>io.observe(s));
+}else{steps.forEach(s=>s.classList.add('on'));document.querySelectorAll('.mchart').forEach(grow)}
+show('clean');steps[0].classList.add('on');
+/* reading progress */
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+/* tooltip */
+const tt=document.createElement('div');tt.className='tt';document.body.appendChild(tt);
+const place=(x,y)=>{const r=tt.getBoundingClientRect();let l=x+14,t=y+16;if(l+r.width>innerWidth-8)l=x-r.width-14;if(t+r.height>innerHeight-8)t=y-r.height-12;tt.style.left=l+'px';tt.style.top=t+'px'};
+document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&el.dataset.tip){tt.textContent=el.dataset.tip;tt.classList.add('on');place(e.clientX,e.clientY)}});
+document.addEventListener('pointermove',e=>{if(tt.classList.contains('on'))place(e.clientX,e.clientY)});
+document.addEventListener('pointerout',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&!el.contains(e.relatedTarget))tt.classList.remove('on')});
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();tt.textContent=el.dataset.tip;tt.classList.add('on');place(r.left,r.bottom)}});
+document.addEventListener('focusout',()=>tt.classList.remove('on'));
+}
+</script>
+<style>
+@media (hover:hover) and (pointer:fine){
+html,body{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M4 3 L4 23 L9.4 18.2 L12.9 26 L16.6 24.4 L13.2 16.8 L20.6 16.8 Z' fill='%23f5522b' stroke='%232b1a14' stroke-width='1.6' stroke-linejoin='round'/><circle cx='8' cy='13' r='1.8' fill='%23fbf3a6'/></svg>") 4 3,auto}
+a,button,summary,label,select,[role=tab],[data-tip],.wr>a,.wr>button,.lc,.bx{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M4 3 L4 23 L9.4 18.2 L12.9 26 L16.6 24.4 L13.2 16.8 L20.6 16.8 Z' fill='%235050c8' stroke='%232b1a14' stroke-width='1.6' stroke-linejoin='round'/><path d='M22 2.5 C22.4 5 23 5.6 25.5 6 C23 6.4 22.4 7 22 9.5 C21.6 7 21 6.4 18.5 6 C21 5.6 21.6 5 22 2.5Z' fill='%23f5522b' stroke='%232b1a14' stroke-width='0.9' stroke-linejoin='round'/><circle cx='8' cy='13' r='1.8' fill='%23fbf3a6'/></svg>") 4 3,pointer!important}
+input,textarea{cursor:text!important}
+}
+.burst{position:fixed;z-index:60;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;animation:bst .65s cubic-bezier(.2,.8,.2,1) forwards}
+.burst.s{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}.burst.c{border-radius:50%;width:8px;height:8px}
+@keyframes bst{from{transform:translate(0,0) scale(.4) rotate(0)}60%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.2) rotate(180deg);opacity:0}}
+</style>
+<script>
+{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(!rm&&fine){const cols=['#f5522b','#5050c8','#d9a7e6','#fbf3a6','#c6e05a','#f784b0'];
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;for(let i=0;i<7;i++){const b=document.createElement('span');const a=Math.PI*2*i/7+Math.random()*.5,d=26+Math.random()*22;b.className='burst '+(i%2?'s':'c');b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';b.style.background=cols[(i+Math.floor(Math.random()*6))%6];b.style.setProperty('--x',Math.cos(a)*d+'px');b.style.setProperty('--y',Math.sin(a)*d+'px');document.body.appendChild(b);setTimeout(()=>b.remove(),700)}});}
+}
+</script>
+</body>
+</html>
