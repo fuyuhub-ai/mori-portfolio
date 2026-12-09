@@ -117,12 +117,15 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 <style>
 .wl{list-style:none;margin:0;padding:0}
 .wr{border-bottom:1px solid var(--line)}
-.wr>a,.wr>button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:3em minmax(0,1.6fr) minmax(0,1fr) 7em 7em 1.5em;gap:16px;align-items:center;padding:26px 4px;cursor:pointer;transition:padding .3s cubic-bezier(.2,.8,.2,1),color .2s}
+.wr>a,.wr>button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:3em minmax(0,1.6fr) minmax(0,1fr) 11em 6em 1.5em;gap:16px;align-items:center;padding:26px 4px;cursor:pointer;transition:padding .3s cubic-bezier(.2,.8,.2,1),color .2s}
 .wr>a:hover,.wr>button:hover{padding-left:14px;color:var(--blue)}
 .wr>a:focus-visible,.wr>button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .wr .t{font:500 clamp(20px,2.4vw,30px)/1.15 "Plus Jakarta Sans",sans-serif;letter-spacing:-.025em}
 .wr .k{color:var(--soft);font-size:14px}
-.wr .v{font:500 18px "Plus Jakarta Sans",sans-serif;text-align:right;white-space:nowrap}
+.wr .v{font:500 18px "Plus Jakarta Sans",sans-serif;text-align:right;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.wr .v small{font:400 11px/1.3 "JetBrains Mono",monospace;color:var(--soft);letter-spacing:0;white-space:normal;max-width:15em}
+.wr .tc{display:flex;flex-direction:column;gap:6px;min-width:0}
+.wr .co{font:400 12px "JetBrains Mono",monospace;color:var(--soft);letter-spacing:.02em}
 .wr .y{text-align:right}
 .wr .ar{transition:transform .3s}.wr>button[aria-expanded=true] .ar{transform:rotate(45deg)}
 .wd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
@@ -267,17 +270,17 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* work list */
 const work=[
- {t:'Turning visitors into listeners',co:'KKBOX',k:'CRM · Growth · Product',y:'2021–22',v:'+148%',col:'#a9c8f5',sh:'flower',sc:'#5050c8',bars:[30,52,66,100],url:'kkbox.html',pk:'Visitor music MAU, Q1 → Q2'},
- {t:'Who buys chips, and did the new layout work?',co:'Quantium (Forage)',k:'Retail analytics · Python',y:'2026',v:'+26%',col:'#d9a7e6',sh:'star',sc:'#5050c8',bars:[60,80,100],url:'quantium.html',pk:'Trial store sales uplift'},
- {t:'Automating a consulting studio',co:'Induo Studio',k:'Founder · Automation',y:'2023–25',v:'−45%',col:'#fcc6a3',sh:'burst',sc:'#f5522b',bars:[100,82,66,55],pk:'Manual admin effort',
+ {t:'Turning visitors into listeners',co:'KKBOX',k:'CRM · Growth · Product',y:'2021–22',v:'+148%',col:'#a9c8f5',sh:'flower',sc:'#5050c8',bars:[30,52,66,100],url:'kkbox.html',pk:'Visitor music MAU, Q1 → Q2',vl:'Visitor music MAU ↑'},
+ {t:'Who buys chips, and did the new layout work?',co:'Quantium (Forage)',k:'Retail analytics · Python',y:'2026',v:'+26%',col:'#d9a7e6',sh:'star',sc:'#5050c8',bars:[60,80,100],url:'quantium.html',pk:'Trial store sales uplift',vl:'Trial store sales ↑'},
+ {t:'Automating a consulting studio',co:'Induo Studio',k:'Founder · Automation',y:'2023–25',v:'−45%',col:'#fcc6a3',sh:'burst',sc:'#f5522b',bars:[100,82,66,55],pk:'Manual admin effort',vl:'Manual admin time ↓',
   p:'A growing studio serving 700+ clients ran on manual admin and scattered customer data.',a:'Analysed CRM and operational data to find workflow bottlenecks, then built n8n and Make automations and a KPI dashboard framework for engagement, conversion and operations.'},
- {t:'Brisbane Airbnb pricing patterns',co:'University of Canberra',k:'Analysis · R · Python',y:'2025',v:'EDA',col:'#fbf3a6',sh:'daisy',sc:'#9aab0f',bars:[40,72,55,88,63],pk:'End-to-end analysis',
+ {t:'Brisbane Airbnb pricing patterns',co:'University of Canberra',k:'Analysis · R · Python',y:'2025',v:'EDA',col:'#fbf3a6',sh:'daisy',sc:'#9aab0f',bars:[40,72,55,88,63],pk:'End-to-end analysis',vl:'Exploratory data analysis',
   p:'What drives Airbnb prices across Brisbane, and how do property features and location interact?',a:'Cleaned and transformed a real-world listings dataset in R/Python, ran exploratory and statistical analysis on pricing, property and location, and presented the findings in visualisations and a technical report.'},
- {t:'Membership insight and EdTech fit',co:'Innovation Central Canberra',k:'Consulting · Systems',y:'2026',v:'2 projects',col:'#d9a7e6',sh:'clover',sc:'#5e0a0a',bars:[60,60,85,85],pk:'Consulting internships',
+ {t:'Membership insight and EdTech fit',co:'Innovation Central Canberra',k:'Consulting · Systems',y:'2026',v:'2 projects',col:'#d9a7e6',sh:'clover',sc:'#5e0a0a',bars:[60,60,85,85],pk:'Consulting internships',vl:'Consulting internships',
   p:'An innovation hub needed evidence on member behaviour, and a clear view of how Cisco Vidcast, Canvas and Echo360 fit together.',a:'Analysed membership and market data for strategic recommendations; built system inventories, interoperability matrices and workflow models, and scored platforms on functionality, accessibility, security, analytics and integration.'}];
 const wl=document.getElementById('wl');
 wl.innerHTML=work.map((w,i)=>{
-  const head=`<span class="meta">0${i+1}</span><span class="t">${esc(w.t)}</span><span class="k">${esc(w.co)} · ${esc(w.k)}</span><span class="v">${esc(w.v)}</span><span class="meta y">${esc(w.y)}</span><span class="ar" aria-hidden="true">${w.url?'→':'+'}</span>`;
+  const head=`<span class="meta">0${i+1}</span><span class="tc"><span class="t">${esc(w.t)}</span><span class="co">${esc(w.co)}</span></span><span class="k">${esc(w.k)}</span><span class="v">${esc(w.v)}<small>${esc(w.vl)}</small></span><span class="meta y">${esc(w.y)}</span><span class="ar" aria-hidden="true">${w.url?'→':'+'}</span>`;
   return w.url?`<li class="wr up" data-i="${i}"><a href="${esc(w.url)}">${head}</a></li>`
    :`<li class="wr up" data-i="${i}"><button aria-expanded="false" aria-controls="wd${i}">${head}</button><div class="wd" id="wd${i}"><div><div class="in"><span></span><p><b>Problem</b>${esc(w.p)}</p><p><b>Approach</b>${esc(w.a)}</p></div></div></div></li>`}).join('');
 wl.addEventListener('click',e=>{const b=e.target.closest('button[aria-controls]');if(!b)return;const li=b.parentElement,open=!li.classList.contains('open');li.classList.toggle('open',open);b.setAttribute('aria-expanded',open)});
