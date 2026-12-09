@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brisbane Airbnb exploratory analysis case study — Mori Chang</title>
+<title>Brisbane Airbnb business analysis in R — Mori Chang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -44,7 +44,7 @@ p{margin:0}a{color:inherit}
 .bar a{text-decoration:none;font:500 16px "Plus Jakarta Sans",sans-serif;display:inline-flex;gap:8px;align-items:center;min-height:44px}
 .prog{position:absolute;left:0;bottom:0;height:3px;background:var(--warm);width:0}
 </style>
-<header class="bar"><div class="wrap"><a href="index.html#work"><span aria-hidden="true">←</span> Mori Chang</a><span class="meta">Case study · Quantium</span></div><div class="prog" id="prog"></div></header>
+<header class="bar"><div class="wrap"><a href="index.html#work"><span aria-hidden="true">←</span> Mori Chang</a><span class="meta">Case study · Airbnb</span></div><div class="prog" id="prog"></div></header>
 
 <style>
 .intro{padding-top:clamp(32px,6vw,72px)}
@@ -69,7 +69,7 @@ p{margin:0}a{color:inherit}
 .asks li b{display:block;font-weight:600;margin-bottom:2px}.asks li span{color:var(--soft)}
 .rpt{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,transform .2s}.rpt:hover{background:var(--warm);transform:translateY(-2px)}
 .step p.how{font:400 13px/1.6 "JetBrains Mono",monospace;color:var(--soft);padding:12px 14px;border-left:3px solid var(--warm);background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:0 10px 10px 0}
-.step p.how::before{content:"How · ";color:var(--warm)}
+.step p.how::before{content:"R · ";color:var(--warm)}
 .ins{margin-top:clamp(80px,10vw,140px);padding-top:24px;border-top:1px solid var(--ink)}
 .insg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .ic{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--card)}
@@ -81,14 +81,14 @@ p{margin:0}a{color:inherit}
 @media(max-width:900px){.brief,.insg{grid-template-columns:1fr}}
 </style>
 <section class="wrap intro">
-  <span class="meta">University of Canberra · Exploratory data analysis coursework · 2026</span>
-  <h1>Where Brisbane’s Airbnb listings cluster, and how they <span>behave</span><svg class="spin" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-daisy" width="100" height="100" class="shp"/></svg></h1>
-  <p class="lede">The brief was price prediction, but the price column turned out to be completely empty. I reframed the project around where listings are, what is on offer, and how active and available they are, then used grouped and multidimensional views to show how location, room type, reviews and availability interact. Scroll through the story; the chart follows along.</p>
+  <span class="meta">University of Canberra · Business analysis in R · 2026</span>
+  <h1>Reading Brisbane’s Airbnb market with <span>R</span><svg class="spin" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-daisy" width="100" height="100" class="shp"/></svg></h1>
+  <p class="lede">I used R to answer a business question: where is Brisbane’s short-stay supply, what is it, and is it actually being booked? When the planned target turned out to be empty, I reframed the problem, analysed 5,663 listings, and turned the patterns into insights and practical moves for hosts, the platform and the city. Scroll through the story; the chart follows along.</p>
   <div class="facts">
-    <div><span class="meta">Role</span><b>Analyst (individual coursework)</b></div>
-    <div><span class="meta">Tools</span><b>R, R Markdown</b></div>
+    <div><span class="meta">Role</span><b>Business analyst (individual project)</b></div>
+    <div><span class="meta">Tools</span><b>R: base graphics, aggregate(), R Markdown</b></div>
     <div><span class="meta">Methods</span><b>Univariate, grouped and spatial EDA, log scaling</b></div>
-    <div><span class="meta">Deliverable</span><b>Case study report, 9 figures</b></div>
+    <div><span class="meta">Deliverable</span><b>Insights + recommendations report</b></div>
   </div>
   <div class="res">
     <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--bu)"><use href="#s-flower" width="100" height="100" class="shp"/></svg><span class="meta">Listings analysed</span><b>5,663</b><span>19 variables, Inside Airbnb</span></div>
@@ -97,9 +97,10 @@ p{margin:0}a{color:inherit}
     <div><svg class="tsh" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--ma)"><use href="#s-burst" width="100" height="100" class="shp"/></svg><span class="meta">Listings under 50 reviews</span><b>≈73%</b><span>a long, thin tail of stars</span></div>
   </div>
   <div class="brief">
-    <div><span class="meta">Background</span><h2 style="margin-top:10px">The data and the situation</h2>
-      <p>Airbnb has reshaped short-stay accommodation, and in Brisbane listings are spread very unevenly. I analysed the <b>Inside Airbnb</b> Brisbane snapshot: <b>5,663 listings</b> with neighbourhood, room type, reviews, availability, minimum nights, coordinates and host listing counts.</p>
-      <p>The plan was to model price. During preprocessing I found the <b>price column was 100% missing</b>, so a price model would have had no target. I changed the question rather than invent one.</p></div>
+    <div><span class="meta">Background</span><h2 style="margin-top:10px">The business problem</h2>
+      <p>Short-stay rentals shape how Brisbane hosts earn, how the platform grows, and how the city manages housing. Each needs the same answer: <b>where supply sits, what it looks like, and whether it gets booked</b>.</p>
+      <p>Using the <b>Inside Airbnb</b> Brisbane snapshot of <b>5,663 listings</b>, I planned to model price, but my first data check in R showed the <b>price column was 100% missing</b>. I reframed the problem around what the data could prove, rather than invent a target.</p>
+      <div class="rtk"><span class="meta">My R toolkit on this project</span><div><span>Data audit &amp; missing values</span><span>Filtering &amp; grouping</span><span>aggregate() summaries</span><span>barplot · hist · boxplot</span><span>Log transformation</span><span>Spatial scatter</span><span>Train / test split</span><span>R Markdown report</span></div></div></div>
     <div><span class="meta">The questions</span><h2 style="margin-top:10px">What I set out to answer</h2>
       <ol class="asks">
         <li><div><b>Where are the listings?</b><span>Which neighbourhoods hold the most, and how they spread across the city.</span></div></li>
@@ -123,6 +124,8 @@ p{margin:0}a{color:inherit}
 .mchart{display:none;background:var(--card);border-radius:20px;padding:18px;min-height:300px;flex-direction:column;gap:8px}
 @media(max-width:900px){.scrolly{grid-template-columns:1fr}.stage{display:none}.step{min-height:0;opacity:1;padding:36px 0;border-top:1px solid var(--line)}.mchart{display:flex}.mchart .cv{position:relative;flex:1;min-height:250px}}
 /* chart parts */
+.ic .t{flex:none;min-height:200px}.ic .f{flex:1}@media(max-width:900px){.ic .t{min-height:0}}
+.rtk{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--card)}.rtk div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.rtk div span{font:400 12px "JetBrains Mono",monospace;padding:5px 10px;border-radius:999px;background:var(--bu);color:#2b1a14}
 .pv{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:10px}
 .pvc{border-radius:18px;padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
 .pvc b{font:600 17px/1.3 "Plus Jakarta Sans",sans-serif}.pvc b.x{text-decoration:line-through;text-decoration-color:var(--warm);text-decoration-thickness:3px;color:var(--soft);font-size:22px}
@@ -184,14 +187,14 @@ p{margin:0}a{color:inherit}
 </style>
 <section class="wrap scrolly" id="story">
   <div class="steps" id="steps">
-    <div class="step" data-s="pivot"><span class="meta">01 — The pivot</span><h2>The question changed on day one</h2><p>The target variable, <b>price, was empty in every row</b>. Instead of imputing a target, I reframed the work around <b>distribution, activity and availability</b>, and kept 9 variables that could answer those questions.</p><p class="how">Inspected dimensions, types and missing values; dropped low-value fields; examined gaps in reviews_per_month and last_review; split train and test sets for later modelling.</p></div>
-    <div class="step" data-s="where"><span class="meta">02 — Where</span><h2>Three suburbs hold almost a third of listings</h2><p><b>Brisbane City</b> leads by a wide margin with about 840 listings, then <b>South Brisbane</b> and <b>Fortitude Valley</b>. Together they hold <b>31%</b> of all 5,663 listings, close to business districts, nightlife and transport.</p><p class="how">Counted listings by neighbourhood and ranked the top 10.</p></div>
-    <div class="step" data-s="what"><span class="meta">03 — What</span><h2>Brisbane is an entire-home market</h2><p><b>76%</b> of listings are entire homes or apartments and <b>23%</b> are private rooms. Hotel rooms and shared rooms together are <b>under 1%</b>. Guests here mostly book a whole place.</p><p class="how">Frequency table of room_type, checked for imbalance before any grouped comparison.</p></div>
-    <div class="step" data-s="mix"><span class="meta">04 — Where × what</span><h2>But the mix changes by suburb</h2><p>Crossing the two variables shows what neither shows alone. In <b>Sunnybank</b>, private rooms are <b>59%</b> of listings, and <b>Spring Hill</b> and <b>West End</b> are around 30%. <b>South Brisbane</b> is almost all entire homes.</p><p class="how">Grouped neighbourhood × room type for the top 10 neighbourhoods; shares calculated per suburb.</p></div>
-    <div class="step" data-s="reviews"><span class="meta">05 — Activity</span><h2>Most listings barely get reviewed</h2><p>Reviews are <b>heavily right-skewed</b>: about <b>3 in 4</b> listings have fewer than 50, while a small group collects hundreds. Engagement is concentrated in a few listings.</p><p class="how">Histogram of number_of_reviews; flagged extreme values and used a log scale in later multidimensional plots.</p></div>
-    <div class="step" data-s="avail"><span class="meta">06 — Availability</span><h2>One in three is open almost all year</h2><p>About <b>a third</b> of listings are available <b>300+ days</b> a year, which looks like full-time, commercial hosting. Smaller peaks near <b>3 and 6 months</b> suggest part-time or seasonal hosts.</p><p class="how">Histogram of availability_365 in 10-day bins, read alongside room type and reviews.</p></div>
-    <div class="step" data-s="box"><span class="meta">07 — Room types behave differently</span><h2>Open more days doesn’t mean more guests</h2><p>Private rooms have the <b>highest median availability (244 days)</b> but the <b>fewest median reviews (11)</b>. Entire homes: 183 days and 21 reviews. A log-scale scatter of reviews against availability showed <b>no strong linear link</b>.</p><p class="how">Box plot of availability by room type, a summary table of means and medians, and a log-scale scatter coloured by room type.</p></div>
-    <div class="step" data-s="map"><span class="meta">08 — Location</span><h2>Listings cluster around the inner city</h2><p>Plotting every listing by latitude and longitude shows a dense core around central Brisbane with private rooms mixed through it, thinning out towards the suburbs, plus a few far-flung outliers.</p><p class="how">Spatial scatter of latitude × longitude, coloured by room type, in base R.</p></div>
+    <div class="step" data-s="pivot"><span class="meta">01 — The pivot</span><h2>The question changed on day one</h2><p>The target variable, <b>price, was empty in every row</b>. Instead of imputing a target, I reframed the work around <b>distribution, activity and availability</b>, and kept 9 variables that could answer those questions.</p><p class="how">Audited dimensions, types and missing values in R; found the empty target; dropped low-value fields; handled gaps in reviews_per_month and last_review; split train and test sets.</p></div>
+    <div class="step" data-s="where"><span class="meta">02 — Where</span><h2>Three suburbs hold almost a third of listings</h2><p><b>Brisbane City</b> leads by a wide margin with about 840 listings, then <b>South Brisbane</b> and <b>Fortitude Valley</b>. Together they hold <b>31%</b> of all 5,663 listings, close to business districts, nightlife and transport.</p><p class="how">counted listings by neighbourhood, sorted and plotted the top 10 with barplot().</p></div>
+    <div class="step" data-s="what"><span class="meta">03 — What</span><h2>Brisbane is an entire-home market</h2><p><b>76%</b> of listings are entire homes or apartments and <b>23%</b> are private rooms. Hotel rooms and shared rooms together are <b>under 1%</b>. Guests here mostly book a whole place.</p><p class="how">frequency table of room_type, checked for class imbalance before any grouped comparison.</p></div>
+    <div class="step" data-s="mix"><span class="meta">04 — Where × what</span><h2>But the mix changes by suburb</h2><p>Crossing the two variables shows what neither shows alone. In <b>Sunnybank</b>, private rooms are <b>59%</b> of listings, and <b>Spring Hill</b> and <b>West End</b> are around 30%. <b>South Brisbane</b> is almost all entire homes.</p><p class="how">cross-tabulated neighbourhood × room type for the top 10 and plotted a grouped bar chart.</p></div>
+    <div class="step" data-s="reviews"><span class="meta">05 — Activity</span><h2>Most listings barely get reviewed</h2><p>Reviews are <b>heavily right-skewed</b>: about <b>3 in 4</b> listings have fewer than 50, while a small group collects hundreds. Engagement is concentrated in a few listings.</p><p class="how">hist() of number_of_reviews; flagged outliers and applied a log transformation for later plots.</p></div>
+    <div class="step" data-s="avail"><span class="meta">06 — Availability</span><h2>One in three is open almost all year</h2><p>About <b>a third</b> of listings are available <b>300+ days</b> a year, which looks like full-time, commercial hosting. Smaller peaks near <b>3 and 6 months</b> suggest part-time or seasonal hosts.</p><p class="how">hist() of availability_365 in 10-day bins, read alongside room type and reviews.</p></div>
+    <div class="step" data-s="box"><span class="meta">07 — Room types behave differently</span><h2>Open more days doesn’t mean more guests</h2><p>Private rooms have the <b>highest median availability (244 days)</b> but the <b>fewest median reviews (11)</b>. Entire homes: 183 days and 21 reviews. A log-scale scatter of reviews against availability showed <b>no strong linear link</b>.</p><p class="how">boxplot() by room type, aggregate() for means and medians, and a log-scale scatter coloured by room type.</p></div>
+    <div class="step" data-s="map"><span class="meta">08 — Location</span><h2>Listings cluster around the inner city</h2><p>Plotting every listing by latitude and longitude shows a dense core around central Brisbane with private rooms mixed through it, thinning out towards the suburbs, plus a few far-flung outliers.</p><p class="how">plotted latitude × longitude coloured by room type with base graphics.</p></div>
   </div>
   <div class="stage" aria-live="polite"><span class="meta" id="sk"></span><span class="ct" id="stt"></span><div class="cv" id="cv"></div><span class="meta" id="scap"></span></div>
 </section>
@@ -209,14 +212,14 @@ p{margin:0}a{color:inherit}
 </style>
 <section class="wrap">
   <div class="ins">
-    <span class="meta">So what</span><h2 style="margin-top:10px">Three key insights, and what to do next</h2>
+    <span class="meta">Insight → potential solution</span><h2 style="margin-top:10px">Three business insights, and what I’d do about them</h2>
     <div class="insg">
-      <div class="ic"><div class="t"><span class="meta">Insight 01</span><h3>Supply is concentrated in the inner city</h3><p><b>31%</b> of listings sit in just three suburbs: Brisbane City, South Brisbane and Fortitude Valley.</p></div>
-        <div class="f"><span class="meta">Follow-up</span><ul><li>For hosts there, competition is dense: <b>differentiate</b> on quality and reviews, not just location.</li><li>Engineer a <b>distance-to-CBD</b> feature for any future model.</li></ul></div></div>
-      <div class="ic"><div class="t"><span class="meta">Insight 02</span><h3>One city, different markets by suburb</h3><p><b>76%</b> entire homes overall, yet private rooms make up <b>59%</b> of Sunnybank listings.</p></div>
-        <div class="f"><span class="meta">Follow-up</span><ul><li>Analyse and target suburbs <b>separately</b>, not with one city-wide average.</li><li>Model the <b>room type × neighbourhood</b> interaction, not each variable alone.</li></ul></div></div>
-      <div class="ic"><div class="t"><span class="meta">Insight 03</span><h3>Availability isn’t demand</h3><p>Private rooms are open the most (median <b>244 days</b>) but reviewed the least (median <b>11</b>); ≈73% of listings have under 50 reviews.</p></div>
-        <div class="f"><span class="meta">Follow-up</span><ul><li>Measure demand with <b>activity</b> (reviews, bookings), not open days.</li><li>Next: <b>classify activity levels</b> and add price from a complete snapshot.</li></ul></div></div>
+      <div class="ic"><div class="t"><span class="meta">Insight 01 · Concentration</span><h3>Supply crowds into three inner suburbs</h3><p><b>31%</b> of listings sit in Brisbane City, South Brisbane and Fortitude Valley, so hosts there compete hardest for the same guests.</p></div>
+        <div class="f"><span class="meta">Potential solutions</span><ul><li><b>Hosts:</b> compete on quality and reviews in the CBD, or list in nearby, less crowded suburbs.</li><li><b>Platform:</b> recruit hosts where supply is thin but demand is close.</li><li><b>City:</b> watch short-stay pressure on inner-city housing.</li></ul></div></div>
+      <div class="ic"><div class="t"><span class="meta">Insight 02 · Segments</span><h3>One city, several markets</h3><p><b>76%</b> entire homes overall, but private rooms are <b>59%</b> of Sunnybank and about <b>30%</b> of Spring Hill and West End.</p></div>
+        <div class="f"><span class="meta">Potential solutions</span><ul><li>Market <b>by suburb</b>: budget and longer-stay guests where private rooms dominate.</li><li>Set pricing and benchmarks against the <b>local room-type mix</b>, not a city average.</li></ul></div></div>
+      <div class="ic"><div class="t"><span class="meta">Insight 03 · Utilisation</span><h3>Open isn’t the same as booked</h3><p>Private rooms are open the most (median <b>244 days</b>) but reviewed the least (median <b>11</b>); ≈73% of listings have under 50 reviews.</p></div>
+        <div class="f"><span class="meta">Potential solutions</span><ul><li>Target <b>idle, low-review listings</b> with host coaching: photos, descriptions, review requests.</li><li>Track demand with <b>activity</b>, not open days, and model activity levels next.</li></ul></div></div>
     </div>
   </div>
 </section>
@@ -226,14 +229,14 @@ p{margin:0}a{color:inherit}
       <ol><li><span><b>Checking the target first.</b>Finding the empty price column early meant reframing the project, not building a model on nothing.</span></li>
       <li><span><b>Going beyond one variable.</b>Crossing suburb and room type revealed the Sunnybank pattern that simple counts hid.</span></li>
       <li><span><b>Handling skew honestly.</b>Log-scaling reviews kept a few star listings from drowning out everyone else.</span></li>
-      <li><span><b>Letting EDA drive the next step.</b>Each finding points to a feature or model for later work.</span></li></ol></div>
+      <li><span><b>Ending with a “so what”.</b>Each finding comes with a move a host, the platform or the city could make.</span></li></ol></div>
     <div><span class="meta">Next time</span><h2 style="margin-top:10px">What I’d add</h2>
       <ol><li><span><b>Price data.</b>Join a complete snapshot to model price with RMSE, MAE and R².</span></li>
       <li><span><b>Location features.</b>Distance to the CBD, transport and attractions.</span></li>
       <li><span><b>Clustering and time.</b>Group listings by behaviour, and track seasonal demand.</span></li>
       <li><span><b>Review text.</b>Sentiment analysis to explain guest satisfaction.</span></li></ol></div>
   </div>
-  <div class="skills"><span>Data quality checks</span><span>Problem reframing</span><span>Univariate EDA</span><span>Grouped analysis</span><span>Multidimensional visualisation</span><span>Log transformation</span><span>Spatial analysis</span><span>R Markdown</span><span>Technical writing</span></div>
+  <div class="skills"><span>R programming</span><span>Business problem framing</span><span>Data quality checks</span><span>Univariate EDA</span><span>Grouped analysis</span><span>Multidimensional visualisation</span><span>Log transformation</span><span>Spatial analysis</span><span>R Markdown</span><span>Insight to recommendation</span></div>
   <div class="nextp"><div><span class="meta">Back to</span><br><a href="index.html#work">All work →</a></div><span class="meta">University of Canberra coursework, 2026. Data: Inside Airbnb, Brisbane listings. Neighbourhood and room-type counts are read from my report’s R figures (±1%).</span></div>
 </section>
 
